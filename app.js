@@ -751,7 +751,9 @@ class MySpin extends HTMLElement{
     this._tm=setTimeout(()=>requestAnimationFrame(step),delay===undefined?2000:delay);}
 }
 if(!customElements.get('my-spin'))customElements.define('my-spin',MySpin);
-const playVids=()=>setTimeout(()=>document.querySelectorAll('video[data-auto]').forEach(v=>{v.muted=true;v.defaultMuted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{});}),60);
+const kick=()=>document.querySelectorAll('video[data-auto]').forEach(v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{});}if(!v._k){v._k=1;['loadedmetadata','canplay','stalled','suspend'].forEach(e=>v.addEventListener(e,()=>{if(v.paused&&v.isConnected)kick();}));}});
+const playVids=()=>{[0,60,400,1200,3000].forEach(t=>setTimeout(kick,t));};
+['pointerdown','touchstart','scroll','keydown'].forEach(e=>window.addEventListener(e,kick,{passive:true}));document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick();});
 const app=createApp({template:'<template v-if="D">'+dsk+'</template><template v-else>'+mob+'</template>'+document.getElementById('tplar').innerHTML,setup(){
   const V=computed(()=>comp.renderVals());
   const D=computed(()=>W.value>=768&&H.value>=500);
