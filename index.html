@@ -673,8 +673,8 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
       <button @click="V.goAgents($event)" style="border: 0; border-radius: 14px; background: #fff; padding: 14px 12px; text-align: start; color: #1d2533; min-height: 120px">
         <span style="display: block; font-size: 22px">🤖</span><b style="font-size: 14px">{{ V.tx.k16 }}</b><br><span style="font-size: 12px; color: #5d6573">{{ V.tx.k17 }}</span>
       </button>
-      <button @click="V.goTrade($event)" style="border: 0; border-radius: 14px; background: #fff; padding: 14px 12px; text-align: start; color: #1d2533; min-height: 120px">
-        <span style="display: block; font-size: 22px">◆</span><b style="font-size: 14px">{{ V.tx.k18 }}</b><br><span style="font-size: 12px; color: #5d6573">{{ V.tx.k19 }}</span>
+      <button @click="V.guideTile.go($event)" style="border: 0; border-radius: 14px; background: #fff; padding: 14px 12px; text-align: start; color: #1d2533; min-height: 120px">
+        <span style="display: block; font-size: 22px">◇</span><b style="font-size: 14px">{{ V.guideTile.t }}</b><br><span style="font-size: 12px; color: #5d6573">{{ V.guideTile.d }}</span>
       </button>
     </div>
 
@@ -1676,7 +1676,6 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
         <button :class="V.isTrend ? 'on' : ''" @click="V.goTrends($event)">{{ V.v7.trends }}</button>
         <button :class="V.isTour ? 'on' : ''" @click="V.openTour0($event)">{{ V.t.tTour }}</button>
         <button @click="V.goClub($event)">{{ V.tx.k10 }}</button>
-        <button @click="V.goTrade($event)">{{ V.accountLinks[6].label }}</button>
       </div>
     </nav>
   </header>
@@ -1814,7 +1813,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
         <button class="dk-feat" @click="V.goAsk($event)"><span>💬</span><b>{{ V.tx.k12 }}</b><small>{{ V.tx.k13 }}</small></button>
         <button class="dk-feat" @click="V.goSamples($event)"><span>◐</span><b>{{ V.tx.k14 }}</b><small>{{ V.tx.k15 }}</small></button>
         <button class="dk-feat" @click="V.goAgents($event)"><span>🤖</span><b>{{ V.tx.k16 }}</b><small>{{ V.tx.k17 }}</small></button>
-        <button class="dk-feat" @click="V.goTrade($event)"><span>◆</span><b>{{ V.tx.k18 }}</b><small>{{ V.tx.k19 }}</small></button>
+        <button class="dk-feat" @click="V.guideTile.go($event)"><span>◇</span><b>{{ V.guideTile.t }}</b><small>{{ V.guideTile.d }}</small></button>
       </div>
     </div>
   </template>
@@ -2645,6 +2644,6 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 <script>self.ModelViewerElement=self.ModelViewerElement||{};self.ModelViewerElement.meshoptDecoderLocation="meshopt_decoder.js";</script>
 <script type="module" src="model-viewer.min.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=0157ee19b1"></script>
 </body>
 </html>

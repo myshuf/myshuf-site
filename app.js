@@ -477,8 +477,7 @@ const Component = class Component extends DCLogic {
       { id: 'postpay', name: 'Postpay', note: 'Interest-free instalments', logo: 'postpay', logoBg: '#2B2B5E', logoFg: '#fff', plans: [[3, 'Pay in 3', 'monthly'], [4, 'Pay in 4', 'monthly']] },
       { id: 'deposit', name: 'Deposit 30% now, the rest before delivery', note: 'We start making your piece today', logo: '30%', logoBg: '#8A6630', logoFg: '#fff' },
       { id: 'split', name: 'Split across methods', note: 'Part card, part Tabby or Tamara. Arranged on WhatsApp.', logo: '½ + ½', logoBg: '#EEE6D6', logoFg: '#1d2533' },
-      { id: 'bank', name: 'Bank transfer', note: 'Details sent on WhatsApp. We start when funds arrive.', logo: 'BANK', logoBg: '#EEE6D6', logoFg: '#1d2533' },
-      { id: 'invoice', name: 'Business invoice (Trade)', note: 'Net 30 for approved trade accounts. Leasing on request.', logo: 'B2B', logoBg: '#EEE6D6', logoFg: '#1d2533' }
+      { id: 'bank', name: 'Bank transfer', note: 'Details sent on WhatsApp. We start when funds arrive.', logo: 'BANK', logoBg: '#EEE6D6', logoFg: '#1d2533' }
     ];
     const FAQ = [
       ['How long does it take?', 'Most pieces are made in 7–14 days, then our team delivers and places them.'],
@@ -524,7 +523,7 @@ const Component = class Component extends DCLogic {
           spots: r.spots.map((s, k) => { const p = PX[s[2]]; return Object.assign(card(p), { x: s[0] + '%', y: s[1] + '%', n: k + 1, on: S.tourPick === s[2], flip: s[0] > 60, low: s[1] > 60, pick: () => set({ tourRoom: r.id, tourPick: S.tourPick === s[2] ? '' : s[2] }), add: () => addItem(itemOf(p, 'white', 0)), ar: openAr(p.id) }); })
         };
       })(),
-      isFeed: S.screen === 'feed', feedSrcCat: (S.feedSrc || 'cat') === 'cat',
+      isFeed: S.screen === 'feed', guideTile: { t: L('Stone guide'), d: L('8 stones'), go: go('stones') }, feedSrcCat: (S.feedSrc || 'cat') === 'cat',
       v8: { swipeView: L('Swipe view'), gridView: L('Grid view'), swipeThem: L('Swipe through them'), swipeUp: L('Swipe up for the next piece'), yourRoom: L('Your room'), add: L('Add'), share: L('Share'), showcase: L('Showcase'), keys: L('Use the arrow keys or swipe on your trackpad'), detail: L('View details'), addBag: L('Add to bag') },
       feedFromCat: () => set({ screen: 'feed', feedSrc: 'cat', fi: 0, feedAt: 0, prev: S.screen === 'feed' ? S.prev : S.screen }),
       feedFromSearch: () => set({ screen: 'feed', feedSrc: 'search', fi: 0, feedAt: 0, prev: 'search' }),
@@ -702,7 +701,7 @@ const Component = class Component extends DCLogic {
       accountLinks: [
         ['My orders', '1 in progress', 'track'], ['Myshuf Club and referrals', '{0} pts', 'club'], ['Ask our AI stylist', '', 'ask'], ['Stone sample kit', 'AED 50', 'samples'], ['Book stone care', '', 'care'],
         ['Shop with your AI assistant', 'New', 'agents'], ['Myshuf Trade', 'Designers', 'trade'], ['How it works and our makers', '', 'makers'], ['Stone guide', '8 stones', 'stones'], ['Find your piece (quiz)', '', 'quiz'], ['Sell on Myshuf', 'For makers', 'sell']
-      ].map((l) => ({ label: L(l[0]), note: L(l[1], fmt(S.pts)), go: go(l[2]) })),
+      ].filter((l) => l[2] !== 'trade').map((l) => ({ label: L(l[0]), note: L(l[1], fmt(S.pts)), go: go(l[2]) })),
       tiers: [
         ['Studio', '10% off', 'For designers and stylists. Free samples, priority WhatsApp line.', '#fff'],
         ['Pro', '15% off', 'AED 100k+ a year. Dedicated account manager, custom sizes.', '#8A6630'],
