@@ -451,6 +451,49 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 .dk-tpiece .num{width:28px!important;height:28px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;border-radius:50%!important}
 .dk-hotcard{width:340px}.dk-hotcard.flip{margin-left:-320px}
 .dk-hotcard .dk-btn.small{white-space:nowrap}
+/* v4: showcase (desktop swipe feed) */
+.dk-tabrow{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.dk-tabrow .dk-tabs{margin-bottom:20px}
+.dk-viewtog{display:flex;border:1px solid var(--line);margin-bottom:20px}
+.dk-viewtog button{display:flex!important;align-items:center;gap:7px;padding:9px 14px!important;font-size:12px!important;letter-spacing:.1em;text-transform:uppercase;color:#777}
+.dk-viewtog button.on{background:#1c1a17!important;color:#fff}
+.dk-showtop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:14px}
+.dk-showtop h1{font-family:'Cormorant Garamond',serif;font-weight:300;color:var(--gold);font-size:46px;margin:2px 0 0;line-height:1.05}
+.dk-showmeta{display:flex;align-items:center;gap:18px}.dk-showmeta .cnt{font-size:13px;letter-spacing:.14em;color:#777;margin-bottom:20px}
+.dk-showwrap{position:relative}
+.dk-showtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.dk-showtrack::-webkit-scrollbar{display:none}
+.dk-sslide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);height:min(640px,calc(100vh - 300px));min-height:460px;background:var(--soft)}
+.dk-sslide .media{position:relative;overflow:hidden;cursor:pointer}
+.dk-sslide .media.full{background:#111}.dk-sslide .media.full img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
+.dk-sslide .media.full:hover img{transform:scale(1.03)}
+.dk-sslide .media.cut img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply}
+.dk-sslide .media .spin{position:absolute;inset:4% 4%;display:block;width:auto;height:auto}
+.dk-sslide .media .num{position:absolute;left:18px;top:18px;font-size:12px;letter-spacing:.14em;background:rgba(255,255,255,.85);padding:5px 10px;color:#444}
+.dk-sslide .info{background:#fff;padding:44px 46px;display:flex;flex-direction:column;justify-content:center;gap:6px;overflow:auto}
+.dk-sslide .eb{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#999}
+.dk-sslide .nm{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:40px;line-height:1.05;color:#1c1a17;text-align:start!important;padding:0!important}
+.dk-sslide .nm:hover{color:var(--gold)}
+.dk-sslide .rt{font-size:13px;color:var(--gold)}.dk-sslide .rt span{color:#999}
+.dk-sslide .pr{font-size:26px;color:var(--gold2);font-weight:700;margin-top:8px}
+.dk-sslide .inst{font-size:13px;color:#777}
+.dk-sslide .stl{font-size:13px;margin-top:16px;color:#444}
+.dk-sslide .sts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.dk-sslide .sts button{width:34px;height:34px;border-radius:50%!important;overflow:hidden;border:3px solid #fff!important;padding:0!important}
+.dk-sslide .sts img{width:100%;height:100%;object-fit:cover;display:block}
+.dk-sslide .acts{display:flex;gap:10px;margin-top:22px}.dk-sslide .acts .dk-btn{flex:1;border-radius:0!important;height:52px;font-size:13px!important;letter-spacing:.08em;text-transform:uppercase}
+.dk-sslide .mini{display:flex;gap:20px;margin-top:14px}
+.dk-sslide .mini button{display:flex!important;align-items:center;gap:6px;font-size:12px!important;letter-spacing:.06em;text-transform:uppercase;color:#555}
+.dk-sslide .mini button:hover{color:var(--gold)}
+.dk-sarr{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;background:rgba(255,255,255,.95)!important;box-shadow:0 4px 18px rgba(0,0,0,.12);font-size:20px!important;color:#1c1a17;z-index:2}
+.dk-sarr.l{left:-28px}.dk-sarr.r{right:-28px}.dk-sarr:hover{color:var(--gold)}
+.dk-showhint{text-align:center;font-size:12px;letter-spacing:.1em;color:#999;margin:14px 0 10px;text-transform:uppercase}
+.dk-showthumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:40px;scrollbar-width:thin}
+.dk-showthumbs button{flex:0 0 76px;height:76px;background:var(--soft);border:2px solid transparent!important;padding:0!important;opacity:.6}
+.dk-showthumbs button.on{border-color:var(--gold)!important;opacity:1}
+.dk-showthumbs button:hover{opacity:1}
+.dk-showthumbs img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block}
+@media (max-width:1100px){.dk-sslide{grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr)}.dk-sslide .info{padding:28px}.dk-sarr.l{left:6px}.dk-sarr.r{right:6px}}
 
 #app>.mx:not(.dk){border-radius:36px;box-shadow:0 30px 80px rgba(14,27,46,.25)}
 @media (max-width:520px){body{display:block;background:#F7F2E8}#app>.mx:not(.dk){width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
@@ -492,7 +535,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
   <template v-if="V.isHome">
     <div style="background: #C9A66B; color: #0E1B2E; font-size: 12px; font-weight: 700; text-align: center; padding: 6px 10px">{{ V.promo }}</div>
     <div style="position: relative; height: 520px; overflow: hidden; background: #e9e0cf">
-      <video data-auto="1" src="video/hero.mp4" poster="video/hero-poster.jpg" autoplay muted loop playsinline aria-hidden="true" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+      <video data-auto="1" preload="auto" src="video/hero.mp4" poster="video/hero-poster.jpg" autoplay muted loop playsinline aria-hidden="true" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
       <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 80px 16px 18px; background: linear-gradient(rgba(14,27,46,0), rgba(14,27,46,.78))">
         <div class="serif" style="font-size: 36px; line-height: 1.08; color: #fff">{{ V.t.hero }}</div>
         <div style="font-size: 13px; color: #EEE6D6; margin-top: 4px">{{ V.tx.k0 }}</div>
@@ -697,6 +740,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
       </button>
     </div>
+    <div style="padding: 10px 12px 0"><button @click="V.feedFromCat($event)" style="width: 100%; height: 46px; border: 0; background: #1c1a17; color: #fff; font-size: 12.5px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.swipeThem }}</button></div>
     <div class="hs" style="display: flex; gap: 8px; padding: 12px; overflow-x: auto">
       <template v-for="(ch, ch__i) in V.chips" :key="ch__i">
         <button @click="ch.pick($event)" :style="`flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid ${ch.border}; background: ${ch.bg}; color: ${ch.fg}; font-size: 12.5px; font-weight: 700`">{{ ch.label }}</button>
@@ -854,6 +898,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
         <div><b style="color: #8A6630">{{ V.v7.seenAt }}:</b> {{ V.curTrend.seen }}</div>
         <div style="margin-top: 4px"><b style="color: #8A6630">{{ V.v7.why }}:</b> {{ V.curTrend.take }}</div>
       </div>
+      <div style="padding: 10px 12px 0"><button @click="V.feedFromTrend($event)" style="width: 100%; height: 46px; border: 0; background: #1c1a17; color: #fff; font-size: 12.5px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.swipeThem }}</button></div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; padding: 12px">
         <template v-for="(p, p__i) in V.curTrend.items" :key="p__i">
           <button @click="p.open($event)" style="background: none; border: 0; padding: 0; text-align: start; color: #1d2533">
@@ -888,6 +933,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
       </template>
     </div>
     <div style="padding: 0 12px 6px; font-size: 12.5px; color: #4f5664">{{ V.resultsTxt }}</div>
+    <div style="padding: 10px 12px 0"><button @click="V.feedFromSearch($event)" style="width: 100%; height: 46px; border: 0; background: #1c1a17; color: #fff; font-size: 12.5px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.swipeThem }}</button></div>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; padding: 0 12px">
       <template v-for="(p, p__i) in V.results" :key="p__i">
         <button @click="p.open($event)" style="background: none; border: 0; padding: 0; text-align: start; color: #1d2533">
@@ -1284,6 +1330,56 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
   </template>
   </div>
 
+  <!-- FEED -->
+  <template v-if="V.isFeed">
+    <div style="position: absolute; inset: 0; background: #000; z-index: 5">
+      <div id="feed" class="hs" style="height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain">
+        <template v-for="(it, it__i) in V.feed.items" :key="it__i">
+          <div :style="`height: 100%; position: relative; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; background: ${it.bg}`">
+            <template v-if="it.showSpin"><my-spin :src="it.spin" style="position: absolute; left: 0; right: 0; top: 13%; height: 58%; display: block"></my-spin></template>
+            <template v-if="it.noSpin">
+              <template v-if="it.cut"><img :src="it.img" :alt="it.name" loading="lazy" style="position: absolute; left: 4%; right: 4%; top: 14%; width: 92%; height: 56%; object-fit: contain; mix-blend-mode: multiply"></template>
+              <template v-if="it.full"><img :src="it.img" :alt="it.name" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></template>
+            </template>
+            <div :style="`position: absolute; left: 0; right: 0; top: 0; height: 130px; background: ${it.topGrad}; pointer-events: none`"></div>
+            <div :style="`position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: ${it.grad}; pointer-events: none`"></div>
+            <div :style="`position: absolute; right: 10px; bottom: 236px; display: flex; flex-direction: column; gap: 14px; align-items: center; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; text-align: center`">
+              <button @click="it.like($event)" :aria-label="V.ck.Savetowishlist" :style="`background: none; border: 0; padding: 0; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; width: 56px`"><span :style="`display: flex; width: 46px; height: 46px; margin: 0 auto 3px; border-radius: 23px; background: ${it.railBg}; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-items: center; justify-content: center`"><svg width="23" height="23" viewBox="0 0 24 24" :fill="it.heartFill" :stroke="it.heartStroke" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>{{ it.likes }}</button>
+              <button @click="it.ar($event)" :style="`background: none; border: 0; padding: 0; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; width: 56px`"><span :style="`display: flex; width: 46px; height: 46px; margin: 0 auto 3px; border-radius: 23px; background: ${it.railBg}; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-items: center; justify-content: center`"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>{{ V.v8.yourRoom }}</button>
+              <button @click="it.add($event)" :style="`background: none; border: 0; padding: 0; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; width: 56px`"><span :style="`display: flex; width: 46px; height: 46px; margin: 0 auto 3px; border-radius: 23px; background: ${it.railBg}; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-items: center; justify-content: center`"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>{{ V.v8.add }}</button>
+              <button @click="it.share($event)" :style="`background: none; border: 0; padding: 0; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; width: 56px`"><span :style="`display: flex; width: 46px; height: 46px; margin: 0 auto 3px; border-radius: 23px; background: ${it.railBg}; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-items: center; justify-content: center`"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3"/></svg></span>{{ V.v8.share }}</button>
+            </div>
+            <div :style="`position: absolute; left: 14px; right: 76px; bottom: 84px; color: ${it.fg}`">
+              <div :style="`font-size: 10.5px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: ${it.eb}`">{{ it.eyebrow }}</div>
+              <button @click="it.open($event)" class="serif" :style="`display: block; background: none; border: 0; padding: 0; margin: 3px 0 5px; color: ${it.fg}; font-size: 27px; line-height: 1.08; text-align: start`">{{ it.name }}</button>
+              <div style="font-size: 15px; font-weight: 800">AED {{ it.priceTxt }} <span style="font-weight: 400; font-size: 12px; opacity: .85">· 4 × {{ it.instTxt }}</span></div>
+              <template v-if="it.stone">
+                <div style="display: flex; gap: 6px; align-items: center; margin-top: 10px; flex-wrap: nowrap">
+                  <template v-for="(s, s__i) in it.stones" :key="s__i">
+                    <button @click="s.pick($event)" :aria-label="s.name" :style="`width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; border: 2px solid #fff; padding: 0; background: ${s.bg}; box-shadow: ${s.ring}; overflow: hidden`"><template v-if="s.hasImg"><img :src="s.img" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></template></button>
+                  </template>
+                  <span style="font-size: 11.5px; font-weight: 700; margin-inline-start: 2px; white-space: nowrap">{{ it.stoneName }}</span>
+                </div>
+              </template>
+            </div>
+            <div style="position: absolute; left: 14px; right: 14px; bottom: 22px; display: flex; gap: 8px">
+              <button @click="it.open($event)" :style="`flex: 1; height: 48px; border: 0; background: ${it.ctaABg}; color: ${it.ctaAFg}; font-size: 12px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase`">{{ V.v8.detail }}</button>
+              <button @click="it.add($event)" style="flex: 1; height: 48px; border: 0; background: #A98B5B; color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase">{{ V.v8.addBag }}</button>
+            </div>
+          </div>
+        </template>
+      </div>
+      <div style="position: absolute; top: 0; left: 0; right: 0; padding: 12px 12px 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none">
+        <button @click="V.feedBack($event)" :aria-label="V.tx.k118" style="pointer-events: auto; width: 40px; height: 40px; border-radius: 20px; border: 0; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <span style="background: rgba(255,255,255,.92); color: #1c1a17; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; border-radius: 16px; max-width: 58%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ V.feed.title }} · {{ V.feed.counter }}</span>
+        <span style="pointer-events: auto; display: flex; background: rgba(255,255,255,.92); border-radius: 20px; padding: 3px">
+          <span style="width: 34px; height: 34px; border-radius: 17px; background: #1c1a17; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg></span>
+          <button @click="V.feedToGrid($event)" :aria-label="V.v8.gridView" style="width: 34px; height: 34px; border-radius: 17px; border: 0; background: none; color: #1c1a17; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg></button>
+        </span>
+      </div>
+    </div>
+  </template>
+
   <!-- TOUR (REELS) -->
   <template v-if="V.isTour">
     <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 68px; background: #000">
@@ -1587,7 +1683,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
     <nav class="dk-nav">
       <div class="dk-wrap dk-navrow">
         <template v-for="(c, c__i) in V.cats" :key="c__i">
-          <button :class="V.isCat && V.curCatName===c.name ? 'on' : ''" @click="c.go($event)">{{ c.name }}</button>
+          <button :class="(V.isCat || (V.isFeed && V.feedSrcCat)) && V.curCatName===c.name ? 'on' : ''" @click="c.go($event)">{{ c.name }}</button>
         </template>
         <button :class="V.isTrend ? 'on' : ''" @click="V.goTrends($event)">{{ V.v7.trends }}</button>
         <button :class="V.isTour ? 'on' : ''" @click="V.openTour0($event)">{{ V.t.tTour }}</button>
@@ -1603,7 +1699,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
   <template v-if="V.isHome">
     <section class="dk-hero">
       <div class="dk-slide" :class="hs===0 ? 'on' : ''">
-        <video data-auto="1" src="video/hero.mp4" poster="video/hero-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+        <video data-auto="1" preload="auto" src="video/hero.mp4" poster="video/hero-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
         <div class="cap"><div class="dk-wrap"><div class="serif dk-h1">{{ V.v6.quarry }}</div><div class="dk-sub">{{ V.tx.k0 }}</div>
           <div class="dk-row8"><button class="dk-btn light" @click="V.goShop($event)">{{ V.v6.shopColl }}</button><button class="dk-btn ghost" @click="V.openTour0($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>{{ V.t.tourCta }}</button></div></div></div>
       </div>
@@ -1758,7 +1854,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
     <section class="dk-banner"><img :src="V.curCat.img" alt=""><div><div class="dk-wrap"><span class="serif dk-h1">{{ V.curCatName }}</span></div></div></section>
     <div class="dk-wrap">
       <div class="dk-crumb"><button @click="V.goHome($event)">{{ V.t.tHome }}</button> / <button @click="V.goShop($event)">{{ V.t.shopAll }}</button> / <b>{{ V.curCatName }}</b></div>
-      <div class="dk-tabs left"><template v-for="(ch, ch__i) in V.chips" :key="ch__i"><button @click="ch.pick($event)" :class="ch.bg==='#0E1B2E' ? 'on' : ''">{{ ch.label }}</button></template></div>
+      <div class="dk-tabrow"><div class="dk-tabs left"><template v-for="(ch, ch__i) in V.chips" :key="ch__i"><button @click="ch.pick($event)" :class="ch.bg==='#0E1B2E' ? 'on' : ''">{{ ch.label }}</button></template></div><template v-if="!V.catSoon"><div class="dk-viewtog"><button class="" @click="V.feedFromCat($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.showcase }}</button><button class="on" @click="V.feedToGrid($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>{{ V.v8.gridView }}</button></div></template></div>
       <template v-if="V.catSoon">
         <div class="dk-panel" style="max-width:640px">
           <div class="serif dk-h2">{{ V.tx.k26 }}</div>
@@ -1780,11 +1876,60 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
     </div>
   </template>
 
+  <!-- SHOWCASE (desktop feed) -->
+  <template v-if="V.isFeed">
+    <div class="dk-wrap dk-show">
+      <div class="dk-showtop">
+        <div><div class="dk-crumb"><button @click="V.goHome($event)">{{ V.t.tHome }}</button> / <button @click="V.feedToGrid($event)">{{ V.feed.title }}</button></div><h1 class="serif">{{ V.feed.title }}</h1></div>
+        <div class="dk-showmeta"><span class="cnt">{{ V.feed.counter }}</span><div class="dk-viewtog"><button class="on" @click="V.feedFromCat($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.showcase }}</button><button class="" @click="V.feedToGrid($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>{{ V.v8.gridView }}</button></div></div>
+      </div>
+      <div class="dk-showwrap">
+        <div class="dk-showtrack" id="dkfeed">
+          <template v-for="(it, it__i) in V.feed.items" :key="it.id">
+            <section class="dk-sslide">
+              <div class="media" :class="it.cut ? 'cut' : 'full'" @click="it.open($event)">
+                <template v-if="it.showSpin"><my-spin :src="it.spin" class="spin" @click.stop></my-spin></template>
+                <template v-else><img :src="it.img" :alt="it.name" loading="lazy"></template>
+                <span class="num">{{ it.counter }}</span>
+              </div>
+              <div class="info">
+                <div class="eb">{{ it.eyebrow }}</div>
+                <button class="nm serif" @click="it.open($event)">{{ it.name }}</button>
+                <div class="rt">★ {{ it.rating }} <span>({{ it.reviews }})</span></div>
+                <div class="pr">AED {{ it.priceTxt }}</div>
+                <div class="inst">{{ it.instLine }}</div>
+                <template v-if="it.stone">
+                  <div class="stl">{{ V.t.stone }}: <b>{{ it.stoneFull }}</b></div>
+                  <div class="sts"><template v-for="(st, st__i) in it.stones" :key="st__i"><button @click="st.pick($event)" :aria-label="st.name" :style="`background:${st.bg};box-shadow:${st.ring}`"><template v-if="st.hasImg"><img :src="st.img" alt=""></template></button></template></div>
+                </template>
+                <div class="acts">
+                  <button class="dk-btn gold" @click="it.add($event)">{{ V.v8.addBag }}</button>
+                  <button class="dk-btn outline" @click="it.open($event)">{{ V.v8.detail }}</button>
+                </div>
+                <div class="mini">
+                  <button @click="it.ar($event)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>{{ V.t.viewRoom }}</button>
+                  <button @click="it.like($event)"><svg width="18" height="18" viewBox="0 0 24 24" :fill="it.heartFill" :stroke="it.heartStroke" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>{{ it.likes }}</button>
+                  <button @click="it.share($event)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3"/></svg>{{ V.v8.share }}</button>
+                </div>
+              </div>
+            </section>
+          </template>
+        </div>
+        <button class="dk-sarr l" @click="slide('dkfeed',-1)" :aria-label="V.v6.prev">⟵</button>
+        <button class="dk-sarr r" @click="slide('dkfeed',1)" :aria-label="V.v6.next">⟶</button>
+      </div>
+      <div class="dk-showhint">{{ V.v8.keys }}</div>
+      <div class="dk-showthumbs">
+        <template v-for="(it, it__i) in V.feed.items" :key="it.id"><button :class="it__i === V.feed.fi ? 'on' : ''" @click="it.jump($event)"><img :src="it.img" alt="" loading="lazy"></button></template>
+      </div>
+    </div>
+  </template>
+
   <!-- TREND -->
   <template v-if="V.isTrend">
     <section class="dk-trendhero"><span class="im"><img :src="V.curTrend.img" alt=""></span><div class="tx"><div class="dk-eyebrow">{{ V.v7.trendTitle }}</div><h1 class="serif">{{ V.curTrend.title }}</h1><p><b>{{ V.v7.seenAt }}:</b> {{ V.curTrend.seen }}</p><p><b>{{ V.v7.why }}:</b> {{ V.curTrend.take }}</p><span class="dk-muted">{{ V.curTrend.count }}</span></div></section>
     <div class="dk-wrap">
-      <div class="dk-tabs left"><template v-for="(c, c__i) in V.trendChips" :key="c__i"><button @click="c.pick($event)" :class="c.on ? 'on' : ''">{{ c.label }}</button></template></div>
+      <div class="dk-tabrow"><div class="dk-tabs left"><template v-for="(c, c__i) in V.trendChips" :key="c__i"><button @click="c.pick($event)" :class="c.on ? 'on' : ''">{{ c.label }}</button></template></div><div class="dk-viewtog"><button class="" @click="V.feedFromTrend($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.showcase }}</button><button class="on" @click="V.feedToGrid($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>{{ V.v8.gridView }}</button></div></div>
       <div class="dk-grid4 cards">
         <template v-for="(p, p__i) in V.curTrend.items" :key="p__i">
           <button class="dk-pc" @click="p.open($event)">
@@ -1944,7 +2089,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
         <div class="dk-panel" style="display:flex;gap:12px;align-items:center;max-width:520px"><img :src="V.visualImg" alt="" style="width:80px;height:80px;object-fit:cover;border-radius:8px"><span><b>{{ V.tx.k41 }}</b><br>{{ V.tx.k42 }}</span></div>
       </template>
       <div class="dk-chips big"><template v-for="(w, w__i) in V.popular" :key="w__i"><button @click="w.pick($event)">{{ w.label }}</button></template></div>
-      <div class="dk-muted" style="margin:8px 0 14px">{{ V.resultsTxt }}</div>
+      <div class="dk-tabrow"><div class="dk-muted" style="margin:8px 0 14px">{{ V.resultsTxt }}</div><div class="dk-viewtog"><button class="" @click="V.feedFromSearch($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.showcase }}</button><button class="on" @click="V.feedToGrid($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>{{ V.v8.gridView }}</button></div></div>
       <div class="dk-grid4 cards">
         <template v-for="(p, p__i) in V.results" :key="p__i">
           <button class="dk-pc" @click="p.open($event)">
