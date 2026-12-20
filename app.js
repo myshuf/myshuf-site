@@ -820,13 +820,22 @@ class MySpin extends HTMLElement{
     this.load();}
   attributeChangedCallback(){if(this._in)this.load();}
   frame(i){this._f=i;this._in.style.backgroundPosition=(i/16*100)+'% 0';}
-  load(){const src=this.getAttribute('src');if(!src||src===this._src)return;this._src=src;this.frame(8);this._in.style.backgroundImage='url('+src+')';const im=new Image();im.onload=()=>{if(this._src===src)this.play();};im.src=src;}
+  load(){const src=this.getAttribute('src');if(!src||src===this._src)return;const first=!this._src;this._src=src;const el=this._in;const t0=performance.now();if(!first){el.style.transition='opacity .16s ease';el.style.opacity='0';}const im=new Image();const show=()=>{if(this._src!==src)return;const w=first?0:Math.max(0,300-(performance.now()-t0));setTimeout(()=>{if(this._src!==src)return;this.frame(8);el.style.backgroundImage='url('+src+')';el.style.transition='opacity .5s ease';el.style.opacity='1';this.play();},w);};im.onload=show;im.onerror=show;im.src=src;}
   play(delay){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;this._stop=false;clearTimeout(this._tm);
     /* Slow swing (Peter, 20 Dec 2026): ease one way, ease through to the other side, ease back to centre. 0.9 s + 1.8 s + 0.9 s, +-30 deg (5 deg per frame). */
     const A=30,K=[[0,0],[900,A],[2700,-A],[3600,0]],ez=u=>0.5-0.5*Math.cos(Math.PI*u);let t0=null;const step=t=>{if(this._stop||!this.isConnected)return;if(t0===null)t0=t;const e=t-t0;if(e>=3600){this.frame(8);return;}let i=0;while(e>K[i+1][0])i++;const u=(e-K[i][0])/(K[i+1][0]-K[i][0]);const x=K[i][1]+(K[i+1][1]-K[i][1])*ez(u);this.frame(Math.max(0,Math.min(16,8+Math.round(x/5))));requestAnimationFrame(step);};
     this._tm=setTimeout(()=>requestAnimationFrame(step),delay===undefined?2000:delay);}
 }
 if(!customElements.get('my-spin'))customElements.define('my-spin',MySpin);
+/* Stone change = a fresh photo every time (Peter, 20 Dec 2026): fade out, wait for the new picture, fade in. */
+(function(){const fresh=(img,hide)=>{const tok=(img._ft||0)+1;img._ft=tok;const t0=performance.now();if(hide!==false){img.style.transition='none';img.style.opacity='0';}
+  const go=()=>{if(img._ft!==tok)return;const w=Math.max(0,300-(performance.now()-t0));setTimeout(()=>{if(img._ft!==tok)return;img.style.transition='opacity .5s ease';img.style.opacity='1';},w);};
+  const wait=()=>{if(img.complete&&img.naturalWidth){(img.decode?img.decode().catch(()=>{}):Promise.resolve()).then(go);}else{img.addEventListener('load',go,{once:true});img.addEventListener('error',go,{once:true});}};requestAnimationFrame(wait);};
+ const isStone=(v)=>typeof v==='string'&&/(^|\/)stone\//.test(v);
+ const inMedia=(el)=>el.closest&&el.closest('.dk-mainimg,.dk-sslide .media,.twist-wrap,[data-pdp]')||el.classList.contains('twist');
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){const el=m.target;if(el.tagName!=='IMG')continue;const nv=el.getAttribute('src');if(nv===m.oldValue)continue;if(isStone(nv)||isStone(m.oldValue)||inMedia(el))if(m.oldValue)fresh(el);}
+  else for(const n of m.addedNodes){if(n.nodeType!==1)continue;const ims=n.tagName==='IMG'?[n]:[...n.querySelectorAll('img.twist')];for(const im of ims)if(im.classList.contains('twist'))fresh(im);}}})
+ .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src'],attributeOldValue:true});})();
 const kick=()=>document.querySelectorAll('video[data-auto]').forEach(v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{});}if(!v._k){v._k=1;['loadedmetadata','canplay','stalled','suspend'].forEach(e=>v.addEventListener(e,()=>{if(v.paused&&v.isConnected)kick();}));}});
 const playVids=()=>{[0,60,400,1200,3000].forEach(t=>setTimeout(kick,t));};
 ['pointerdown','touchstart','scroll','keydown'].forEach(e=>window.addEventListener(e,kick,{passive:true}));document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick();});
