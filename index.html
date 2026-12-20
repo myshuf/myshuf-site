@@ -494,6 +494,34 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 .dk-showthumbs button:hover{opacity:1}
 .dk-showthumbs img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block}
 @media (max-width:1100px){.dk-sslide{grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr)}.dk-sslide .info{padding:28px}.dk-sarr.l{left:6px}.dk-sarr.r{right:6px}}
+.arx{position:fixed;inset:0;z-index:9999;background:#F7F2E8;display:flex;flex-direction:column;font-family:Lato,system-ui,sans-serif;color:#1c1a17;overflow:auto}
+.arx-top{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
+.arx-x{width:40px;height:40px;border-radius:20px;border:0;background:#fff;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer}
+.arx-tt{text-align:center;display:flex;flex-direction:column}.arx-tt b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:22px}.arx-tt small{font-size:12px;color:#777}
+.arx-stage{position:relative;flex:1 1 auto;min-height:300px;margin:4px 14px 0;background:radial-gradient(ellipse at 50% 70%,#fff 0,#efe9de 70%);border-radius:18px;overflow:hidden}
+.arx-mv{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;background:transparent}
+.arx-dim{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);padding:6px 10px;border-radius:14px;font-size:12px;color:#444}
+.arx-load{position:absolute;right:12px;top:12px;display:flex;gap:8px;align-items:center;font-size:12px;color:#666;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:14px}
+.arx-load i{width:12px;height:12px;border:2px solid #C9A66B;border-top-color:transparent;border-radius:50%;animation:arxs 1s linear infinite}
+@keyframes arxs{to{transform:rotate(360deg)}}
+.arx-stones{display:flex;gap:10px;overflow-x:auto;padding:12px 14px 2px;scrollbar-width:none}
+.arx-stones button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex:0 0 auto}
+.arx-stones span{width:40px;height:40px;border-radius:50%;background-size:cover;border:3px solid #fff;box-shadow:0 0 0 1px #d9cfbd}
+.arx-stones button.on span{box-shadow:0 0 0 2px #0E1B2E}.arx-stones small{font-size:11px;color:#555}
+.arx-steps{list-style:none;margin:10px 14px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.arx-steps li{display:flex;gap:10px;align-items:center;font-size:13px;color:#333}
+.arx-steps i{font-style:normal;width:24px;height:24px;border-radius:12px;background:#0E1B2E;color:#EEE6D6;display:flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 auto}
+.arx-cta{display:flex;flex-direction:column;gap:8px;padding:14px 14px calc(env(safe-area-inset-bottom) + 14px)}
+.arx-go{height:54px;border:0;border-radius:27px;background:#0E1B2E;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.arx-go:disabled{opacity:.55}
+.arx-add{height:48px;border:1px solid #0E1B2E;border-radius:24px;background:#fff;color:#0E1B2E;font-size:15px;font-weight:700;cursor:pointer;padding:0 20px}
+.arx-alt{height:48px;border:0;background:none;color:#8A6630;font-weight:700;cursor:pointer;text-decoration:underline}
+.arx-back{margin:0 14px 14px;padding:10px 12px;background:#EEE6D6;border-radius:12px;font-size:13px}
+.arx-qr{display:flex;gap:22px;align-items:center;padding:18px 24px 26px;max-width:760px;margin:0 auto}
+.arx-qrbox{background:#fff;padding:10px;border-radius:12px;flex:0 0 auto}.arx-qrbox svg,.arx-qrbox img{display:block;width:170px;height:170px}
+.arx-qr b{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500}.arx-qr p{font-size:14px;color:#555;margin:6px 0 14px}
+.arx-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media (min-width:768px){.arx{background:rgba(14,27,46,.55);padding:4vh 0}.arx>*{width:min(860px,92vw);margin-left:auto;margin-right:auto;background:#F7F2E8}.arx-top{border-radius:18px 18px 0 0;padding:14px}.arx-stage{margin:0 auto;border-radius:0;min-height:52vh;flex:0 0 auto}.arx-stones{padding:14px 24px}.arx-qr{border-radius:0 0 18px 18px;max-width:none;width:min(860px,92vw)}}
 
 #app>.mx:not(.dk){border-radius:36px;box-shadow:0 30px 80px rgba(14,27,46,.25)}
 @media (max-width:520px){body{display:block;background:#F7F2E8}#app>.mx:not(.dk){width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
@@ -1622,6 +1650,52 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
   </template>
 </div>
 </script>
+<script type="text/x-template" id="tplar">
+<template v-if="ar.open">
+<div class="arx" :dir="V.dir" role="dialog" aria-modal="true" :aria-label="arT('title')">
+  <div class="arx-top">
+    <button class="arx-x" @click="arClose" :aria-label="arT('close')">✕</button>
+    <div class="arx-tt"><b>{{ arT('title') }}</b><small>{{ ar.name }}<template v-if="ar.stoneName"> · {{ ar.stoneName }}</template></small></div>
+    <span style="width:40px"></span>
+  </div>
+  <div class="arx-stage">
+    <model-viewer id="arxmv" :src="ar.g" :poster="ar.img" :alt="ar.name" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="1.1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" loading="eager" reveal="auto" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" :ar-placement="ar.place" @load="arLoaded" @ar-status="arStatus" class="arx-mv"><span slot="ar-button"></span><span slot="progress-bar"></span></model-viewer>
+    <span class="arx-dim">{{ ar.dims }} · {{ arT('true') }}</span>
+    <template v-if="!ar.ready"><span class="arx-load"><i></i>{{ arT('prep') }}</span></template>
+  </div>
+  <template v-if="ar.stones.length > 1">
+    <div class="arx-stones">
+      <template v-for="s in ar.stones" :key="s.id"><button :class="s.id===ar.st ? 'on' : ''" @click="arStone(s)" :aria-label="s.short"><span :style="s.img ? ('background-image:url('+s.img+')') : ('background:'+s.bg)"></span><small>{{ s.short }}</small></button></template>
+    </div>
+  </template>
+  <template v-if="ar.mode==='phone'">
+    <ol class="arx-steps">
+      <li><i>1</i><span>{{ arT('s1') }}</span></li>
+      <li><i>2</i><span>{{ arT('s2') }}</span></li>
+      <li><i>3</i><span>{{ arT('s3') }}</span></li>
+    </ol>
+    <div class="arx-cta">
+      <button class="arx-go" :disabled="!ar.ready" @click="arGo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>{{ ar.ready ? arT('go') : arT('prep') }}</button>
+      <button class="arx-add" @click="arAdd">{{ arT('add') }} · {{ ar.price }}</button>
+    </div>
+    <template v-if="ar.back"><div class="arx-back">{{ arT('back') }}</div></template>
+  </template>
+  <template v-else-if="ar.mode==='nosup'">
+    <div class="arx-back">{{ arT('nosup') }}</div>
+    <div class="arx-cta"><button class="arx-go" @click="arDemo">{{ arT('demo') }}</button><button class="arx-add" @click="arAdd">{{ arT('add') }} · {{ ar.price }}</button></div>
+  </template>
+  <template v-else>
+    <div class="arx-qr">
+      <div class="arx-qrbox" v-html="ar.qr"></div>
+      <div><b>{{ arT('qrT') }}</b><p>{{ arT('qrS') }}</p>
+        <div class="arx-row"><button class="arx-add" @click="arAdd">{{ arT('add') }} · {{ ar.price }}</button><button class="arx-alt" @click="arDemo">{{ arT('demo') }}</button></div>
+      </div>
+    </div>
+  </template>
+</div>
+</template>
+
+</script>
 <script type="text/x-template" id="tpld">
 <div class="mx dk" :dir="V.dir">
   <div class="dk-util">
@@ -2629,7 +2703,8 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 </script>
 <script>self.ModelViewerElement=self.ModelViewerElement||{};self.ModelViewerElement.meshoptDecoderLocation="meshopt_decoder.js";</script>
 <script type="module" src="model-viewer.min.js"></script>
+<script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=e2fea70884"></script>
+<script src="app.js?v=e1f0616570"></script>
 </body>
 </html>
