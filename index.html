@@ -377,11 +377,80 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 .dk-foot .fh{color:var(--gold)}
 .dk-fab{border-radius:0!important;background:#1c1a17!important}
 /* photo twist */
-@keyframes dktwist{0%{transform:perspective(1300px) rotateY(0)}28%{transform:perspective(1300px) rotateY(-16deg)}64%{transform:perspective(1300px) rotateY(13deg)}100%{transform:perspective(1300px) rotateY(0)}}
-.twist{animation:dktwist 1.7s cubic-bezier(.45,.05,.35,1) both;transform-origin:50% 55%}
+@keyframes dktwist{0%{transform:perspective(1300px) rotateY(0deg)}3.8%{transform:perspective(1300px) rotateY(-5.89deg)}7.7%{transform:perspective(1300px) rotateY(-11.72deg)}11.5%{transform:perspective(1300px) rotateY(-15.03deg)}15.4%{transform:perspective(1300px) rotateY(-16.01deg)}19.2%{transform:perspective(1300px) rotateY(-15.05deg)}23.1%{transform:perspective(1300px) rotateY(-12.68deg)}26.9%{transform:perspective(1300px) rotateY(-9.46deg)}30.8%{transform:perspective(1300px) rotateY(-5.92deg)}34.6%{transform:perspective(1300px) rotateY(-2.52deg)}38.5%{transform:perspective(1300px) rotateY(0.42deg)}42.3%{transform:perspective(1300px) rotateY(2.67deg)}46.2%{transform:perspective(1300px) rotateY(4.15deg)}50.0%{transform:perspective(1300px) rotateY(4.86deg)}53.8%{transform:perspective(1300px) rotateY(4.89deg)}57.7%{transform:perspective(1300px) rotateY(4.39deg)}61.5%{transform:perspective(1300px) rotateY(3.53deg)}65.4%{transform:perspective(1300px) rotateY(2.47deg)}69.2%{transform:perspective(1300px) rotateY(1.38deg)}73.1%{transform:perspective(1300px) rotateY(0.38deg)}76.9%{transform:perspective(1300px) rotateY(-0.45deg)}80.8%{transform:perspective(1300px) rotateY(-1.05deg)}84.6%{transform:perspective(1300px) rotateY(-1.40deg)}88.5%{transform:perspective(1300px) rotateY(-1.53deg)}92.3%{transform:perspective(1300px) rotateY(-1.47deg)}96.2%{transform:perspective(1300px) rotateY(-1.26deg)}100.0%{transform:perspective(1300px) rotateY(-0.96deg)}100%{transform:perspective(1300px) rotateY(0)}}
+.twist{animation:dktwist 2.6s linear .15s both;transform-origin:50% 55%}
 @media (prefers-reduced-motion: reduce){.twist{animation:none}}
 @media (max-width:1180px){.dk-track{grid-auto-columns:calc((100% - 48px)/3)}.dk-title{font-size:44px}.dk-utilinks span:nth-child(n+3){display:none}}
 @media (max-width:1000px){.dk-track{grid-auto-columns:calc((100% - 24px)/2)}.dk-track.cats{grid-auto-columns:calc((100% - 24px)/2)}.dk-headrow{grid-template-columns:1fr auto auto}.dk-navrow{justify-content:flex-start}.dk-utilinks{display:none}.dk-gallery{grid-template-columns:1fr}.dk-thumbs{flex-direction:row;order:2}}
+/* v3: 3D in the photo, trends, full-page tour */
+.dk-thumbs .t360{position:relative}
+.dk-thumbs .t360 .badge360{position:absolute;left:4px;bottom:4px;font-size:10px;font-weight:700;letter-spacing:.06em;color:#fff;background:rgba(28,26,23,.72);padding:2px 6px;line-height:1.3}
+.dk-mainimg.tap{cursor:grab}
+.dk-mainimg .hint{display:flex;align-items:center;gap:6px;color:#444}
+.dk-back3d{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:3;background:#fff!important;border:1px solid var(--line)!important;padding:8px 14px!important;font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.dk-back3d:hover{color:var(--gold)}
+.dk-shownin{position:absolute;top:16px;inset-inline-start:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#777;background:rgba(255,255,255,.85);padding:4px 10px;pointer-events:none;z-index:2}
+.dk-eyebrow{text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#999;margin-top:84px}
+.dk-trends .dk-title{margin-top:10px;margin-bottom:10px}
+.dk-sub2{text-align:center;color:#777;margin:0 0 34px;font-size:15px}
+.dk-trendgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:280px;gap:14px}
+.dk-trendgrid button{position:relative;overflow:hidden;background:var(--soft);text-align:start!important;padding:0!important;display:block!important}
+.dk-trendgrid .tg0{grid-column:span 2;grid-row:span 2}.dk-trendgrid .tg1{grid-row:span 2}
+.dk-trendgrid .im{position:absolute;inset:0}.dk-trendgrid img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .8s ease}
+.dk-trendgrid button:hover img{transform:scale(1.04)}
+.dk-trendgrid .tx{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 18px;background:linear-gradient(rgba(28,26,23,0),rgba(28,26,23,.72));color:#fff;display:flex;flex-direction:column;gap:4px}
+.dk-trendgrid small{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#E6CFA0}
+.dk-trendgrid b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;line-height:1.1}
+.dk-trendgrid .tg0 b{font-size:40px}
+.dk-trendgrid i{font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.dk-trendhero{display:grid;grid-template-columns:1.2fr 1fr;min-height:440px;background:var(--soft)}
+.dk-trendhero .im{overflow:hidden}.dk-trendhero img{width:100%;height:100%;max-height:520px;object-fit:cover;mix-blend-mode:multiply;display:block}
+.dk-trendhero .tx{padding:56px 60px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.dk-trendhero .dk-eyebrow{text-align:start;margin:0}
+.dk-trendhero h1{font-family:'Cormorant Garamond',serif;font-weight:300;color:var(--gold);font-size:52px;line-height:1.05;margin:0 0 8px}
+.dk-trendhero p{margin:0;color:#444;line-height:1.55}.dk-trendhero p b{color:var(--gold2);font-weight:700}
+.dk-tour{padding-bottom:60px}
+.dk-tourgrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:36px;align-items:start;margin-top:12px}
+.dk-tourstage{position:relative;aspect-ratio:1/1;max-height:calc(100vh - 210px);width:100%;overflow:hidden;background:#111;margin:0 auto}
+.dk-tourstage .kb2{width:100%;height:100%;object-fit:cover;display:block;animation:dkkb 22s ease-in-out infinite alternate}
+@keyframes dkkb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.dk-hot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%!important;background:rgba(255,255,255,.95)!important;box-shadow:0 0 0 6px rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.25);display:flex!important;align-items:center;justify-content:center;z-index:2;animation:dkpulse 2.4s ease-in-out infinite}
+.dk-hot span{font-size:13px;font-weight:900;color:#1c1a17}
+.dk-hot.on,.dk-hot:hover{background:var(--gold)!important}.dk-hot.on span,.dk-hot:hover span{color:#fff}
+@keyframes dkpulse{0%,100%{box-shadow:0 0 0 6px rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 12px rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.25)}}
+.dk-hotcard{position:absolute;z-index:3;margin:26px 0 0 -20px;width:300px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25);display:flex;gap:12px;padding:12px}
+.dk-hotcard.flip{margin-left:-280px}.dk-hotcard.low{transform:translateY(calc(-100% - 52px))}
+.dk-hotcard img{width:86px;height:86px;object-fit:cover;background:var(--soft);flex-shrink:0}
+.dk-hotcard b{display:block;font-size:14px;line-height:1.3}.dk-hotcard span{display:block;color:var(--gold2);font-weight:700;font-size:14px;margin:2px 0 8px}
+.dk-btn.small{height:34px!important;padding:0 12px!important;font-size:11.5px!important;border-radius:0!important;letter-spacing:.06em;text-transform:uppercase;background:#1c1a17!important;color:#fff!important}
+.dk-btn.small.gold,.dk-btn.gold{background:var(--gold)!important;color:#fff!important;border-radius:0!important}
+.dk-tarr{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;background:rgba(255,255,255,.92)!important;font-size:20px!important;color:#1c1a17;z-index:2}
+.dk-tarr.l{left:16px}.dk-tarr.r{right:16px}.dk-tarr:hover{color:var(--gold)}
+.dk-tcount{position:absolute;top:16px;left:16px;background:rgba(28,26,23,.6);color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px}
+.dk-thint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.88);font-size:12px;letter-spacing:.08em;color:#444;padding:5px 12px;white-space:nowrap;pointer-events:none}
+.dk-tourside .dk-eyebrow{text-align:start;margin:4px 0 0}
+.dk-tourside h1{font-family:'Cormorant Garamond',serif;font-weight:300;color:var(--gold);font-size:46px;line-height:1.05;margin:6px 0 8px}
+.dk-tlabel{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#999;margin:22px 0 8px;border-top:1px solid var(--line);padding-top:18px}
+.dk-tpiece{display:grid;grid-template-columns:28px 76px minmax(0,1fr) 40px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dk-tpiece.on{background:var(--soft)}
+.dk-tpiece .num{width:28px;height:28px;border-radius:50%!important;border:1px solid var(--gold)!important;color:var(--gold);font-weight:900;font-size:12px}
+.dk-tpiece.on .num{background:var(--gold)!important;color:#fff}
+.dk-tpiece .pimg img{width:76px;height:76px;object-fit:cover;background:var(--soft);display:block}
+.dk-tpiece .pinfo b{font-size:14px;line-height:1.3;font-weight:700;text-align:start}.dk-tpiece .pinfo span{display:block;color:var(--gold2);font-weight:700;font-size:14px}.dk-tpiece .pinfo small{display:block;color:#888;font-size:11.5px}
+.dk-icob{width:40px;height:40px;border:1px solid var(--line)!important;display:flex!important;align-items:center;justify-content:center;color:var(--ink)}.dk-icob:hover{color:var(--gold);border-color:var(--gold)!important}
+.dk-ttotal{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 12px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#777}.dk-ttotal b{font-size:22px;color:var(--gold2);letter-spacing:0}
+.dk-troomstrip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:22px}
+.dk-troomstrip button{position:relative;aspect-ratio:4/3;overflow:hidden;padding:0!important;border:2px solid transparent!important;display:block!important}
+.dk-troomstrip button.on{border-color:var(--gold)!important}
+.dk-troomstrip img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.85)}
+.dk-troomstrip span{position:absolute;left:8px;bottom:6px;color:#fff;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+@media (max-width:1180px){.dk-tourgrid{grid-template-columns:minmax(0,1fr) 340px}.dk-trendgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.dk-troomstrip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1000px){.dk-tourgrid,.dk-trendhero{grid-template-columns:1fr}.dk-trendgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dk-trendgrid .tg0{grid-column:span 2}}
+.dk-back3d{left:auto;right:16px;transform:none}
+.dk-trendgrid .tg1{grid-row:auto}
+.dk-tpiece .num{width:28px!important;height:28px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;border-radius:50%!important}
+.dk-hotcard{width:340px}.dk-hotcard.flip{margin-left:-320px}
+.dk-hotcard .dk-btn.small{white-space:nowrap}
 
 #app>.mx:not(.dk){border-radius:36px;box-shadow:0 30px 80px rgba(14,27,46,.25)}
 @media (max-width:520px){body{display:block;background:#F7F2E8}#app>.mx:not(.dk){width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
@@ -417,7 +486,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
   </div>
   </template>
 
-  <div class="hs" style="flex: 1; overflow-y: auto">
+  <div id="mscroll" class="hs" style="flex: 1; overflow-y: auto">
 
   <!-- HOME -->
   <template v-if="V.isHome">
@@ -473,10 +542,24 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
         <button @click="p.open($event)" style="flex: 0 0 220px; background: none; border: 0; padding: 0; text-align: start; color: #1d2533">
           <span style="display: block; position: relative">
             <img :src="p.img" :alt="p.name" style="width: 220px; height: 275px; object-fit: cover; border-radius: 14px; display: block; background: #e3d9c6">
-            <span style="position: absolute; left: 8px; top: 8px; background: #F7F2E8; color: #0E1B2E; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 10px">{{ p.badge }}</span>
+            <template v-if="p.badge"><span style="position: absolute; left: 8px; top: 8px; background: #F7F2E8; color: #0E1B2E; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 10px">{{ p.badge }}</span></template>
           </span>
           <span style="display: block; padding: 7px 2px 0; font-size: 13px; font-weight: 700">{{ p.name }}</span>
           <span style="display: flex; justify-content: space-between; padding: 0 2px; font-size: 12.5px"><span style="color: #8A6630">★ {{ p.rating }} <span style="color: #5d6573">({{ p.reviews }})</span></span><b>AED {{ p.priceTxt }}</b></span>
+        </button>
+      </template>
+    </div>
+
+    <div style="padding: 24px 12px 2px"><div style="font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #8A6630; text-transform: uppercase">{{ V.v7.trends }}</div><div class="serif" style="font-size: 24px; color: #0E1B2E; line-height: 1.15">{{ V.v7.trendTitle }}</div><div style="font-size: 12.5px; color: #4f5664; margin-top: 2px">{{ V.v7.trendSub }}</div></div>
+    <div class="hs" style="display: flex; gap: 10px; padding: 10px 12px 0; overflow-x: auto; scroll-snap-type: x mandatory">
+      <template v-for="(tr, tr__i) in V.trends" :key="tr__i">
+        <button @click="tr.open($event)" style="flex: 0 0 74%; scroll-snap-align: start; position: relative; height: 360px; border: 0; padding: 0; border-radius: 16px; overflow: hidden; background: #f4f2ef; text-align: start">
+          <img :src="tr.img" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: multiply">
+          <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 14px 14px; background: linear-gradient(rgba(14,27,46,0), rgba(14,27,46,.85)); color: #fff">
+            <span style="display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #E6CFA0">{{ tr.seen }}</span>
+            <span class="serif" style="display: block; font-size: 23px; line-height: 1.1; margin-top: 3px">{{ tr.title }}</span>
+            <span style="display: block; font-size: 12px; margin-top: 6px; font-weight: 700">{{ tr.count }} →</span>
+          </span>
         </button>
       </template>
     </div>
@@ -631,7 +714,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
         <button @click="p.open($event)" style="background: none; border: 0; padding: 0; text-align: start; color: #1d2533">
           <span style="display: block; position: relative">
             <img :src="p.img" :alt="p.name" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; background: #e3d9c6">
-            <span style="position: absolute; left: 7px; top: 7px; background: #F7F2E8; color: #0E1B2E; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 10px">{{ p.badge }}</span>
+            <template v-if="p.badge"><span style="position: absolute; left: 7px; top: 7px; background: #F7F2E8; color: #0E1B2E; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 10px">{{ p.badge }}</span></template>
           </span>
           <span style="display: block; font-size: 13px; font-weight: 700; margin-top: 6px; line-height: 1.25">{{ p.name }}</span>
           <span style="display: block; font-size: 11.5px; color: #8A6630">★ {{ p.rating }} ({{ p.reviews }})</span>
@@ -645,13 +728,13 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
   <!-- PRODUCT -->
   <template v-if="V.isProduct">
     <div style="position: relative; height: 460px; background: #efe9de">
-      <template v-if="V.isSpinV"><my-spin :src="V.m3s" style="display: block; width: 100%; height: 100%; background: #fff"></my-spin></template>
-      <template v-if="V.is3dV"><model-viewer :src="V.m3g" :alt="V.curName" camera-controls touch-action="pan-y" interaction-prompt="auto" interaction-prompt-threshold="600" ar ar-modes="webxr quick-look scene-viewer" shadow-intensity="1" exposure="1.05" environment-image="neutral" style="width: 100%; height: 100%; background: #f3f1ee; --poster-color: #f3f1ee"><button slot="ar-button" style="position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%); height: 40px; padding: 0 16px; border-radius: 20px; border: 0; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 12.5px; white-space: nowrap">{{ V.v6.inRoom }}</button></model-viewer></template>
-      <template v-if="V.isImgV"><img class="twist" :key="V.imgKey" :src="V.curImg" :alt="V.curName" style="width: 100%; height: 100%; object-fit: cover; display: block"></template>
-      <div style="position: absolute; top: 12px; left: 56px; right: 56px; display: flex; justify-content: center; gap: 6px; pointer-events: none">
-        <template v-if="V.hasSpin"><button @click="V.showSpinV($event)" style="pointer-events: auto; height: 30px; padding: 0 10px; border-radius: 15px; border: 0; background: rgba(255,255,255,.92); color: #0E1B2E; font-size: 11.5px; font-weight: 800">⟲ {{ V.v6.turn }}</button></template>
-        <template v-if="V.has3d"><button @click="V.show3dV($event)" style="pointer-events: auto; height: 30px; padding: 0 10px; border-radius: 15px; border: 0; background: #0E1B2E; color: #fff; font-size: 11.5px; font-weight: 800">3D</button></template>
+      <div @click="V.photoTap($event)" style="position: absolute; inset: 0">
+        <template v-if="V.isSpinV"><my-spin :src="V.m3s" style="display: block; width: 100%; height: 100%; background: #fff"></my-spin></template>
+        <template v-if="V.isImgV"><img class="twist" :key="V.imgKey" :src="V.curImg" :alt="V.curName" style="width: 100%; height: 100%; object-fit: cover; display: block"></template>
       </div>
+      <template v-if="V.is3dV"><model-viewer :src="V.m3g" :poster="V.curImg" auto-rotate-delay="0" :alt="V.curName" camera-controls touch-action="pan-y" interaction-prompt="auto" interaction-prompt-threshold="600" ar ar-modes="webxr quick-look scene-viewer" shadow-intensity="1" exposure="1.05" environment-image="neutral" style="width: 100%; height: 100%; background: #f3f1ee; --poster-color: #f3f1ee"><button slot="ar-button" style="position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%); height: 40px; padding: 0 16px; border-radius: 20px; border: 0; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 12.5px; white-space: nowrap">{{ V.v6.inRoom }}</button></model-viewer></template>
+      <template v-if="V.is3dV"><button @click="V.backToPhoto($event)" style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); height: 32px; padding: 0 12px; border-radius: 16px; border: 0; background: rgba(255,255,255,.94); color: #0E1B2E; font-size: 11.5px; font-weight: 800; white-space: nowrap">{{ V.v7.backPhotos }}</button></template>
+      <template v-if="V.has3d"><template v-if="V.isNot3dV"><span style="position: absolute; top: 14px; left: 50%; transform: translateX(-50%); height: 30px; padding: 0 11px; border-radius: 15px; background: rgba(255,255,255,.94); color: #0E1B2E; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 5px; white-space: nowrap; pointer-events: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>{{ V.v7.turnHint }}</span></template></template>
       <button @click="V.goBack($event)" :aria-label="V.tx.k118" style="position: absolute; top: 10px; left: 10px; width: 40px; height: 40px; border-radius: 20px; border: 0; background: rgba(255,255,255,.92)">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
       </button>
@@ -748,6 +831,40 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
       </template>
     </div>
     <div style="height: 110px"></div>
+  </template>
+
+  <!-- TREND -->
+  <template v-if="V.isTrend">
+    <div style="background: #fff">
+      <div style="position: relative; height: 300px; background: #f4f2ef">
+        <img :src="V.curTrend.img" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: multiply">
+        <button @click="V.goBack($event)" :aria-label="V.tx.k118" style="position: absolute; top: 10px; left: 10px; width: 40px; height: 40px; border-radius: 20px; border: 0; background: rgba(255,255,255,.92)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 14px 14px; background: linear-gradient(rgba(14,27,46,0), rgba(14,27,46,.85)); color: #fff">
+          <div style="font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #E6CFA0">{{ V.v7.trendTitle }}</div>
+          <div class="serif" style="font-size: 28px; line-height: 1.1">{{ V.curTrend.title }}</div>
+        </div>
+      </div>
+      <div class="hs" style="display: flex; gap: 6px; padding: 12px 12px 4px; overflow-x: auto">
+        <template v-for="(c, c__i) in V.trendChips" :key="c__i">
+          <template v-if="c.on"><button @click="c.pick($event)" style="flex-shrink: 0; height: 34px; padding: 0 13px; border-radius: 17px; border: 1px solid #0E1B2E; background: #0E1B2E; color: #fff; font-size: 12px; font-weight: 700">{{ c.label }}</button></template>
+          <template v-if="c.off"><button @click="c.pick($event)" style="flex-shrink: 0; height: 34px; padding: 0 13px; border-radius: 17px; border: 1px solid #d9cfbd; background: #fff; color: #1d2533; font-size: 12px; font-weight: 700">{{ c.label }}</button></template>
+        </template>
+      </div>
+      <div style="padding: 8px 14px 4px; font-size: 13px; color: #1d2533; line-height: 1.5">
+        <div><b style="color: #8A6630">{{ V.v7.seenAt }}:</b> {{ V.curTrend.seen }}</div>
+        <div style="margin-top: 4px"><b style="color: #8A6630">{{ V.v7.why }}:</b> {{ V.curTrend.take }}</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; padding: 12px">
+        <template v-for="(p, p__i) in V.curTrend.items" :key="p__i">
+          <button @click="p.open($event)" style="background: none; border: 0; padding: 0; text-align: start; color: #1d2533">
+            <span style="display: block; height: 200px; border-radius: 12px; overflow: hidden; background: #f4f2ef"><img :src="p.img" :alt="p.name" style="width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: multiply"></span>
+            <span style="display: block; padding: 6px 2px 0; font-size: 12.5px; font-weight: 700; line-height: 1.3">{{ p.name }}</span>
+            <span style="display: block; padding: 0 2px; font-size: 12.5px"><b>AED {{ p.priceTxt }}</b></span>
+          </button>
+        </template>
+      </div>
+      <div style="height: 30px"></div>
+    </div>
   </template>
 
   <!-- SEARCH -->
@@ -1472,7 +1589,8 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
         <template v-for="(c, c__i) in V.cats" :key="c__i">
           <button :class="V.isCat && V.curCatName===c.name ? 'on' : ''" @click="c.go($event)">{{ c.name }}</button>
         </template>
-        <button @click="V.openTour0($event)">{{ V.t.tTour }}</button>
+        <button :class="V.isTrend ? 'on' : ''" @click="V.goTrends($event)">{{ V.v7.trends }}</button>
+        <button :class="V.isTour ? 'on' : ''" @click="V.openTour0($event)">{{ V.t.tTour }}</button>
         <button @click="V.goClub($event)">{{ V.tx.k10 }}</button>
         <button @click="V.goTrade($event)">{{ V.accountLinks[6].label }}</button>
       </div>
@@ -1540,6 +1658,19 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
       </div>
       <div class="dk-pager"><button @click="slide('tr-new',-1)" :aria-label="V.v6.prev">⟵</button><span>{{ pg['tr-new'] || '1 / ' + Math.ceil(V.newArrivals.length/4) }}</span><button @click="slide('tr-new',1)" :aria-label="V.v6.next">⟶</button></div>
     </div>
+
+    <section class="dk-trends">
+      <div class="dk-wrap">
+        <div class="dk-eyebrow">{{ V.v7.trends }}</div>
+        <h2 class="serif dk-title">{{ V.v7.trendTitle }}</h2>
+        <p class="dk-sub2">{{ V.v7.trendSub }}</p>
+        <div class="dk-trendgrid">
+          <template v-for="(tr, tr__i) in V.trends" :key="tr__i">
+            <button :class="'tg' + tr__i" @click="tr.open($event)"><span class="im"><img :src="tr.img" alt="" loading="lazy"></span><span class="tx"><small>{{ tr.seen }}</small><b class="serif">{{ tr.title }}</b><i>{{ tr.count }} ⟶</i></span></button>
+          </template>
+        </div>
+      </div>
+    </section>
 
     <section class="dk-band">
       <div class="dk-wrap">
@@ -1649,6 +1780,73 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
     </div>
   </template>
 
+  <!-- TREND -->
+  <template v-if="V.isTrend">
+    <section class="dk-trendhero"><span class="im"><img :src="V.curTrend.img" alt=""></span><div class="tx"><div class="dk-eyebrow">{{ V.v7.trendTitle }}</div><h1 class="serif">{{ V.curTrend.title }}</h1><p><b>{{ V.v7.seenAt }}:</b> {{ V.curTrend.seen }}</p><p><b>{{ V.v7.why }}:</b> {{ V.curTrend.take }}</p><span class="dk-muted">{{ V.curTrend.count }}</span></div></section>
+    <div class="dk-wrap">
+      <div class="dk-tabs left"><template v-for="(c, c__i) in V.trendChips" :key="c__i"><button @click="c.pick($event)" :class="c.on ? 'on' : ''">{{ c.label }}</button></template></div>
+      <div class="dk-grid4 cards">
+        <template v-for="(p, p__i) in V.curTrend.items" :key="p__i">
+          <button class="dk-pc" @click="p.open($event)">
+            <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
+            <span class="nm">{{ p.name }}</span>
+            <span class="pr">AED {{ p.priceTxt }}</span>
+            <template v-if="p.rating"><span class="rt">★ {{ p.rating }} <span>({{ p.reviews }})</span></span></template>
+          </button>
+
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <!-- TOUR (desktop) -->
+  <template v-if="V.isTour">
+    <div class="dk-wrap dk-tour">
+      <div class="dk-crumb"><button @click="V.goHome($event)">{{ V.t.tHome }}</button> / <b>{{ V.t.tourRooms }}</b></div>
+      <div class="dk-tourgrid">
+        <div class="dk-tourstage">
+          <img :key="V.dkTour.img" class="kb2" :src="V.dkTour.img" :alt="V.dkTour.name">
+          <template v-for="(h, h__i) in V.dkTour.spots" :key="h__i">
+            <button class="dk-hot" :class="h.on ? 'on' : ''" :style="`left:${h.x};top:${h.y}`" @click="h.pick($event)" :aria-label="h.name"><span>{{ h.n }}</span></button>
+            <template v-if="h.on">
+              <div class="dk-hotcard" :class="[h.flip ? 'flip' : '', h.low ? 'low' : '']" :style="`left:${h.x};top:${h.y}`">
+                <img :src="h.img" alt="">
+                <div><b>{{ h.name }}</b><span>AED {{ h.priceTxt }}</span><div class="dk-row8"><button class="dk-btn small" @click="h.open($event)">{{ V.v7.view }}</button><button class="dk-btn small gold" @click="h.add($event)">{{ V.t.add }}</button></div></div>
+              </div>
+            </template>
+          </template>
+          <button class="dk-tarr l" @click="V.dkTour.prev($event)" :aria-label="V.v7.prevRoom">⟵</button>
+          <button class="dk-tarr r" @click="V.dkTour.next($event)" :aria-label="V.v7.nextRoom">⟶</button>
+          <span class="dk-tcount">{{ V.dkTour.counter }}</span>
+          <span class="dk-thint">{{ V.v7.tapNum }}</span>
+        </div>
+        <aside class="dk-tourside">
+          <div class="dk-eyebrow">{{ V.dkTour.counter }}</div>
+          <h1 class="serif">{{ V.dkTour.name }}</h1>
+          <p class="dk-muted">{{ V.dkTour.cap }}</p>
+          <div class="dk-tlabel">{{ V.dkTour.shopLbl }}</div>
+          <template v-for="(h, h__i) in V.dkTour.spots" :key="h__i">
+            <div class="dk-tpiece" :class="h.on ? 'on' : ''">
+              <button class="num" @click="h.pick($event)">{{ h.n }}</button>
+              <button class="pimg" @click="h.open($event)"><img :src="h.img" alt=""></button>
+              <div class="pinfo"><button @click="h.open($event)"><b>{{ h.name }}</b></button><span>AED {{ h.priceTxt }}</span><small>{{ h.instLine }}</small></div>
+              <button class="dk-icob" @click="h.add($event)" :aria-label="V.t.add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></button>
+            </div>
+          </template>
+          <div class="dk-ttotal"><span>{{ V.v7.roomTotal }}</span><b>AED {{ V.dkTour.totalTxt }}</b></div>
+          <button class="dk-btn gold" style="width:100%" @click="V.dkTour.addAll($event)">{{ V.v7.addRoom }}</button>
+          <div class="dk-row8" style="margin-top:10px">
+            <button class="dk-btn outline" style="flex:1" @click="V.dkTour.like($event)"><svg width="16" height="16" viewBox="0 0 24 24" :fill="V.dkTour.liked ? '#e0245e' : 'none'" :stroke="V.dkTour.liked ? '#e0245e' : 'currentColor'" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>{{ V.dkTour.likes }}</button>
+            <button class="dk-btn outline" style="flex:1" @click="V.shareTour($event)">{{ V.tx.k97 }}</button>
+          </div>
+        </aside>
+      </div>
+      <div class="dk-troomstrip">
+        <template v-for="(r, r__i) in V.dkTour.rooms" :key="r__i"><button :class="r.on ? 'on' : ''" @click="r.open($event)"><img :src="r.img" alt=""><span>{{ r.name }}</span></button></template>
+      </div>
+    </div>
+  </template>
+
   <!-- PRODUCT -->
   <template v-if="V.isProduct">
     <div class="dk-wrap">
@@ -1656,19 +1854,19 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
       <div class="dk-pdp">
         <div class="dk-gallery">
           <div class="dk-thumbs">
-            <template v-if="V.hasSpin"><button :class="V.isSpinV ? 'on' : ''" @click="V.showSpinV($event)" class="t360"><span>⟲</span><small>360°</small></button></template>
+            <template v-if="V.hasSpin || V.has3d"><button :class="(V.isSpinV || V.is3dV) ? 'on' : ''" @click="V.has3d ? V.show3dV($event) : V.showSpinV($event)" class="t360"><img :src="V.gThumbs[0].img" alt=""><span class="badge360">360°</span></button></template>
             <template v-for="(g, g__i) in V.gThumbs" :key="g__i"><button :class="g.on ? 'on' : ''" @click="g.pick($event)"><img :src="g.img" alt=""></button></template>
-            <template v-if="V.has3d"><button :class="V.is3dV ? 'on' : ''" @click="V.show3dV($event)" class="t3d"><b>3D</b></button></template>
+            
           </div>
-          <div class="dk-mainimg" :class="V.curCut ? 'cut' : ''">
+          <div class="dk-mainimg" :class="[V.curCut ? 'cut' : '', V.is3dV ? '' : 'tap']" @click="V.photoTap($event)">
             <template v-if="V.isSpinV"><my-spin :src="V.m3s" class="spin"></my-spin></template>
-            <template v-if="V.is3dV"><model-viewer :src="V.m3g" :alt="V.curName" camera-controls interaction-prompt="auto" interaction-prompt-threshold="600" ar ar-modes="webxr quick-look scene-viewer" shadow-intensity="1" exposure="1.05" environment-image="neutral" class="mv"><button slot="ar-button" class="dk-arbtn">{{ V.v6.inRoom }}</button></model-viewer></template>
+            <template v-if="V.is3dV"><model-viewer :src="V.m3g" :poster="V.curImg" :alt="V.curName" camera-controls interaction-prompt="auto" interaction-prompt-threshold="600" ar ar-modes="webxr quick-look scene-viewer" shadow-intensity="1" exposure="1.05" environment-image="neutral" class="mv"><button slot="ar-button" class="dk-arbtn">{{ V.v6.inRoom }}</button></model-viewer></template>
             <template v-if="V.isImgV"><img class="twist" :key="V.imgKey" :src="V.curImg" :alt="V.curName"></template>
-            <button class="rb" @click="V.nextImgV($event)" :aria-label="V.tx.k119"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="1.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-            <span class="hint">{{ V.is3dV ? V.v6.drag : (V.isSpinV ? V.v6.turn : V.v6.tapTurn) }}</span>
+            <button class="rb" @click.stop="V.nextImgV($event)" :aria-label="V.tx.k119"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="1.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            <span class="hint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>{{ V.is3dV ? V.v7.dragHint : (V.has3d || V.hasSpin ? V.v7.turnHint : V.v6.tapTurn) }}</span><template v-if="V.is3dV"><button class="dk-back3d" @click.stop="V.backToPhoto($event)">{{ V.v7.backPhotos }}</button></template><template v-if="V.stoneShown"><span class="dk-shownin">{{ V.v7.shownIn }}</span></template>
           </div>
           <div class="dk-row8" style="margin-top:12px">
-            <template v-if="V.has3d"><button class="dk-btn outline" style="flex:1" @click="V.show3dV($event)"><b style="font-size:13px">3D</b>{{ V.v6.view3d }}</button></template>
+            
             <button class="dk-btn outline" style="flex:1" @click="V.arThis($event)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>{{ V.t.viewRoom }}</button>
             <button class="dk-btn outline" style="flex:1" @click="V.tourThis($event)"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>{{ V.tx.k29 }}</button>
           </div>
@@ -2111,7 +2309,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
   </template>
 
   <!-- Full-screen experiences shown in a phone-shaped viewer -->
-  <template v-if="V.isTour || V.isAr || V.isAsk">
+  <template v-if="V.isAr || V.isAsk">
     <div class="dk-viewer">
       <button class="dk-scrim" @click="dkCloseViewer($event)" :aria-label="V.tx.k124"></button>
       <div class="dk-phonebox" :style="`width:${390*S}px;height:${(V.isTour ? 776 : 844)*S}px`">
