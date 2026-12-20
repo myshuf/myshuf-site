@@ -644,18 +644,6 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
       </button>
     </div>
 
-    <div class="serif" style="padding: 24px 12px 8px; font-size: 22px; color: #0E1B2E">{{ V.tx.k6 }}</div>
-    <div style="margin: 0 12px; background: #fff; border-radius: 14px; overflow: hidden; font-size: 12.5px">
-      <div style="display: grid; grid-template-columns: 1.5fr 1fr 1fr; background: #0E1B2E; color: #fff; font-weight: 800">
-        <span style="padding: 10px"></span><span style="padding: 10px; text-align: center; color: #C9A66B">Myshuf</span><span style="padding: 10px; text-align: center">{{ V.tx.k7 }}</span>
-      </div>
-      <template v-for="(r, r__i) in V.compare" :key="r__i">
-        <div style="display: grid; grid-template-columns: 1.5fr 1fr 1fr; border-top: 1px solid #eee6d6">
-          <span style="padding: 9px 10px; font-weight: 700">{{ r.label }}</span><span style="padding: 9px 6px; text-align: center; color: #1f7a45; font-weight: 800">{{ r.us }}</span><span style="padding: 9px 6px; text-align: center; color: #5d6573">{{ r.them }}</span>
-        </div>
-      </template>
-    </div>
-
     <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 24px 12px 8px">
       <span class="serif" style="font-size: 22px; color: #0E1B2E">{{ V.tx.k8 }}</span>
       <span style="color: #8A6630; font-weight: 800; font-size: 13px">{{ V.tx.k9 }}</span>
