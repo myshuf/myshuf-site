@@ -1289,7 +1289,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
   <template v-if="V.isMakers">
     <img :src="V.makersImg" alt="" style="width: 100%; height: 230px; object-fit: cover; display: block">
     <div style="padding: 16px 14px">
-      <div class="serif" style="font-size: 25px; color: #0E1B2E">{{ V.tx.k92 }}</div>
+      <div class="serif" style="font-size: 25px; color: #0E1B2E">{{ V.makersTitle }}</div>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px">
         <template v-for="(s, s__i) in V.steps" :key="s__i">
           <div style="display: flex; gap: 12px; align-items: flex-start">
@@ -1782,17 +1782,8 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
       </div>
 
       <div class="dk-two">
-        <div class="dk-two inner">
           <button class="dk-tile" @click="V.goQuiz($event)"><img :src="V.quizImg" alt=""><span class="serif">{{ V.t.quiz }}</span></button>
           <button class="dk-tile" @click="V.goCatStone($event)"><img :src="V.setImg" alt=""><i>−10%</i><span class="serif">{{ V.tx.k5 }}</span></button>
-        </div>
-        <div>
-          <div class="serif dk-h2" style="margin-bottom:14px">{{ V.tx.k6 }}</div>
-          <div class="dk-compare">
-            <div class="hd"><span></span><span>Myshuf</span><span>{{ V.tx.k7 }}</span></div>
-            <template v-for="(r, r__i) in V.compare" :key="r__i"><div><span>{{ r.label }}</span><span class="us">{{ r.us }}</span><span class="them">{{ r.them }}</span></div></template>
-          </div>
-        </div>
       </div>
 
       <h2 class="serif dk-title">{{ V.tx.k8 }}</h2>
@@ -2388,7 +2379,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
   </template><template v-if="V.isMakers">
     <img :src="V.makersImg" alt="" style="width: 100%; height: 230px; object-fit: cover; display: block">
     <div style="padding: 16px 14px">
-      <div class="serif" style="font-size: 25px; color: #0E1B2E">{{ V.tx.k92 }}</div>
+      <div class="serif" style="font-size: 25px; color: #0E1B2E">{{ V.makersTitle }}</div>
       <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px">
         <template v-for="(s, s__i) in V.steps" :key="s__i">
           <div style="display: flex; gap: 12px; align-items: flex-start">
@@ -2644,6 +2635,6 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 <script>self.ModelViewerElement=self.ModelViewerElement||{};self.ModelViewerElement.meshoptDecoderLocation="meshopt_decoder.js";</script>
 <script type="module" src="model-viewer.min.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=0157ee19b1"></script>
+<script src="app.js?v=163958ac2f"></script>
 </body>
 </html>
