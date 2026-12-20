@@ -35,9 +35,214 @@ a{color:#0E1B2E;text-decoration:none}a:hover{color:#8A6630}
 <style>
 html,body{height:100%}
 body{display:flex;align-items:center;justify-content:center;min-height:100vh}
-#app>.mx{border-radius:36px;box-shadow:0 30px 80px rgba(14,27,46,.25)}
-@media (max-width:520px){body{display:block;background:#F7F2E8}#app>.mx{width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
-@media (min-width:521px) and (max-height:860px){#app>.mx{height:calc(100vh - 16px)!important}}
+@media (min-width:768px) and (min-height:500px){body{display:block;background:#F7F2E8}}
+
+/* ---------- desktop (900px and wider) ---------- */
+.dk{background:#F7F2E8;color:#1d2533;font-family:Manrope,'Noto Sans Arabic',sans-serif;font-size:15px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+.dk button{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:start}
+.dk .dk-col button,.dk .dk-phone button{text-align:center}
+.dk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dk-wrap{max-width:1320px;margin:0 auto;padding:0 32px;box-sizing:border-box;width:100%}
+.dk .gold{color:#8A6630}.dk .gold2{color:#C9A66B}.dk-muted{color:#5d6573;font-size:13px}
+.dk-promo{background:#C9A66B;color:#0E1B2E;font-size:13px;font-weight:700;text-align:center;padding:7px 10px}
+.dk-head{background:#0E1B2E;color:#EEE6D6;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.dk-headrow{display:flex;align-items:center;gap:28px;height:72px}
+.dk-logo img{height:36px;display:block}
+.dk-search{flex:1;max-width:620px;display:flex;align-items:center;gap:10px;background:#fff;color:#0E1B2E;border-radius:24px;height:44px;padding:0 6px 0 16px}
+.dk-search input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:14.5px;color:#1d2533;background:none}
+.dk-cam{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#0E1B2E!important;color:#fff!important}
+.dk-icons{display:flex;align-items:center;gap:22px;margin-inline-start:auto}
+.dk-ico{display:flex;flex-direction:column;align-items:center;font-size:11.5px!important;font-weight:700;color:#EEE6D6!important;position:relative;gap:2px}
+.dk-ico:hover,.dk-nav button:hover{color:#C9A66B!important}
+.dk-badge{position:absolute;top:-6px;inset-inline-end:2px;background:#C9A66B;color:#0E1B2E;border-radius:9px;min-width:18px;height:18px;font-size:11px;display:flex;align-items:center;justify-content:center}
+.dk-langwrap{position:relative}
+.dk-lang{display:flex;align-items:center;gap:6px;border:1px solid #8a7c63!important;border-radius:18px;height:36px;padding:0 12px!important;font-size:13px!important;font-weight:700;color:#EEE6D6!important}
+.dk-scrim0{position:fixed;inset:0;z-index:30;cursor:default!important}
+.dk-langpop{position:absolute;top:46px;inset-inline-end:0;z-index:31;width:420px;background:#F7F2E8;color:#1d2533;border-radius:14px;padding:16px 18px 18px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.dk-langgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.dk-langgrid button{height:44px;border-radius:10px;border:1px solid;font-weight:700;text-align:center}
+.dk-nav{border-top:1px solid rgba(238,230,214,.12)}
+.dk-navrow{display:flex;gap:26px;height:46px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.dk-nav button{font-size:14px;font-weight:700;color:#EEE6D6;white-space:nowrap;height:46px;border-bottom:2px solid transparent!important}
+.dk-nav button.on{color:#C9A66B;border-bottom-color:#C9A66B!important}
+.dk-navsep{flex:1}
+.dk-main{flex:1;padding-bottom:56px}
+.dk-h1{font-size:64px;line-height:1.05;color:#fff}
+.dk-h1b{font-size:40px;color:#0E1B2E;padding:28px 0 16px}
+.dk-h1c{font-size:34px;line-height:1.15;color:#0E1B2E}
+.dk-h2{font-size:30px;color:#0E1B2E}
+.dk-h3{font-size:22px;color:#0E1B2E;margin:22px 0 4px}
+.dk-h4{font-size:17px;font-weight:800;margin-bottom:8px}
+.dk-h5{font-size:14px;font-weight:800;margin:14px 0 6px}
+.dk-mt{margin-top:44px;margin-bottom:14px}
+.dk-sub{color:#EEE6D6;font-size:18px;margin-top:8px}
+.dk-row8{display:flex;gap:10px;align-items:center}
+.dk-btn{height:50px;border-radius:25px!important;padding:0 26px!important;font-weight:800!important;font-size:15px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;text-align:center!important;text-decoration:none}
+.dk-btn.light{background:#F7F2E8!important;color:#0E1B2E!important}
+.dk-btn.ghost{border:1px solid #fff!important;color:#fff!important;background:rgba(14,27,46,.25)!important}
+.dk-btn.dark{background:#0E1B2E!important;color:#fff!important;border-radius:12px!important}
+.dk-btn.outline{background:#fff!important;color:#0E1B2E!important;border:1px solid #0E1B2E!important;border-radius:12px!important}
+.dk-btn.black{background:#000!important;color:#fff!important;border-radius:12px!important}
+.dk-btn.big{height:56px;font-size:16px!important}
+.dk-btn:hover{filter:brightness(1.12)}
+.dk-link{color:#8A6630!important;font-weight:700;font-size:13.5px;min-height:32px}
+.dk-link:hover{text-decoration:underline}
+.dk-hero{position:relative;height:min(640px,72vh);overflow:hidden;background:#e9e0cf}
+.dk-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.dk-herotext{position:absolute;left:0;right:0;bottom:0;padding:160px 0 56px;background:linear-gradient(rgba(14,27,46,0),rgba(14,27,46,.8))}
+.dk-herotext .dk-row8{margin-top:24px}
+.dk-marq{overflow:hidden;background:#0E1B2E;color:#C9A66B;font-size:13px;font-weight:700;white-space:nowrap;height:38px;display:flex;align-items:center}
+.dk-marq .marq{display:inline-flex;gap:34px;padding-inline-start:20px}
+.dk-cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;padding:36px 0 8px}
+.dk-cats button{text-align:center!important;font-size:14px}
+.dk-cats b{display:block;margin-top:10px}.dk-cats small{color:#8A6630;font-size:12px}
+.dk-catimg{display:block;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#e3d9c6;max-width:128px;margin:0 auto}
+.dk-catimg img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dk-cats button:hover img,.dk-card:hover img,.dk-tile:hover img,.dk-reels button:hover img{transform:scale(1.05)}
+.dk-sechead{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:48px 0 16px;flex-wrap:wrap}
+.dk-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.dk-chips button{height:38px;padding:0 16px!important;border-radius:19px;border:1px solid #d9cfbd!important;font-size:13.5px;font-weight:700;background:#fff;text-align:center!important}
+.dk-chips button[style]{border-style:solid!important}
+.dk-chips.big{margin:8px 0 22px}
+.dk-chips .plan{height:auto;padding:8px 12px!important;border-radius:10px;line-height:1.35;text-align:start!important}
+.dk-grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px}
+.dk-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+.dk-grid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px}
+.dk-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dk-grid3.tight{gap:10px;margin-bottom:10px}
+.dk-card{display:block;color:#1d2533}
+.dk-card>b{display:block;margin-top:10px;font-size:15px}
+.dk-card>span:last-child{display:block;font-size:14px}
+.dk-cardimg{display:block;position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#e3d9c6}
+.dk-cardimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.dk-cardimg i{position:absolute;inset-inline-start:10px;top:10px;background:#F7F2E8;color:#0E1B2E;font-size:11px;font-weight:800;font-style:normal;padding:4px 9px;border-radius:10px}
+.dk-cardline{display:flex!important;justify-content:space-between;gap:8px}
+.dk-reels{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.dk-reels button{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#0E1B2E}
+.dk-reels img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.dk-play{position:absolute;top:10px;inset-inline-start:10px;width:30px;height:30px;border-radius:15px;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.dk-reelname{position:absolute;left:0;right:0;bottom:0;padding:36px 10px 10px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.7));color:#fff;font-size:13px;font-weight:700}
+.dk-two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.dk-two.inner{margin-top:0}
+.dk-stone{display:flex!important;flex-direction:column;border-radius:18px;overflow:hidden;background:#0E1B2E!important}
+.dk-stoneimg{position:relative;display:block;height:330px;background:#fff}
+.dk-stoneimg img{width:100%;height:100%;object-fit:contain}
+.dk-stoneimg i{position:absolute;inset-inline-start:14px;top:14px;background:#0E1B2E;color:#fff;font-style:normal;font-size:12px;font-weight:800;padding:6px 12px;border-radius:12px}
+.dk-stonestrip{display:flex;justify-content:space-between;padding:16px 18px;color:#EEE6D6;font-size:11px;text-align:center}
+.dk-stonestrip .dot{display:block;width:46px;height:46px;margin:0 auto 4px;border-radius:50%;overflow:hidden;border:2px solid #F7F2E8}
+.dk-stonestrip .dot img{width:100%;height:100%;object-fit:cover}
+.dk-ar{position:relative;border-radius:18px;overflow:hidden;background:#000!important;min-height:420px}
+.dk-ar>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dk-ar>img.cut{inset:auto;left:38%;top:58%;width:200px;height:auto;position:absolute}
+.dk-ar .dim{position:absolute;left:42%;top:52%;background:rgba(14,27,46,.85);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px}
+.dk-ar .dash{position:absolute;inset:12px;border:2px dashed rgba(255,255,255,.7);border-radius:12px}
+.dk-ar .foot{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 20px;background:linear-gradient(rgba(14,27,46,0),rgba(14,27,46,.85));display:flex;justify-content:space-between;align-items:flex-end}
+.dk-ar .foot .serif{font-size:30px;color:#fff}
+.dk-ar .foot b{background:#F7F2E8;color:#0E1B2E;font-size:13px;padding:10px 16px;border-radius:18px}
+.dk-tile{position:relative;display:block;height:260px;border-radius:16px;overflow:hidden;background:#0E1B2E}
+.dk-tile.tall{height:300px}
+.dk-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.dk-tile>span{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(rgba(14,27,46,0),rgba(14,27,46,.82));color:#fff;font-weight:700}
+.dk-tile>span .serif,.dk-tile>span.serif{font-size:24px}
+.dk-tile i{position:absolute;inset-inline-start:12px;top:12px;background:#C9A66B;color:#0E1B2E;font-weight:800;font-style:normal;font-size:12px;padding:4px 9px;border-radius:10px;z-index:1}
+.dk-compare{background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
+.dk-compare>div{display:grid;grid-template-columns:1.5fr 1fr 1fr;border-top:1px solid #eee6d6}
+.dk-compare>div>span{padding:10px 14px}
+.dk-compare .hd{background:#0E1B2E;color:#fff;font-weight:800;border:0}
+.dk-compare .us{text-align:center;color:#1f7a45;font-weight:800}.dk-compare .them{text-align:center;color:#5d6573}
+.dk-compare .hd span{text-align:center}
+.dk-review{display:flex!important;flex-direction:column;background:#fff!important;border-radius:14px;overflow:hidden;font-size:14px}
+.dk-review img{width:100%;height:200px;object-fit:cover;display:block}
+.dk-review>span{padding:14px 16px 16px}
+.dk-club{display:flex!important;align-items:center;gap:20px;width:100%;margin-top:48px;border-radius:18px;background:#0E1B2E!important;color:#fff!important;padding:26px 30px!important}
+.dk-club .badge{width:64px;height:64px;border-radius:32px;background:#C9A66B;color:#0E1B2E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;flex-shrink:0}
+.dk-grid4 .dk-feat{background:#fff;border-radius:16px;padding:22px 20px!important;min-height:150px;display:flex!important;flex-direction:column;gap:6px}
+.dk-feat span{font-size:28px}.dk-feat b{font-size:16px}.dk-feat small{color:#5d6573;font-size:13px}
+.dk-club+.dk-grid4{margin-top:18px}
+.dk-feat:hover,.dk-review:hover,.dk-club:hover{box-shadow:0 8px 24px rgba(14,27,46,.12)}
+.dk-banner{position:relative;height:280px;overflow:hidden}
+.dk-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.dk-banner>div{position:absolute;inset:0;background:linear-gradient(rgba(14,27,46,.1),rgba(14,27,46,.7));display:flex;align-items:flex-end;padding-bottom:28px}
+.dk-banner .dk-h1{font-size:52px}
+.dk-crumb{padding:20px 0 6px;font-size:13px;color:#5d6573}
+.dk-crumb button{color:#8A6630;font-weight:700}
+.dk-panel{background:#fff;border-radius:14px;padding:16px 18px;margin-top:12px;font-size:14px}
+.dk-panel.tight{padding:4px 16px}
+.dk-panel.navy{background:#0E1B2E;color:#EEE6D6}
+.dk-pdp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:8px}
+.dk-gallery{position:sticky;top:136px}
+.dk-mainimg{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#efe9de}
+.dk-mainimg img{width:100%;height:100%;object-fit:cover;display:block}
+.dk-mainimg .rb{position:absolute;top:50%;inset-inline-end:14px;width:46px;height:46px;border-radius:23px;background:rgba(255,255,255,.92)!important;display:flex;align-items:center;justify-content:center;transform:translateY(-50%)}
+.dk-mainimg .dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.dk-mainimg .dots span{height:6px;border-radius:3px;box-shadow:0 0 2px rgba(0,0,0,.4)}
+.dk-titlerow{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.dk-icons2{display:flex;gap:8px}
+.dk-icons2 button{width:44px;height:44px;border-radius:22px;background:#fff!important;display:flex;align-items:center;justify-content:center;border:1px solid #e3d9c6!important}
+.dk-price{font-size:28px;font-weight:800;color:#0E1B2E;margin:6px 0 2px}
+.dk-optrow{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px}
+.dk-stones{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dk-stones button{width:70px;text-align:center!important;font-size:11px;line-height:1.25}
+.dk-stones .sw{display:block;width:54px;height:54px;margin:0 auto 5px;border-radius:50%;overflow:hidden;border:3px solid #fff}
+.dk-stones .sw img{width:100%;height:100%;object-fit:cover}
+.dk-addon{width:100%;display:flex!important;align-items:center;gap:12px;padding:12px 0!important;border-bottom:1px solid #f1ebe0!important;font-size:14px}
+.dk-addon:last-child{border-bottom:0!important}
+.dk-addon .box{width:22px;height:22px;border-radius:6px;border:2px solid #0E1B2E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.dk-addon.boxed{border:1px solid #d9cfbd!important;border-radius:10px;padding:10px 12px!important;margin:8px 0 10px;background:#fff}
+.dk-wa{width:56px;height:56px;border-radius:12px;background:#1f7a45;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dk-steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center;font-size:11.5px;color:#4f5664}
+.dk-steps5 i{display:block;width:12px;height:12px;border-radius:6px;background:#e3d9c6;margin:0 auto 4px}
+.dk-steps5 i.on{background:#8A6630}
+.dk-faq{border-bottom:1px solid #e3d9c6}
+.dk-faq>button{width:100%;display:flex!important;justify-content:space-between;gap:10px;padding:14px 0!important;font-weight:700;font-size:14.5px}
+.dk-split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:32px;align-items:start}
+.dk-summary{position:sticky;top:136px;margin-top:12px;padding:22px!important}
+.dk-summary .ln,.dk-panel .ln{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.dk-summary .ln.green{color:#1f7a45;font-weight:700}
+.dk-summary .ln.tot{font-size:20px;color:#0E1B2E;margin-top:10px;padding-top:10px;border-top:1px solid #eee6d6}
+.dk-bar{height:7px;background:#eee6d6;border-radius:4px;margin-top:8px}.dk-bar div{height:7px;background:#8A6630;border-radius:4px}
+.dk-bagrow{display:flex;gap:16px;align-items:flex-start}
+.dk-bagrow img{width:110px;height:120px;object-fit:cover;border-radius:10px}
+.dk-upsell{width:100%;margin-top:12px;display:flex!important;align-items:center;gap:12px;background:#EEE6D6!important;border:1px dashed #8A6630!important;border-radius:12px;padding:12px!important;font-size:14px}
+.dk-upsell img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.dk-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dk-form input,.dk-in{height:46px;border-radius:10px;border:1px solid #d9cfbd;padding:0 14px;font:inherit;font-size:14px;background:#fff;color:#1d2533;box-sizing:border-box;min-width:0;flex:1}
+.dk-form .full{grid-column:1/-1}
+.dk-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dk-method{background:#fff;border-radius:12px}
+.dk-method>button{width:100%;display:flex!important;align-items:center;gap:10px;padding:12px!important;font-size:14px}
+.dk-method .radio{width:18px;height:18px;border-radius:9px;border:2px solid #0E1B2E;box-shadow:inset 0 0 0 3px #fff;flex-shrink:0}
+.dk-method .logo{flex-shrink:0;min-width:54px;height:28px;padding:0 6px;border-radius:6px;border:1px solid #e3d9c6;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.dk-method .tag,.tagl{font-size:10.5px;font-weight:800;font-style:normal;color:#8A6630;background:#EEE6D6;border-radius:6px;padding:1px 6px}
+.tagl{display:inline-block;font-size:12px;padding:2px 8px}
+.dk-method .plans{padding:0 12px 12px}
+.dk-mini{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:13.5px}
+.dk-mini img{width:52px;height:56px;object-fit:cover;border-radius:8px}
+.dk-narrow{max-width:900px}
+.dk-col{background:transparent}
+.dk-col:not(:empty){padding-top:12px}
+.dk-foot{background:#0E1B2E;color:#EEE6D6;padding:48px 0 24px}
+.dk-footgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.dk-foot .fh{font-weight:800;color:#C9A66B;margin-bottom:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.dk-foot .dk-footgrid>div>button{display:block;padding:4px 0;font-size:14px;color:#EEE6D6}
+.dk-foot .dk-footgrid>div>button:hover{color:#C9A66B}
+.dk-legal{margin-top:36px;padding-top:18px!important;border-top:1px solid rgba(238,230,214,.15);font-size:12px;color:#a8a090}
+.dk-fab{position:fixed;inset-inline-end:28px;bottom:28px;z-index:25;height:52px;border-radius:26px!important;background:#0E1B2E!important;color:#fff!important;font-weight:800;padding:0 22px 0 18px!important;display:flex!important;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(14,27,46,.35)}
+.dk-viewer{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center}
+.dk-scrim{position:absolute;inset:0;background:rgba(14,27,46,.78)!important;cursor:default!important}
+.dk-phonebox{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.dk-phone{position:absolute!important;top:0;left:0;width:390px;transform-origin:0 0;overflow:hidden;background:#F7F2E8;color:#1d2533;font-family:Manrope,'Noto Sans Arabic',sans-serif;font-size:14px;line-height:1.45}
+
+.dk-x{position:absolute;top:20px;inset-inline-end:28px;width:48px;height:48px;border-radius:24px;background:rgba(255,255,255,.15)!important;color:#fff!important;font-size:28px!important;text-align:center!important}
+.dk-dialog{position:relative;width:min(760px,92vw);max-height:86vh;overflow:auto;background:#F7F2E8;border-radius:18px;padding:24px 26px}
+.dk-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;z-index:60;min-width:340px;max-width:560px;background:#0E1B2E;color:#fff;border-radius:12px;padding:14px 16px;font-size:14px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center}
+.dk-toast button{color:#C9A66B!important;font-weight:800}
+@media (max-width:1180px){.dk-grid6{grid-template-columns:repeat(3,minmax(0,1fr))}.dk-grid5{grid-template-columns:repeat(4,minmax(0,1fr))}.dk-reels{grid-template-columns:repeat(4,minmax(0,1fr))}.dk-cats{grid-template-columns:repeat(4,minmax(0,1fr))}.dk-h1{font-size:52px}}
+@media (max-width:1000px){.dk-wrap{padding:0 20px}.dk-headrow{gap:16px}.dk-grid4,.dk-grid5{grid-template-columns:repeat(3,minmax(0,1fr))}.dk-pdp,.dk-split,.dk-two{grid-template-columns:1fr}.dk-gallery,.dk-summary{position:static}.dk-h1{font-size:44px}.dk-methods{grid-template-columns:1fr}.dk-footgrid{grid-template-columns:1fr 1fr}.dk-ico span{display:none}}
+
+#app>.mx:not(.dk){border-radius:36px;box-shadow:0 30px 80px rgba(14,27,46,.25)}
+@media (max-width:520px){body{display:block;background:#F7F2E8}#app>.mx:not(.dk){width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
+@media (min-width:521px) and (max-height:860px){#app>.mx:not(.dk){height:calc(100vh - 16px)!important}}
 </style>
 </head>
 <body>
@@ -1071,6 +1276,833 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
     </div>
   </template>
 </div>
+</script>
+<script type="text/x-template" id="tpld">
+<div class="mx dk" :dir="V.dir">
+  <div class="dk-promo">{{ V.promo }}</div>
+  <header class="dk-head">
+    <div class="dk-wrap dk-headrow">
+      <button class="dk-logo" @click="V.goHome($event)" :aria-label="V.tx.k113"><img src="img/myshuf-wordmark.png" alt="myshuf"></button>
+      <div class="dk-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <label for="dq" class="sr">{{ V.tx.k40 }}</label>
+        <input id="dq" :value="V.query" @input="dkSearch($event)" @focus="dkSearchFocus($event)" :placeholder="V.t.searchPh">
+        <button class="dk-cam" @click="V.visualSearch($event)" :aria-label="V.tx.k120"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+      </div>
+      <div class="dk-icons">
+        <div class="dk-langwrap">
+          <button class="dk-lang" @click="V.toggleLang($event)" :aria-label="V.tx.k114" :aria-expanded="V.langOpen ? 'true' : 'false'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>{{ V.t.label }}<span aria-hidden="true">▾</span>
+          </button>
+          <template v-if="V.langOpen">
+            <button class="dk-scrim0" @click="V.toggleLang($event)" :aria-label="V.tx.k124"></button>
+            <div class="dk-langpop">
+              <div class="serif dk-h4">{{ V.tx.k110 }}</div>
+              <div class="dk-muted">{{ V.tx.k111 }}</div>
+              <div class="dk-langgrid">
+                <template v-for="(l, l__i) in V.langs" :key="l__i">
+                  <button @click="l.pick($event)" :style="`border-color:${l.border};background:${l.bg};color:${l.fg}`">{{ l.label }}</button>
+                </template>
+              </div>
+            </div>
+          </template>
+        </div>
+        <button class="dk-ico" @click="V.tabs[4].go($event)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>{{ V.t.account }}</span></button>
+        <button class="dk-ico" @click="V.goBag($event)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>{{ V.tx.k115 }}</span><template v-if="V.hasBag"><b class="dk-badge">{{ V.bagCount }}</b></template></button>
+      </div>
+    </div>
+    <nav class="dk-nav">
+      <div class="dk-wrap dk-navrow">
+        <template v-for="(c, c__i) in V.cats" :key="c__i">
+          <button :class="V.isCat && V.curCatName===c.name ? 'on' : ''" @click="c.go($event)">{{ c.name }}</button>
+        </template>
+        <span class="dk-navsep"></span>
+        <button @click="V.openTour0($event)">▶ {{ V.t.tTour }}</button>
+        <button @click="V.goClub($event)">{{ V.tx.k10 }}</button>
+        <button @click="V.goTrade($event)">{{ V.accountLinks[6].label }}</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="dk-main">
+
+  <!-- HOME -->
+  <template v-if="V.isHome">
+    <section class="dk-hero">
+      <img class="kb" :src="V.heroImg" :alt="V.tx.k116">
+      <div class="dk-herotext">
+        <div class="dk-wrap">
+          <div class="serif dk-h1">{{ V.t.hero }}</div>
+          <div class="dk-sub">{{ V.tx.k0 }}</div>
+          <div class="dk-row8">
+            <button class="dk-btn light" @click="V.openTour0($event)"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0E1B2E" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>{{ V.t.tourCta }}</button>
+            <button class="dk-btn ghost" @click="V.goShop($event)">{{ V.t.shopAll }}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="dk-marq"><div class="marq"><template v-for="(m, m__i) in V.marquee" :key="m__i"><span>✦ {{ m }}</span></template></div></div>
+
+    <div class="dk-wrap">
+      <div class="dk-cats">
+        <template v-for="(c, c__i) in V.cats" :key="c__i">
+          <button @click="c.go($event)"><span class="dk-catimg"><img :src="c.img" alt=""></span><b>{{ c.name }}</b><small>{{ c.count }}</small></button>
+        </template>
+      </div>
+
+      <div class="dk-sechead"><span class="serif dk-h2">{{ V.t.trending }}</span>
+        <div class="dk-chips"><template v-for="(h, h__i) in V.homeTabs" :key="h__i"><button @click="h.pick($event)" :style="`border-color:${h.border};background:${h.bg};color:${h.fg}`">{{ h.label }}</button></template></div>
+      </div>
+      <div class="dk-grid6">
+        <template v-for="(p, p__i) in V.trending" :key="p__i">
+          <button class="dk-card" @click="p.open($event)">
+            <span class="dk-cardimg"><img :src="p.img" :alt="p.name"><i>{{ p.badge }}</i></span>
+            <b>{{ p.name }}</b>
+            <span class="dk-cardline"><span class="gold">★ {{ p.rating }} <span class="dk-muted">({{ p.reviews }})</span></span><b>AED {{ p.priceTxt }}</b></span>
+          </button>
+        </template>
+      </div>
+
+      <div class="dk-sechead"><span class="serif dk-h2">{{ V.t.tourRooms }}</span><button class="dk-link" @click="V.openTour0($event)">{{ V.tx.k1 }}</button></div>
+      <div class="dk-reels">
+        <template v-for="(r, r__i) in V.reelThumbs" :key="r__i">
+          <button @click="r.open($event)"><img :src="r.img" alt=""><span class="dk-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span><span class="dk-reelname">{{ r.name }}</span></button>
+        </template>
+      </div>
+
+      <div class="dk-two">
+        <button class="dk-stone" @click="V.openStoneDemo($event)">
+          <span class="dk-stoneimg"><img :src="V.stoneHeroImg" alt=""><i>{{ V.tx.k2 }}</i></span>
+          <span class="dk-stonestrip"><template v-for="(s, s__i) in V.stoneStrip" :key="s__i"><span><span class="dot" :style="`background:${s.bg}`"><template v-if="s.hasImg"><img :src="s.img" alt=""></template></span>{{ s.priceK }}</span></template></span>
+        </button>
+        <button class="dk-ar" @click="V.openArHalo($event)">
+          <img :src="V.arRoomImg" alt="">
+          <img class="cut" :src="V.arHaloCut" alt="">
+          <span class="dim">{{ V.tx.k3 }}</span>
+          <span class="dash"></span>
+          <span class="foot"><span class="serif">{{ V.t.viewRoom }}</span><b>{{ V.tx.k4 }}</b></span>
+        </button>
+      </div>
+
+      <div class="dk-two">
+        <div class="dk-two inner">
+          <button class="dk-tile" @click="V.goQuiz($event)"><img :src="V.quizImg" alt=""><span class="serif">{{ V.t.quiz }} ›</span></button>
+          <button class="dk-tile" @click="V.goCatStone($event)"><img :src="V.setImg" alt=""><i>−10%</i><span class="serif">{{ V.tx.k5 }}</span></button>
+        </div>
+        <div>
+          <div class="serif dk-h2" style="margin-bottom:10px">{{ V.tx.k6 }}</div>
+          <div class="dk-compare">
+            <div class="hd"><span></span><span class="gold2">Myshuf</span><span>{{ V.tx.k7 }}</span></div>
+            <template v-for="(r, r__i) in V.compare" :key="r__i"><div><span><b>{{ r.label }}</b></span><span class="us">{{ r.us }}</span><span class="them">{{ r.them }}</span></div></template>
+          </div>
+        </div>
+      </div>
+
+      <div class="dk-sechead"><span class="serif dk-h2">{{ V.tx.k8 }}</span><span class="gold" style="font-weight:800">{{ V.tx.k9 }}</span></div>
+      <div class="dk-grid3">
+        <template v-for="(r, r__i) in V.reviews" :key="r__i">
+          <button class="dk-review" @click="r.open($event)"><img :src="r.img" alt=""><span><span class="gold">★★★★★</span><br>“{{ r.text }}”<br><b>{{ r.who }}</b> · {{ r.item }}</span></button>
+        </template>
+      </div>
+
+      <button class="dk-club" @click="V.goClub($event)">
+        <span class="badge">✦</span>
+        <span style="flex:1"><span class="serif" style="font-size:26px">{{ V.tx.k10 }}</span><br><span style="color:#EEE6D6">{{ V.tx.k11 }}</span></span>
+        <span class="gold2" style="font-size:28px">›</span>
+      </button>
+
+      <div class="dk-grid4">
+        <button class="dk-feat" @click="V.goAsk($event)"><span>💬</span><b>{{ V.tx.k12 }}</b><small>{{ V.tx.k13 }}</small></button>
+        <button class="dk-feat" @click="V.goSamples($event)"><span>◐</span><b>{{ V.tx.k14 }}</b><small>{{ V.tx.k15 }}</small></button>
+        <button class="dk-feat" @click="V.goAgents($event)"><span>🤖</span><b>{{ V.tx.k16 }}</b><small>{{ V.tx.k17 }}</small></button>
+        <button class="dk-feat" @click="V.goTrade($event)"><span>◆</span><b>{{ V.tx.k18 }}</b><small>{{ V.tx.k19 }}</small></button>
+      </div>
+    </div>
+  </template>
+
+  <!-- SHOP -->
+  <template v-if="V.isShop">
+    <div class="dk-wrap">
+      <div class="serif dk-h1b">{{ V.t.shopAll }}</div>
+      <div class="dk-grid4">
+        <template v-for="(c, c__i) in V.cats" :key="c__i">
+          <button class="dk-tile tall" @click="c.go($event)"><img :src="c.img" alt="" :style="`opacity:${c.op}`"><span><span class="serif">{{ c.name }}</span><br><small class="gold2">{{ c.count }}</small></span></button>
+        </template>
+      </div>
+      <div class="serif dk-h2 dk-mt">{{ V.tx.k25 }}</div>
+      <div class="dk-grid4">
+        <template v-for="(r, r__i) in V.reelThumbs" :key="r__i">
+          <button class="dk-tile" @click="r.open($event)"><img :src="r.img" alt=""><span>▶ {{ r.name }}</span></button>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <!-- CATEGORY -->
+  <template v-if="V.isCat">
+    <section class="dk-banner"><img :src="V.curCat.img" alt=""><div><div class="dk-wrap"><span class="serif dk-h1">{{ V.curCatName }}</span></div></div></section>
+    <div class="dk-wrap">
+      <div class="dk-crumb"><button @click="V.goHome($event)">{{ V.t.tHome }}</button> › <button @click="V.goShop($event)">{{ V.t.shopAll }}</button> › <b>{{ V.curCatName }}</b></div>
+      <div class="dk-chips big"><template v-for="(ch, ch__i) in V.chips" :key="ch__i"><button @click="ch.pick($event)" :style="`border-color:${ch.border};background:${ch.bg};color:${ch.fg}`">{{ ch.label }}</button></template></div>
+      <template v-if="V.catSoon">
+        <div class="dk-panel" style="max-width:640px">
+          <div class="serif dk-h2">{{ V.tx.k26 }}</div>
+          <div class="dk-muted" style="margin-top:6px">{{ V.tx.k27 }}</div>
+          <a href="https://wa.me/" class="dk-btn dark" style="margin-top:14px">{{ V.tx.k28 }}</a>
+        </div>
+      </template>
+      <div class="dk-grid4">
+        <template v-for="(p, p__i) in V.catProducts" :key="p__i">
+          <button class="dk-card" @click="p.open($event)">
+            <span class="dk-cardimg"><img :src="p.img" :alt="p.name"><i>{{ p.badge }}</i></span>
+            <b>{{ p.name }}</b>
+            <span class="dk-cardline"><span class="gold">★ {{ p.rating }} <span class="dk-muted">({{ p.reviews }})</span></span><b>AED {{ p.priceTxt }}</b></span>
+          </button>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <!-- PRODUCT -->
+  <template v-if="V.isProduct">
+    <div class="dk-wrap">
+      <div class="dk-crumb"><button @click="V.goHome($event)">{{ V.t.tHome }}</button> › <button @click="V.goShop($event)">{{ V.t.shopAll }}</button> › <b>{{ V.curName }}</b></div>
+      <div class="dk-pdp">
+        <div class="dk-gallery">
+          <div class="dk-mainimg">
+            <img :src="V.curImg" :alt="V.curName">
+            <button class="rb" @click="V.nextImg($event)" :aria-label="V.tx.k119"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            <span class="dots"><template v-for="(d, d__i) in V.dots" :key="d__i"><span :style="`width:${d.w};background:${d.bg}`"></span></template></span>
+          </div>
+          <div class="dk-row8" style="margin-top:12px">
+            <button class="dk-btn dark" style="flex:1" @click="V.arThis($event)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>{{ V.t.viewRoom }}</button>
+            <button class="dk-btn outline" style="flex:1" @click="V.tourThis($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="#0E1B2E" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>{{ V.tx.k29 }}</button>
+          </div>
+        </div>
+        <div class="dk-info">
+          <div class="dk-titlerow">
+            <div class="serif dk-h1c">{{ V.curName }}</div>
+            <div class="dk-icons2">
+              <button @click="V.toggleWish($event)" :aria-label="V.ck.Savetowishlist"><svg width="20" height="20" viewBox="0 0 24 24" :fill="V.wishFill" :stroke="V.wishStroke" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg></button>
+              <button @click="V.sharePiece($event)" :aria-label="V.ck.Share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="2" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg></button>
+            </div>
+          </div>
+          <div class="dk-price">AED {{ V.priceTxt }}</div>
+          <div class="gold" style="font-weight:700">{{ V.ratingLine }}</div>
+          <div class="dk-muted">{{ V.instLine }}</div>
+          <button class="dk-link" @click="V.openBnpl($event)">{{ V.fromMonthly }}</button>
+          <template v-if="V.cur.stone">
+            <div class="dk-optrow"><span><b>{{ V.t.stone }}:</b> {{ V.curStoneName }}</span><button class="dk-link" @click="V.goSamples($event)">{{ V.tx.k30 }}</button></div>
+            <div class="dk-stones">
+              <template v-for="(s, s__i) in V.stoneOpts" :key="s__i">
+                <button @click="s.pick($event)" :aria-label="s.name"><span class="sw" :style="`box-shadow:${s.ring};background:${s.bg}`"><template v-if="s.hasImg"><img :src="s.img" alt=""></template></span><b>{{ s.short }}</b><br>{{ s.priceK }}</button>
+              </template>
+            </div>
+            <div style="font-size:12.5px;color:#a3412f;font-weight:700;margin-top:6px">{{ V.slabsTxt }}</div>
+          </template>
+          <div class="dk-optrow"><b>{{ V.t.size }}</b></div>
+          <div class="dk-chips"><template v-for="(z, z__i) in V.sizeOpts" :key="z__i"><button @click="z.pick($event)" :style="`border-color:${z.border};background:${z.bg};color:${z.fg}`">{{ z.label }}</button></template></div>
+          <div class="dk-panel tight">
+            <template v-for="(a, a__i) in V.addons" :key="a__i">
+              <button class="dk-addon" @click="a.toggle($event)"><span class="box" :style="`background:${a.bg}`">{{ a.mark }}</span><span style="flex:1"><b>{{ a.label }}</b><br><span class="dk-muted">{{ a.desc }}</span></span><b>+{{ a.priceTxt }}</b></button>
+            </template>
+          </div>
+          <div class="dk-row8" style="margin-top:14px">
+            <a href="https://wa.me/" :aria-label="V.tx.k130" class="dk-wa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg></a>
+            <button class="dk-btn dark big" style="flex:1" @click="V.addToBag($event)">{{ V.t.add }} · AED {{ V.lineTxt }}</button>
+          </div>
+          <div class="dk-panel">
+            <div><b>{{ V.t.made }}</b> · {{ V.curLead }}</div>
+            <div class="dk-steps5">
+              <span><i class="on"></i>{{ V.tx.k31 }}</span><span><i></i>{{ V.tx.k32 }}</span><span><i></i>{{ V.tx.k33 }}</span><span><i></i>{{ V.tx.k34 }}</span><span><i></i>{{ V.tx.k35 }}</span>
+            </div>
+          </div>
+          <div class="dk-panel navy"><b style="color:#fff">{{ V.tx.k36 }}</b> {{ V.tx.k37 }}</div>
+          <div class="serif dk-h3">{{ V.ck.Questionsanswered }}</div>
+          <template v-for="(f, f__i) in V.faqs" :key="f__i">
+            <div class="dk-faq"><button @click="f.toggle($event)"><span>{{ f.q }}</span><span class="gold">{{ f.sign }}</span></button><template v-if="f.open"><div class="dk-muted" style="padding-bottom:12px">{{ f.a }}</div></template></div>
+          </template>
+        </div>
+      </div>
+      <div class="dk-sechead"><span class="serif dk-h2">{{ V.tx.k38 }}</span><span class="gold" style="font-weight:700">★ {{ V.curCard.rating }} ({{ V.curCard.reviews }})</span></div>
+      <div class="dk-grid3">
+        <template v-for="(r, r__i) in V.reviews" :key="r__i"><div class="dk-review"><img :src="r.img" alt=""><span><span class="gold">★★★★★</span> “{{ r.text }}” <b>{{ r.who }}</b></span></div></template>
+      </div>
+      <div class="serif dk-h2 dk-mt">{{ V.tx.k39 }}</div>
+      <div class="dk-grid5">
+        <template v-for="(p, p__i) in V.related" :key="p__i">
+          <button class="dk-card" @click="p.open($event)"><span class="dk-cardimg"><img :src="p.img" :alt="p.name"></span><b>{{ p.name }}</b><span>AED {{ p.priceTxt }}</span></button>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <!-- SEARCH -->
+  <template v-if="V.isSearch">
+    <div class="dk-wrap">
+      <div class="serif dk-h1b">{{ V.tx.k40 }}</div>
+      <template v-if="V.isVisual">
+        <div class="dk-panel" style="display:flex;gap:12px;align-items:center;max-width:520px"><img :src="V.visualImg" alt="" style="width:80px;height:80px;object-fit:cover;border-radius:8px"><span><b>{{ V.tx.k41 }}</b><br>{{ V.tx.k42 }}</span></div>
+      </template>
+      <div class="dk-chips big"><template v-for="(w, w__i) in V.popular" :key="w__i"><button @click="w.pick($event)">{{ w.label }}</button></template></div>
+      <div class="dk-muted" style="margin:8px 0 14px">{{ V.resultsTxt }}</div>
+      <div class="dk-grid5">
+        <template v-for="(p, p__i) in V.results" :key="p__i">
+          <button class="dk-card" @click="p.open($event)"><span class="dk-cardimg"><img :src="p.img" :alt="p.name"></span><b>{{ p.name }}</b><span>AED {{ p.priceTxt }}</span></button>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <!-- BAG -->
+  <template v-if="V.isBag">
+    <div class="dk-wrap">
+      <div class="serif dk-h1b">{{ V.t.bag }}</div>
+      <template v-if="V.bagEmpty">
+        <div class="dk-muted">{{ V.tx.k45 }}</div>
+        <button class="dk-btn dark" style="margin-top:14px" @click="V.goShop($event)">{{ V.t.shopAll }}</button>
+      </template>
+      <template v-if="V.hasBag">
+        <div class="dk-split">
+          <div>
+            <div class="dk-panel"><b>{{ V.rewardTxt }}</b><div class="dk-bar"><div :style="`width:${V.rewardW}`"></div></div></div>
+            <template v-for="(b, b__i) in V.bagRows" :key="b__i">
+              <div class="dk-panel dk-bagrow"><img :src="b.img" alt=""><div style="flex:1"><b>{{ b.name }}</b><br>{{ b.opt }}<br><span class="dk-muted">{{ b.lead }}</span></div><div style="text-align:end"><b>AED {{ b.priceTxt }}</b><br><button class="dk-link" @click="b.remove($event)">{{ V.tx.k46 }}</button></div></div>
+            </template>
+            <template v-if="V.showSealUpsell">
+              <button class="dk-upsell" @click="V.addSealKit($event)"><img :src="V.sealImg" alt=""><span style="flex:1"><b>{{ V.tx.k47 }}</b><br>{{ V.tx.k48 }}</span><b class="gold">{{ V.tx.k49 }}</b></button>
+            </template>
+          </div>
+          <aside class="dk-panel dk-summary">
+            <div class="ln"><span>{{ V.tx.k50 }}</span><span>AED {{ V.subTxt }}</span></div>
+            <template v-if="V.hasSetOff"><div class="ln green"><span>{{ V.tx.k51 }}</span><span>− AED {{ V.setOffTxt }}</span></div></template>
+            <div class="ln"><span>{{ V.tx.k52 }}</span><span>{{ V.deliveryTxt }}</span></div>
+            <div class="ln tot"><b>{{ V.tx.k53 }}</b><b>AED {{ V.totalTxt }}</b></div>
+            <div class="gold" style="font-weight:700;font-size:13px">{{ V.earnLine }}</div>
+            <button class="dk-btn dark big" style="width:100%;margin-top:14px" @click="V.goCheckout($event)">{{ V.ck.Checkout }} · AED {{ V.totalTxt }}</button>
+            <div class="dk-muted" style="text-align:center;font-weight:700;margin:10px 0 6px">{{ V.ck.Expresscheckout }}</div>
+            <div class="dk-row8"><button class="dk-btn black" style="flex:1" @click="V.goExpress($event)"> Pay</button><button class="dk-btn outline" style="flex:1" @click="V.goCheckout($event)">G Pay</button></div>
+            <button class="dk-link" style="width:100%;margin-top:8px" @click="V.openBnplBag($event)">{{ V.bagMonthly }}</button>
+            <div class="dk-muted" style="margin-top:8px">{{ V.tx.k55 }}</div>
+          </aside>
+        </div>
+      </template>
+    </div>
+  </template>
+
+  <!-- CHECKOUT -->
+  <template v-if="V.isCheckout">
+    <div class="dk-wrap">
+      <button class="dk-link" @click="V.goBag($event)">‹ {{ V.ck.Backtobag }}</button>
+      <div class="serif dk-h1b" style="padding-top:4px">{{ V.ck.Checkout }}</div>
+      <div class="dk-split">
+        <div>
+          <div class="dk-panel">
+            <div class="dk-h4">1 · {{ V.ck.Deliverto }}</div>
+            <div class="dk-chips wrap"><template v-for="(s, s__i) in V.coShips" :key="s__i"><button @click="s.pick($event)" :style="`border-color:${s.border};background:${s.bg};color:${s.fg}`">{{ s.label }}</button></template></div>
+            <div class="dk-muted">{{ V.coShipNote }}</div>
+            <div class="dk-form">
+              <input :placeholder="V.ck.Fullname"><input :placeholder="V.ck.Mobilenumber" type="tel">
+              <input :placeholder="V.ck.Addressvillaorapartmentarea" class="full"><input :placeholder="V.ck.Makaninumberoptional">
+            </div>
+            <div class="dk-h5">{{ V.ck.Deliverytime }}</div>
+            <div class="dk-chips wrap"><template v-for="(s, s__i) in V.coSlots" :key="s__i"><button @click="s.pick($event)" :style="`border-color:${s.border};background:${s.bg};color:${s.fg}`">{{ s.label }}</button></template></div>
+          </div>
+          <div class="dk-panel">
+            <div class="dk-h4">2 · {{ V.ck.Howwouldyouliketopay }}</div>
+            <div class="dk-methods">
+              <template v-for="(m, m__i) in V.coMethods" :key="m__i">
+                <div class="dk-method" :style="`border:${m.ring}`">
+                  <button @click="m.pick($event)"><span class="radio" :style="`background:${m.dot}`"></span><span style="flex:1;min-width:0"><b>{{ m.name }}</b><template v-if="m.hasBadge"> <i class="tag">{{ m.badge }}</i></template><br><span class="dk-muted">{{ m.note }}</span></span><span class="logo" :style="`background:${m.logoBg};color:${m.logoFg}`">{{ m.logo }}</span></button>
+                  <template v-if="m.hasPlans">
+                    <div class="plans">
+                      <div class="dk-chips wrap"><template v-for="(p, p__i) in m.plans" :key="p__i"><button class="plan" @click="p.pick($event)" :style="`border-color:${p.border};background:${p.bg};color:${p.fg}`"><b>{{ p.label }}</b><br>{{ p.amt }}</button></template></div>
+                      <div style="font-size:13px;color:#1f7a45;font-weight:700;margin-top:8px">{{ m.schedule }}</div>
+                      <div class="dk-muted">{{ V.ck.ApprovalinsecondsNohardcreditcheck }}</div>
+                    </div>
+                  </template>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+        <aside class="dk-panel dk-summary">
+          <div class="dk-h4">3 · {{ V.ck.Review }}</div>
+          <template v-for="(b, b__i) in V.bagRows" :key="b__i"><div class="dk-mini"><img :src="b.img" alt=""><span style="flex:1"><b>{{ b.name }}</b><br><span class="dk-muted">{{ b.opt }}</span></span><b>AED {{ b.priceTxt }}</b></div></template>
+          <div class="dk-h5">{{ V.ck.Promocode }}</div>
+          <div class="dk-row8"><input class="dk-in" :value="V.coCode" @input="V.onCode($event)" placeholder="FIRST10" style="text-transform:uppercase"><button class="dk-btn dark" @click="V.applyCode($event)">{{ V.ck.Apply }}</button></div>
+          <template v-if="V.hasCodeMsg"><div :style="`font-size:12.5px;font-weight:700;margin-top:4px;color:${V.codeColor}`">{{ V.codeMsg }}</div></template>
+          <input class="dk-in" :placeholder="V.ck.Giftcardnumbercomingsoon" style="width:100%;margin-top:8px;border-style:dashed">
+          <button class="dk-addon boxed" @click="V.togglePts($event)"><span class="box" :style="`background:${V.ptsBg}`">{{ V.ptsMark }}</span><span style="flex:1">{{ V.ptsLine }}</span></button>
+          <div class="ln"><span>{{ V.tx.k50 }}</span><span>AED {{ V.subTxt }}</span></div>
+          <template v-if="V.hasSetOff"><div class="ln green"><span>{{ V.tx.k51 }}</span><span>− AED {{ V.setOffTxt }}</span></div></template>
+          <template v-if="V.hasCodeOff"><div class="ln green"><span>{{ V.ck.Promocodediscount }}</span><span>− AED {{ V.codeOffTxt }}</span></div></template>
+          <template v-if="V.hasPtsOff"><div class="ln green"><span>{{ V.ck.Clubpoints }}</span><span>− AED {{ V.ptsOffTxt }}</span></div></template>
+          <div class="ln"><span>{{ V.tx.k52 }}</span><span>{{ V.coDelivTxt }}</span></div>
+          <div class="ln tot"><b>{{ V.tx.k53 }}</b><b>AED {{ V.grandTxt }}</b></div>
+          <div class="dk-muted">{{ V.vatLine }}</div>
+          <button class="dk-btn dark big" style="width:100%;margin-top:12px" @click="V.placeOrder($event)">{{ V.placeLabel }}</button>
+          <div class="dk-muted" style="margin-top:8px">🔒 {{ V.ck.SecurecheckoutYourcarddetailsnevertouchourservers }}</div>
+          <div style="font-size:12px;color:#a3412f;margin-top:4px;font-weight:700">{{ V.ck.PaymentpartnersareplaceholdersNotconnectedyet }}</div>
+        </aside>
+      </div>
+    </div>
+  </template>
+
+  <!-- OTHER PAGES: phone layout, widened -->
+  <div class="dk-wrap dk-narrow"><div class="dk-col">
+<template v-if="V.isQuiz">
+    <div style="padding: 20px 16px">
+      <div style="font-size: 12px; letter-spacing: .14em; color: #8A6630; font-weight: 800">{{ V.quizStepTxt }}</div>
+      <template v-if="V.quizAsking">
+        <div class="serif" style="font-size: 26px; color: #0E1B2E; margin: 6px 0 16px; line-height: 1.2">{{ V.q.text }}</div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <template v-for="(o, o__i) in V.q.opts" :key="o__i">
+            <button @click="o.pick($event)" style="background: #fff; border: 0; border-radius: 14px; padding: 0; overflow: hidden; text-align: start; color: #1d2533">
+              <img :src="o.img" alt="" style="width: 100%; height: 130px; object-fit: cover; display: block">
+              <span style="display: block; padding: 8px 10px 10px; font-size: 13.5px; font-weight: 700">{{ o.label }}</span>
+            </button>
+          </template>
+        </div>
+      </template>
+      <template v-if="V.quizDone">
+        <div class="serif" style="font-size: 26px; color: #0E1B2E; margin: 6px 0 12px">{{ V.tx.k43 }}</div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <template v-for="(p, p__i) in V.quizResults" :key="p__i">
+            <button @click="p.open($event)" style="display: flex; gap: 12px; background: #fff; border: 0; border-radius: 14px; padding: 8px; text-align: start; color: #1d2533; align-items: center">
+              <img :src="p.img" alt="" style="width: 96px; height: 110px; object-fit: cover; border-radius: 10px">
+              <span><b style="font-size: 15px">{{ p.name }}</b><br><span style="font-size: 13px; color: #4f5664">AED {{ p.priceTxt }}</span></span>
+            </button>
+          </template>
+        </div>
+        <button @click="V.quizRestart($event)" style="margin-top: 12px; background: none; border: 0; color: #8A6630; font-weight: 700; height: 44px">{{ V.tx.k44 }}</button>
+      </template>
+    </div>
+    <div style="height: 30px"></div>
+  </template><template v-if="V.isSell">
+    <div style="position: relative; height: 220px"><img :src="V.makersImg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"><div style="position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(14,27,46,.85))"></div>
+      <div class="serif" style="position: absolute; left: 14px; right: 14px; bottom: 14px; color: #fff; font-size: 28px">{{ V.ck.SellonMyshuf }}</div></div>
+    <div style="padding: 14px">
+      <div style="font-size: 14px; color: #1d2533">{{ V.ck.ForUAEworkshopsandmakersWebringtheonlinecustomersYoumakethepieces }}</div>
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+        <template v-for="(s, s__i) in V.sellSteps" :key="s__i">
+          <div style="display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 12px; padding: 12px"><span style="width: 28px; height: 28px; border-radius: 14px; background: #0E1B2E; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{ s.n }}</span><b style="font-size: 13.5px">{{ s.label }}</b></div>
+        </template>
+      </div>
+      <div style="font-size: 12.5px; color: #8A6630; font-weight: 700; margin-top: 10px">{{ V.ck.NolistingfeesWepayyouinfullwhenweplaceeachorder }}</div>
+      <a href="https://wa.me/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; margin-top: 12px; height: 50px; border-radius: 10px; background: #1f7a45; color: #fff; font-weight: 800">{{ V.ck.ApplyonWhatsApp }}</a>
+    </div>
+    <div style="height: 30px"></div>
+  </template><template v-if="V.isTrack">
+    <div style="padding: 18px 14px">
+      <div style="font-size: 12px; letter-spacing: .14em; color: #8A6630; font-weight: 800">{{ V.tx.k56 }}</div>
+      <div class="serif" style="font-size: 25px; color: #0E1B2E; line-height: 1.2; margin-top: 4px">{{ V.trackTitle }}</div>
+      <div style="margin-top: 14px; background: #fff; border-radius: 12px; padding: 4px 12px">
+        <template v-for="(s, s__i) in V.trackSteps" :key="s__i">
+          <div style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1ebe0; font-size: 13px">
+            <span :style="`width: 22px; height: 22px; border-radius: 11px; background: ${s.bg}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0`">{{ s.mark }}</span>
+            <span :style="`flex: 1; font-weight: ${s.weight}`">{{ s.label }}</span><span style="color: #5d6573; font-size: 12px">{{ s.date }}</span>
+          </div>
+        </template>
+      </div>
+      <div style="font-weight: 800; margin-top: 16px">{{ V.tx.k57 }}</div>
+      <div class="hs" style="display: flex; gap: 8px; margin-top: 8px; overflow-x: auto">
+        <template v-for="(g, g__i) in V.progressPics" :key="g__i">
+          <div style="flex: 0 0 160px; font-size: 11.5px; color: #4f5664"><img :src="g.img" alt="" style="width: 160px; height: 160px; object-fit: cover; border-radius: 10px; display: block">{{ g.label }}</div>
+        </template>
+      </div>
+      <template v-if="V.needsApproval">
+        <div style="margin-top: 14px; background: #0E1B2E; color: #EEE6D6; border-radius: 12px; padding: 14px">
+          <b style="color: #fff; font-size: 15px">{{ V.tx.k58 }}</b>
+          <div style="font-size: 12.5px; margin-top: 2px">{{ V.tx.k59 }}</div>
+          <div style="display: flex; gap: 8px; margin-top: 10px">
+            <button @click="V.approve($event)" style="flex: 1; height: 44px; border: 0; border-radius: 10px; background: #C9A66B; color: #0E1B2E; font-weight: 800">{{ V.tx.k60 }}</button>
+            <a href="https://wa.me/" style="flex: 1; height: 44px; border-radius: 10px; border: 1px solid #8a7c63; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700">{{ V.tx.k61 }}</a>
+          </div>
+        </div>
+      </template>
+      <div style="margin-top: 14px; background: #fff; border-radius: 12px; padding: 4px 12px; font-size: 14px">
+        <button @click="V.goClub($event)" style="width: 100%; background: none; border: 0; border-bottom: 1px solid #eee6d6; padding: 12px 0; text-align: start; font-size: 14px; color: #1d2533"><b>{{ V.tx.k62 }}</b> ›</button>
+        <button @click="V.goCare($event)" style="width: 100%; background: none; border: 0; padding: 12px 0; text-align: start; font-size: 14px; color: #1d2533">{{ V.tx.k63 }}</button>
+      </div>
+    </div>
+    <div style="height: 30px"></div>
+  </template><template v-if="V.isAccount">
+    <div style="padding: 18px 14px">
+      <div class="serif" style="font-size: 26px; color: #0E1B2E">{{ V.t.account }}</div>
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+        <button style="height: 48px; border: 0; border-radius: 10px; background: #000; color: #fff; font-weight: 700">{{ V.tx.k64 }}</button>
+        <button style="height: 48px; border: 1px solid #d9cfbd; border-radius: 10px; background: #fff; font-weight: 700; color: #1d2533">{{ V.tx.k65 }}</button>
+        <button style="height: 48px; border: 1px solid #d9cfbd; border-radius: 10px; background: #fff; font-weight: 700; color: #1d2533">{{ V.tx.k66 }}</button>
+      </div>
+      <div style="margin-top: 16px; background: #fff; border-radius: 12px; padding: 4px 12px">
+        <template v-for="(l, l__i) in V.accountLinks" :key="l__i">
+          <button @click="l.go($event)" style="width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: 0; border-bottom: 1px solid #eee6d6; height: 50px; font-size: 14px; color: #1d2533; text-align: start; padding: 0"><span>{{ l.label }}</span><span style="color: #8A6630">{{ l.note }} ›</span></button>
+        </template>
+      </div>
+      <div style="font-size: 10.5px; color: #5d6573; margin-top: 14px">{{ V.tx.k67 }}</div>
+    </div>
+    <div style="height: 30px"></div>
+  </template><template v-if="V.isClub">
+    <div style="padding: 16px 14px">
+      <div style="background: linear-gradient(135deg, #0E1B2E 55%, #3a3220); color: #fff; border-radius: 18px; padding: 18px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><span class="serif" style="font-size: 22px">{{ V.tx.k10 }}</span><span style="background: #C9A66B; color: #0E1B2E; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 10px">GOLD</span></div>
+        <div style="font-size: 38px; font-weight: 800; margin-top: 10px">{{ V.ptsTxt }} <span style="font-size: 14px; font-weight: 600; color: #EEE6D6">{{ V.tx.k68 }}</span></div>
+        <div style="font-size: 12.5px; color: #EEE6D6">{{ V.ptsAedLine }}</div>
+        <div style="height: 6px; background: rgba(255,255,255,.2); border-radius: 3px; margin-top: 12px"><div :style="`height: 6px; width: ${V.tierW}; background: #C9A66B; border-radius: 3px`"></div></div>
+        <div style="font-size: 11.5px; color: #EEE6D6; margin-top: 5px">{{ V.tierTxt }}</div>
+      </div>
+      <div style="margin-top: 12px; background: #fff; border-radius: 14px; padding: 14px">
+        <b style="font-size: 15px">{{ V.tx.k62 }}</b>
+        <div style="font-size: 12.5px; color: #4f5664">{{ V.tx.k69 }}</div>
+        <div style="display: flex; gap: 8px; margin-top: 10px">
+          <button @click="V.copyCode($event)" style="flex: 1; height: 46px; border: 1px dashed #8A6630; border-radius: 10px; background: #F7F2E8; font-weight: 800; letter-spacing: .08em; color: #0E1B2E">MYSHUF-A7K2 ⧉</button>
+          <a href="https://wa.me/?text=AED%20250%20off%20your%20first%20Myshuf%20piece%3A%20MYSHUF-A7K2" style="flex: 1; height: 46px; border-radius: 10px; background: #1f7a45; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800">{{ V.tx.k70 }}</a>
+        </div>
+      </div>
+      <div style="font-weight: 800; margin-top: 16px">{{ V.tx.k71 }}</div>
+      <div style="margin-top: 8px; background: #fff; border-radius: 14px; padding: 2px 12px">
+        <template v-for="(e, e__i) in V.earnWays" :key="e__i">
+          <div style="display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #f1ebe0; font-size: 13.5px"><span>{{ e.label }}</span><b style="color: #8A6630">{{ e.pts }}</b></div>
+        </template>
+      </div>
+      <div style="margin-top: 14px; border: 2px solid #C9A66B; border-radius: 14px; padding: 14px; background: #fff">
+        <div style="display: flex; justify-content: space-between"><b style="font-size: 16px">{{ V.tx.k72 }}</b><b>{{ V.tx.k73 }}</b></div>
+        <div style="font-size: 12.5px; color: #4f5664; margin-top: 4px">{{ V.tx.k74 }}</div>
+        <button @click="V.joinPlus($event)" style="margin-top: 10px; width: 100%; height: 46px; border: 0; border-radius: 10px; background: #0E1B2E; color: #fff; font-weight: 800">{{ V.plusLabel }}</button>
+      </div>
+    </div>
+    <div style="height: 30px"></div>
+  </template><template v-if="V.isSamples">
+    <div style="padding: 16px 14px">
+      <div class="serif" style="font-size: 25px; color: #0E1B2E">{{ V.tx.k14 }}</div>
+      <div style="font-size: 13px; color: #4f5664">{{ V.tx.k75 }}</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px">
+        <template v-for="(s, s__i) in V.sampleOpts" :key="s__i">
+          <button @click="s.toggle($event)" :style="`background: #fff; border: 2px solid ${s.border}; border-radius: 14px; padding: 0; overflow: hidden; text-align: start; color: #1d2533; position: relative`">
+            <span :style="`display: block; height: 96px; background: ${s.bg}`"><template v-if="s.hasImg"><img :src="s.img" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></template></span>
+            <span style="display: block; padding: 7px 9px 9px; font-size: 12.5px"><b>{{ s.name }}</b><br><span style="color: #5d6573; font-size: 11.5px">{{ s.note }}</span></span>
+            <span :style="`position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 13px; background: ${s.checkBg}; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; border: 2px solid #fff`">{{ s.mark }}</span>
+          </button>
+        </template>
+      </div>
+      <button @click="V.addKit($event)" style="margin-top: 14px; width: 100%; height: 50px; border: 0; border-radius: 10px; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 15px">{{ V.kitLabel }}</button>
+    </div>
+    <div style="height: 30px"></div>
+  </template><template v-if="V.isCare">
+    <img :src="V.careImg" alt="" style="width: 100%; height: 200px; object-fit: cover; display: block">
+    <div style="padding: 16px 14px">
+      <div class="serif" style="font-size: 25px; color: #0E1B2E">{{ V.tx.k76 }}</div>
+      <div style="font-size: 13px; color: #4f5664">{{ V.tx.k77 }}</div>
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+        <template v-for="(c, c__i) in V.careOpts" :key="c__i">
+          <button @click="c.pick($event)" :style="`display: flex; justify-content: space-between; align-items: center; background: #fff; border: 2px solid ${c.border}; border-radius: 12px; padding: 12px; text-align: start; color: #1d2533; font-size: 13.5px`"><span><b>{{ c.name }}</b><br><span style="color: #5d6573; font-size: 12px">{{ c.desc }}</span></span><b>AED {{ c.price }}</b></button>
+        </template>
+      </div>
+      <div style="font-weight: 800; margin-top: 14px">{{ V.tx.k78 }}</div>
+      <div class="hs" style="display: flex; gap: 8px; margin-top: 8px; overflow-x: auto">
+        <template v-for="(d, d__i) in V.careDays" :key="d__i">
+          <button @click="d.pick($event)" :style="`flex: 0 0 64px; height: 60px; border-radius: 12px; border: 1px solid ${d.border}; background: ${d.bg}; color: ${d.fg}; font-weight: 800; font-size: 13px`">{{ d.label }}</button>
+        </template>
+      </div>
+      <button @click="V.bookCare($event)" style="margin-top: 14px; width: 100%; height: 50px; border: 0; border-radius: 10px; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 15px">{{ V.tx.k79 }}</button>
+    </div>
+    <div style="height: 30px"></div>
+  </template><template v-if="V.isAgents">
+    <div style="padding: 16px 14px">
+      <div style="font-size: 12px; letter-spacing: .14em; color: #8A6630; font-weight: 800">{{ V.tx.k80 }}</div>
+      <div class="serif" style="font-size: 25px; color: #0E1B2E; line-height: 1.2">{{ V.tx.k81 }}</div>
+      <div style="margin-top: 12px; background: #fff; border-radius: 14px; padding: 12px; font-size: 13px">
+        <div style="font-size: 11px; color: #5d6573; font-weight: 700">{{ V.tx.k82 }}</div>
+        <div style="background: #EEE6D6; border-radius: 12px 12px 4px 12px; padding: 9px 11px; margin: 8px 0 8px 40px">{{ V.tx.k83 }}</div>
+        <div style="background: #0E1B2E; color: #fff; border-radius: 12px 12px 12px 4px; padding: 10px 11px; margin-right: 30px">{{ V.agentReply }}</div>
+        <div style="display: flex; gap: 8px; margin-top: 10px">
+          <button @click="V.agentOrder($event)" style="flex: 1; height: 42px; border: 0; border-radius: 10px; background: #1f7a45; color: #fff; font-weight: 800">{{ V.tx.k84 }}</button>
+          <button @click="V.openNero($event)" style="flex: 1; height: 42px; border: 1px solid #d9cfbd; border-radius: 10px; background: #fff; font-weight: 700; color: #1d2533">{{ V.tx.k85 }}</button>
+        </div>
+      </div>
+      <div style="font-weight: 800; margin-top: 16px">{{ V.tx.k86 }}</div>
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px">
+        <template v-for="(s, s__i) in V.agentSteps" :key="s__i">
+          <div style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px"><span style="width: 26px; height: 26px; border-radius: 13px; background: #0E1B2E; color: #EEE6D6; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0">{{ s.n }}</span><span><b>{{ s.title }}</b><br><span style="color: #4f5664">{{ s.desc }}</span></span></div>
+        </template>
+      </div>
+      <div style="font-weight: 800; margin-top: 16px">{{ V.tx.k87 }}</div>
+      <pre style="margin: 8px 0 0; background: #0E1B2E; color: #C9E3C9; border-radius: 12px; padding: 12px; font-size: 11px; line-height: 1.45; white-space: pre-wrap; overflow-x: auto">{{ V.agentJson }}</pre>
+      <div style="font-size: 11px; color: #5d6573; margin-top: 8px">{{ V.tx.k88 }}</div>
+    </div>
+    <div style="height: 30px"></div>
+  </template><template v-if="V.isTrade">
+    <img :src="V.tradeImg" alt="" style="width: 100%; height: 230px; object-fit: cover; display: block">
+    <div style="padding: 16px 14px">
+      <div class="serif" style="font-size: 25px; color: #0E1B2E; line-height: 1.2">{{ V.tx.k89 }}</div>
+      <div style="font-size: 13.5px; color: #4f5664; margin-top: 4px">{{ V.tx.k90 }}</div>
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px">
+        <template v-for="(r, r__i) in V.tiers" :key="r__i">
+          <div :style="`background: #fff; border-radius: 12px; padding: 12px 14px; border: 2px solid ${r.border}`">
+            <div style="display: flex; justify-content: space-between"><b style="font-size: 15px">{{ r.name }}</b><b style="color: #8A6630">{{ r.off }}</b></div>
+            <div style="font-size: 12.5px; color: #4f5664; margin-top: 2px">{{ r.desc }}</div>
+          </div>
+        </template>
+      </div>
+      <a href="https://wa.me/" style="display: flex; align-items: center; justify-content: center; margin-top: 14px; height: 50px; border-radius: 10px; background: #1f7a45; color: #fff; font-weight: 700">{{ V.tx.k91 }}</a>
+    </div>
+    <div style="height: 30px"></div>
+  </template><template v-if="V.isMakers">
+    <img :src="V.makersImg" alt="" style="width: 100%; height: 230px; object-fit: cover; display: block">
+    <div style="padding: 16px 14px">
+      <div class="serif" style="font-size: 25px; color: #0E1B2E">{{ V.tx.k92 }}</div>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px">
+        <template v-for="(s, s__i) in V.steps" :key="s__i">
+          <div style="display: flex; gap: 12px; align-items: flex-start">
+            <span style="width: 30px; height: 30px; border-radius: 15px; background: #0E1B2E; color: #EEE6D6; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0">{{ s.n }}</span>
+            <span><b>{{ s.title }}</b><br><span style="font-size: 13px; color: #4f5664">{{ s.desc }}</span></span>
+          </div>
+        </template>
+      </div>
+    </div>
+    <div style="height: 30px"></div>
+  </template><template v-if="V.isStones">
+    <div class="serif" style="padding: 18px 14px 10px; font-size: 26px; color: #0E1B2E">{{ V.tx.k93 }}</div>
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 0 12px">
+      <template v-for="(s, s__i) in V.stoneGuide" :key="s__i">
+        <div style="display: flex; gap: 12px; background: #fff; border-radius: 14px; padding: 8px; align-items: center">
+          <span :style="`width: 84px; height: 84px; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: ${s.bg}`"><template v-if="s.hasImg"><img :src="s.img" alt="" style="width: 100%; height: 100%; object-fit: cover"></template></span>
+          <span><b style="font-size: 15px">{{ s.name }}</b><br><span style="font-size: 12.5px; color: #4f5664">{{ s.note }}</span></span>
+        </div>
+      </template>
+    </div>
+    <button @click="V.goSamples($event)" style="display: block; margin: 14px 12px 0; width: calc(100% - 24px); background: #0E1B2E; color: #EEE6D6; border: 0; border-radius: 12px; padding: 14px; font-size: 13.5px; text-align: start"><b style="color: #fff">{{ V.tx.k94 }}</b><br>{{ V.tx.k95 }}</button>
+    <div style="height: 30px"></div>
+  </template>
+  
+  </div></div>
+
+  </main>
+
+  <footer class="dk-foot">
+    <div class="dk-wrap dk-footgrid">
+      <div>
+        <img src="img/myshuf-wordmark.png" alt="myshuf" style="height:34px">
+        <div style="color:#C9A66B;margin-top:8px">{{ V.tx.k0 }}</div>
+        <div class="serif" style="font-size:20px;margin-top:18px;color:#fff">{{ V.tx.k20 }}</div>
+        <div style="font-size:13px;color:#cfc6b4">{{ V.tx.k21 }}</div>
+        <div class="dk-row8" style="margin-top:10px">
+          <label for="dem" class="sr">{{ V.tx.k22 }}</label>
+          <input id="dem" class="dk-in" :value="V.email" @input="V.onEmail($event)" :placeholder="V.tx.k117">
+          <button class="dk-btn light" @click="V.subscribe($event)">{{ V.tx.k23 }}</button>
+        </div>
+      </div>
+      <div><div class="fh">{{ V.t.shopAll }}</div><template v-for="(c, c__i) in V.cats" :key="c__i"><button @click="c.go($event)">{{ c.name }}</button></template></div>
+      <div><div class="fh">{{ V.t.account }}</div><template v-for="(l, l__i) in V.accountLinks" :key="l__i"><button @click="l.go($event)">{{ l.label }}</button></template></div>
+    </div>
+    <div class="dk-wrap dk-legal">© 2026 Myshuf · {{ V.tx.k24 }}</div>
+  </footer>
+
+  <template v-if="V.showAskFab && !V.isAsk">
+    <button class="dk-fab" @click="V.goAsk($event)"><span class="gold2">✦</span> {{ V.tx.k109 }}</button>
+  </template>
+
+  <!-- Full-screen experiences shown in a phone-shaped viewer -->
+  <template v-if="V.isTour || V.isAr || V.isAsk">
+    <div class="dk-viewer">
+      <button class="dk-scrim" @click="dkCloseViewer($event)" :aria-label="V.tx.k124"></button>
+      <div class="dk-phonebox" :style="`width:${390*S}px;height:${(V.isTour ? 776 : 844)*S}px`">
+        <div class="mx dk-phone" :dir="V.dir" :style="`height:${V.isTour ? 776 : 844}px;transform:scale(${S})`">
+<template v-if="V.isTour">
+    <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: #000">
+      <div class="hs" style="height: 100%; overflow-y: auto; scroll-snap-type: y mandatory">
+        <template v-for="(r, r__i) in V.tourRooms" :key="r__i">
+          <div style="height: 776px; position: relative; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always">
+            <div class="pan" :style="`position: absolute; top: 0; left: 0; width: 776px; height: 776px; animation-delay: ${r.delay}`">
+              <img :src="r.img" :alt="r.name" style="width: 100%; height: 100%; display: block">
+              <template v-for="(h, h__i) in r.spots" :key="h__i">
+                <button @click="h.pick($event)" :aria-label="h.name" :style="`position: absolute; left: ${h.x}; top: ${h.y}; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center`">
+                  <span class="pulse" style="width: 22px; height: 22px; border-radius: 11px; background: rgba(255,255,255,.95); border: 5px solid rgba(14,27,46,.55); box-sizing: border-box"></span>
+                </button>
+              </template>
+            </div>
+            <div style="position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0)); pointer-events: none"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 260px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.75)); pointer-events: none"></div>
+            <div style="position: absolute; top: 10px; left: 12px; right: 12px; display: flex; gap: 3px; pointer-events: none">
+              <template v-for="(b, b__i) in r.bars" :key="b__i">
+                <span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.35); overflow: hidden"><span :class="b.cls" :style="`display: block; height: 3px; width: ${b.w}; background: #fff`"></span></span>
+              </template>
+            </div>
+            <div style="position: absolute; top: 20px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; color: #fff">
+              <span style="font-size: 13px; font-weight: 800">{{ r.counter }}</span>
+              <button @click="V.closeTour($event)" :aria-label="V.tx.k121" style="width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 26px; line-height: 1">×</button>
+            </div>
+            <div style="position: absolute; right: 8px; bottom: 120px; display: flex; flex-direction: column; gap: 16px; align-items: center; color: #fff; font-size: 11px; font-weight: 700; text-align: center">
+              <button @click="r.like($event)" :aria-label="V.tx.k122" style="background: none; border: 0; color: #fff; padding: 0; width: 52px; font-size: 11px; font-weight: 700">
+                <svg width="30" height="30" viewBox="0 0 24 24" :fill="r.heartFill" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><br>{{ r.likes }}
+              </button>
+              <button @click="r.ar($event)" :aria-label="V.tx.k123" style="background: none; border: 0; color: #fff; padding: 0; width: 52px; font-size: 11px; font-weight: 700">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><br>{{ V.tx.k96 }}
+              </button>
+              <button @click="V.shareTour($event)" :aria-label="V.tx.k97" style="background: none; border: 0; color: #fff; padding: 0; width: 52px; font-size: 11px; font-weight: 700">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3"/></svg><br>{{ V.tx.k97 }}
+              </button>
+            </div>
+            <div style="position: absolute; left: 12px; right: 74px; bottom: 16px; color: #fff">
+              <div style="font-weight: 800; font-size: 14px">@myshufuae</div>
+              <div style="font-size: 13px; margin-top: 2px">{{ r.caption }}</div>
+              <button @click="r.shop($event)" style="margin-top: 10px; height: 42px; border: 0; border-radius: 21px; background: #F7F2E8; color: #0E1B2E; font-weight: 800; font-size: 13px; padding: 0 16px; display: inline-flex; align-items: center; gap: 6px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>{{ r.shopLbl }}
+              </button>
+              <template v-if="r.first"><div style="font-size: 12px; color: #EEE6D6; margin-top: 10px">{{ V.tx.k98 }}</div></template>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <template v-if="V.hasTourPick">
+        <div style="position: absolute; inset: 0; background: rgba(0,0,0,.35)">
+          <button @click="V.closePick($event)" :aria-label="V.tx.k124" style="position: absolute; inset: 0; background: none; border: 0"></button>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #F7F2E8; border-radius: 18px 18px 0 0; padding: 14px 14px 16px">
+            <div style="width: 40px; height: 4px; border-radius: 2px; background: #d9cfbd; margin: 0 auto 12px"></div>
+            <div style="display: flex; gap: 12px">
+              <img :src="V.pick.img" alt="" style="width: 104px; height: 120px; object-fit: cover; border-radius: 10px; flex-shrink: 0">
+              <div style="flex: 1; min-width: 0">
+                <div style="font-size: 11px; color: #8A6630; font-weight: 800">{{ V.tx.k99 }}</div>
+                <div class="serif" style="font-size: 19px; color: #0E1B2E; line-height: 1.2">{{ V.pick.name }}</div>
+                <div style="font-size: 12px; color: #8A6630">★ {{ V.pick.rating }} ({{ V.pick.reviews }})</div>
+                <div style="font-weight: 800; margin-top: 2px">AED {{ V.pick.priceTxt }}</div>
+                <div style="font-size: 12px; color: #4f5664">{{ V.pick.instLine }}</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 12px">
+              <button @click="V.pick.ar($event)" style="flex: 1; height: 46px; border: 1px solid #0E1B2E; border-radius: 10px; background: #fff; color: #0E1B2E; font-weight: 800; font-size: 13px">{{ V.t.viewRoom }}</button>
+              <button @click="V.pick.add($event)" style="flex: 1; height: 46px; border: 0; border-radius: 10px; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 13px">{{ V.t.add }}</button>
+            </div>
+            <button @click="V.pick.open($event)" style="width: 100%; margin-top: 6px; height: 40px; background: none; border: 0; color: #8A6630; font-weight: 800">{{ V.tx.k100 }}</button>
+            <div style="font-weight: 800; font-size: 13px; margin-top: 4px">{{ V.tx.k101 }}</div>
+            <div class="hs" style="display: flex; gap: 8px; margin-top: 6px; overflow-x: auto">
+              <template v-for="(p, p__i) in V.roomPieces" :key="p__i">
+                <button @click="p.pick($event)" style="flex: 0 0 100px; background: none; border: 0; padding: 0; text-align: start; font-size: 11.5px; color: #1d2533">
+                  <img :src="p.img" alt="" :style="`width: 100px; height: 90px; object-fit: cover; border-radius: 8px; display: block; border: 2px solid ${p.border}`"><b>{{ p.name }}</b>
+                </button>
+              </template>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </template><template v-if="V.isAr">
+    <div style="position: absolute; inset: 0; background: #000">
+      <div @click="V.arTap($event)" style="position: absolute; left: 0; right: 0; top: 0; bottom: 196px; overflow: hidden; cursor: crosshair">
+        <img :src="V.arRoomImg" :alt="V.tx.k125" style="width: 100%; height: 100%; object-fit: cover; display: block">
+        <template v-if="V.arScanning">
+          <div class="scan" style="position: absolute; left: 6%; right: 6%; top: 62%; bottom: 4%; border-radius: 50%; background: radial-gradient(rgba(255,255,255,.55) 1.5px, transparent 1.6px) 0 0 / 16px 16px; transform: perspective(300px) rotateX(55deg)"></div>
+          <div style="position: absolute; left: 0; right: 0; top: 40%; text-align: center; color: #fff; font-weight: 800; font-size: 15px; text-shadow: 0 1px 6px rgba(0,0,0,.7); padding: 0 30px">{{ V.arHint }}</div>
+        </template>
+        <template v-if="V.arPlaced">
+          <div :style="`position: absolute; left: ${V.arX}; top: ${V.arY}; width: ${V.arW}; transform: translate(-50%, -100%)`">
+            <div style="position: absolute; left: 6%; right: 6%; bottom: -6px; height: 14px; border-radius: 50%; background: rgba(0,0,0,.35); filter: blur(4px)"></div>
+            <div style="position: absolute; left: 0; right: 0; top: -26px; display: flex; align-items: center; gap: 4px">
+              <span style="flex: 1; height: 1px; background: #fff"></span><span style="background: rgba(14,27,46,.9); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 8px; white-space: nowrap">{{ V.arDims }}</span><span style="flex: 1; height: 1px; background: #fff"></span>
+            </div>
+            <img :src="V.arImg" :alt="V.arName" :style="`width: 100%; display: block; position: relative; mix-blend-mode: ${V.arBlend}; transform: ${V.arFlip}; filter: ${V.arTint}`">
+          </div>
+        </template>
+      </div>
+      <div style="position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center">
+        <button @click="V.closeAr($event)" :aria-label="V.tx.k124" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(0,0,0,.5); color: #fff; font-size: 24px">×</button>
+        <span style="background: rgba(0,0,0,.55); color: #fff; font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 16px">{{ V.tx.k102 }}</span>
+        <button @click="V.snapAr($event)" :aria-label="V.tx.k126" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        </button>
+      </div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #F7F2E8; border-radius: 18px 18px 0 0; padding: 12px 14px 16px">
+        <div class="hs" style="display: flex; gap: 8px; overflow-x: auto">
+          <template v-for="(c, c__i) in V.arChoices" :key="c__i">
+            <button @click="c.pick($event)" :aria-label="c.name" :style="`flex: 0 0 62px; height: 62px; border-radius: 12px; border: 2px solid ${c.border}; background: #fff; padding: 4px`"><img :src="c.img" alt="" style="width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply"></button>
+          </template>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; font-weight: 700">
+          <label for="arsc">{{ V.tx.k103 }}</label>
+          <input id="arsc" type="range" min="60" max="150" :value="V.arScale" @input="V.onArScale($event)" style="flex: 1; accent-color: #0E1B2E">
+          <button @click="V.arTrue($event)" :style="`height: 34px; border-radius: 17px; border: 1px solid #0E1B2E; background: ${V.arTrueBg}; color: ${V.arTrueFg}; font-weight: 800; font-size: 11.5px; padding: 0 10px`">{{ V.tx.k104 }}</button>
+          <button @click="V.arRotate($event)" :aria-label="V.tx.k127" style="width: 34px; height: 34px; border-radius: 17px; border: 1px solid #0E1B2E; background: #fff; font-size: 16px">⟲</button>
+        </div>
+        <template v-if="V.arP.stone">
+          <div class="hs" style="display: flex; gap: 6px; margin-top: 8px; overflow-x: auto">
+            <template v-for="(s, s__i) in V.arStones" :key="s__i">
+              <button @click="s.pick($event)" :aria-label="s.name" :style="`flex: 0 0 30px; width: 30px; height: 30px; border-radius: 15px; border: 2px solid #fff; box-shadow: ${s.ring}; background: ${s.bg}; padding: 0; overflow: hidden`"><template v-if="s.hasImg"><img :src="s.img" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></template></button>
+            </template>
+          </div>
+        </template>
+        <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px">
+          <div style="flex: 1; min-width: 0; font-size: 12.5px"><b>{{ V.arName }}</b><br>{{ V.arStoneName }} · AED {{ V.arPriceTxt }}</div>
+          <button @click="V.arAdd($event)" style="height: 48px; border: 0; border-radius: 10px; background: #0E1B2E; color: #fff; font-weight: 800; padding: 0 16px">{{ V.t.add }}</button>
+        </div>
+      </div>
+    </div>
+  </template><template v-if="V.isAsk">
+    <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: #F7F2E8; display: flex; flex-direction: column">
+      <div style="padding: 10px 14px; border-bottom: 1px solid #e3d9c6; display: flex; align-items: center; gap: 10px">
+        <span style="width: 36px; height: 36px; border-radius: 18px; background: #0E1B2E; color: #C9A66B; display: flex; align-items: center; justify-content: center; font-weight: 800">✦</span>
+        <span style="flex: 1"><b>{{ V.tx.k105 }}</b><br><span style="font-size: 11.5px; color: #1f7a45">{{ V.tx.k106 }}</span></span>
+        <a href="https://wa.me/" style="font-size: 12px; font-weight: 800; color: #1f7a45">{{ V.tx.k107 }}</a>
+      </div>
+      <div class="hs" style="flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+        <template v-for="(m, m__i) in V.msgs" :key="m__i">
+          <div :style="`align-self: ${m.align}; max-width: 86%`">
+            <div :style="`background: ${m.bg}; color: ${m.fg}; border-radius: 14px; padding: 9px 12px; font-size: 13.5px`">{{ m.text }}</div>
+            <div class="hs" style="display: flex; gap: 8px; margin-top: 6px; overflow-x: auto">
+              <template v-for="(p, p__i) in m.cards" :key="p__i">
+                <button @click="p.open($event)" style="flex: 0 0 120px; background: #fff; border: 0; border-radius: 10px; padding: 0; overflow: hidden; text-align: start; font-size: 11.5px; color: #1d2533">
+                  <img :src="p.img" alt="" style="width: 120px; height: 110px; object-fit: cover; display: block"><span style="display: block; padding: 5px 7px 7px"><b>{{ p.name }}</b><br>AED {{ p.priceTxt }}</span>
+                </button>
+              </template>
+            </div>
+          </div>
+        </template>
+      </div>
+      <div class="hs" style="display: flex; gap: 6px; padding: 6px 12px; overflow-x: auto">
+        <template v-for="(c, c__i) in V.askChips" :key="c__i">
+          <button @click="c.pick($event)" style="flex-shrink: 0; height: 34px; padding: 0 12px; border-radius: 17px; border: 1px solid #d9cfbd; background: #fff; font-size: 12px; font-weight: 700; color: #1d2533">{{ c.label }}</button>
+        </template>
+      </div>
+      <div style="display: flex; gap: 8px; padding: 6px 12px 10px">
+        <label for="chat" style="position: absolute; width: 1px; height: 1px; overflow: hidden">{{ V.tx.k108 }}</label>
+        <input id="chat" :value="V.draft" @input="V.onDraft($event)" :placeholder="V.tx.k128" style="flex: 1; min-width: 0; height: 46px; border-radius: 23px; border: 1px solid #d9cfbd; background: #fff; padding: 0 16px; font-size: 14px; color: #1d2533">
+        <button @click="V.sendDraft($event)" :aria-label="V.tx.k129" style="width: 46px; height: 46px; border-radius: 23px; border: 0; background: #0E1B2E; display: flex; align-items: center; justify-content: center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </template>
+        </div>
+      </div>
+      <button class="dk-x" @click="dkCloseViewer($event)" :aria-label="V.tx.k124">×</button>
+    </div>
+  </template>
+
+  <template v-if="V.bnplOpen">
+    <div class="dk-viewer">
+      <button class="dk-scrim" @click="V.closeBnpl($event)" :aria-label="V.tx.k124"></button>
+      <div class="dk-dialog">
+        <div class="serif dk-h2">{{ V.bnplTitle }}</div>
+        <div class="dk-muted" style="margin-bottom:12px">{{ V.ck.ApprovalinsecondsNohardcreditcheck }}</div>
+        <div class="dk-grid3 tight">
+          <template v-for="(r, r__i) in V.bnplRows" :key="r__i">
+            <div class="dk-panel"><span class="tagl" :style="`background:${r.logoBg};color:${r.logoFg}`">{{ r.name }}</span>
+              <template v-for="(w, w__i) in r.rows" :key="w__i"><div class="ln"><span>{{ w.label }}</span><b>{{ w.amt }}</b></div></template>
+            </div>
+          </template>
+        </div>
+        <div style="font-size:12px;color:#a3412f;font-weight:700">{{ V.ck.PaymentpartnersareplaceholdersNotconnectedyet }}</div>
+        <button class="dk-btn dark" style="width:100%;margin-top:12px" @click="V.closeBnpl($event)">OK</button>
+      </div>
+    </div>
+  </template>
+
+  <template v-if="V.hasToast">
+    <div role="status" class="dk-toast"><span style="flex:1">{{ V.toast }}</span><button @click="V.clearToast($event)" :aria-label="V.tx.k131">OK</button></div>
+  </template>
+</div>
+
 </script>
 <script src="vue.global.prod.js"></script>
 <script src="app.js"></script>

@@ -539,4 +539,17 @@ const Component = class Component extends DCLogic {
 const {createApp,reactive,computed}=Vue;
 const comp=new Component({});
 comp.state=reactive(comp.state);
-createApp({template:document.getElementById('tpl').innerHTML,setup(){const V=computed(()=>comp.renderVals());return {V};}}).mount('#app');
+const {ref,watch}=Vue;
+const W=ref(window.innerWidth),H=ref(window.innerHeight);
+addEventListener('resize',()=>{W.value=window.innerWidth;H.value=window.innerHeight;});
+const mob=document.getElementById('tpl').innerHTML, dsk=document.getElementById('tpld').innerHTML;
+createApp({template:'<template v-if="D">'+dsk+'</template><template v-else>'+mob+'</template>',setup(){
+  const V=computed(()=>comp.renderVals());
+  const D=computed(()=>W.value>=768&&H.value>=500);
+  const S=computed(()=>Math.min(1,(H.value-48)/844));
+  watch(()=>[comp.state.screen,comp.state.pid,comp.state.cat],()=>{if(D.value)window.scrollTo(0,0);});
+  watch(()=>comp.state.lang,()=>{document.documentElement.lang=comp.state.lang;document.documentElement.dir=V.value.dir;});
+  const dkSearch=(e)=>{if(!V.value.isSearch)V.value.goSearch();V.value.onQuery(e);};
+  const dkSearchFocus=()=>{};
+  const dkCloseViewer=(e)=>{const v=V.value;if(v.isTour)v.closeTour(e);else if(v.isAr)v.closeAr(e);else v.goBack(e);};
+  return {V,D,S,dkSearch,dkSearchFocus,dkCloseViewer};}}).mount('#app');
