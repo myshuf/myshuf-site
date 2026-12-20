@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0E1B2E">
-<title>Myshuf · Inspired prestige pieces</title>
+<title>Myshuf · Your environment should inspire you</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Manrope:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
@@ -299,10 +299,10 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 .dk-tabs button{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#777;padding:6px 0!important;border-bottom:1px solid transparent!important}
 .dk-tabs button.on,.dk-tabs button:hover{color:var(--ink);border-bottom-color:var(--gold)!important}
 /* tracks (sliders) */
-.dk-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
+.dk-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 96px)/4.3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
 .dk-track::-webkit-scrollbar{display:none}
 .dk-track>*{scroll-snap-align:start}
-.dk-track.cats{grid-auto-columns:calc((100% - 48px)/3)}
+.dk-track.cats{grid-auto-columns:calc((100% - 72px)/3.25)}
 /* product card */
 .dk-pc{display:flex!important;flex-direction:column;color:var(--ink);text-align:start}
 .dk-pc .im{position:relative;display:block;aspect-ratio:1/1.05;background:var(--soft);overflow:hidden}
@@ -380,7 +380,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 @keyframes dktwist{0%{transform:perspective(1300px) rotateY(0deg);animation-timing-function:ease-in-out}25%{transform:perspective(1300px) rotateY(-16deg);animation-timing-function:ease-in-out}75%{transform:perspective(1300px) rotateY(16deg);animation-timing-function:ease-in-out}100%{transform:perspective(1300px) rotateY(0deg)}}
 .twist{animation:dktwist 5.2s linear .4s both;transform-origin:50% 55%}
 @media (prefers-reduced-motion: reduce){.twist{animation:none}}
-@media (max-width:1180px){.dk-track{grid-auto-columns:calc((100% - 48px)/3)}.dk-title{font-size:44px}.dk-utilinks span:nth-child(n+3){display:none}}
+@media (max-width:1180px){.dk-track{grid-auto-columns:calc((100% - 72px)/3.3)}.dk-carr{top:calc((100% - 72px)/3.3*0.525)}.dk-title{font-size:44px}.dk-utilinks span:nth-child(n+3){display:none}}
 @media (max-width:1000px){.dk-track{grid-auto-columns:calc((100% - 24px)/2)}.dk-track.cats{grid-auto-columns:calc((100% - 24px)/2)}.dk-headrow{grid-template-columns:1fr auto auto}.dk-navrow{justify-content:flex-start}.dk-utilinks{display:none}.dk-gallery{grid-template-columns:1fr}.dk-thumbs{flex-direction:row;order:2}}
 /* v3: 3D in the photo, trends, full-page tour */
 .dk-thumbs .t360{position:relative}
@@ -497,11 +497,26 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 
 .dk-pc .ins{font-size:13px;color:#6b6f76;line-height:1.4;margin-top:4px;font-style:italic}
 .dk-insp{font-size:15px;color:#5d6573;line-height:1.5;font-style:italic;margin:6px 0 10px;max-width:460px}
+
+.dk-car{position:relative}
+.dk-car::after{content:"";position:absolute;top:0;bottom:0;inset-inline-end:0;width:70px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);pointer-events:none;transition:opacity .3s}
+.dk-car.at-e::after{opacity:0}
+.dk-carr{position:absolute;z-index:3;top:calc((100% - 96px)/4.3*0.525);transform:translateY(-50%);width:52px;height:52px;border-radius:50%!important;background:#fff!important;color:#1c1a17!important;box-shadow:0 4px 16px rgba(0,0,0,.18);display:flex!important;align-items:center;justify-content:center;transition:opacity .25s,transform .2s;cursor:pointer}
+.dk-carr:hover{transform:translateY(-50%) scale(1.06)}
+.dk-carr.l{inset-inline-start:-18px}.dk-carr.r{inset-inline-end:-18px}
+[dir=rtl] .dk-carr svg{transform:scaleX(-1)}
+.dk-car.at-s .dk-carr.l,.dk-car.at-e .dk-carr.r{opacity:0;pointer-events:none}
+.dk-car:has(.cats) .dk-carr{top:50%}
+.dk-prog{display:flex;align-items:center;gap:16px;justify-content:center;margin:20px 0 8px}
+.dk-prog .bar{width:220px;height:2px;background:#e4ddd0;display:flex;overflow:hidden}
+.dk-prog .bar i{display:block;height:100%;background:var(--gold);transition:margin .35s,width .35s}
+.dk-prog .num{font-size:13px;letter-spacing:.08em;color:#777}
+.dk-pc .ds{font-size:12.5px;color:#7a7f87;margin-top:2px}
 .arx{position:fixed;inset:0;z-index:9999;background:#F7F2E8;display:flex;flex-direction:column;font-family:Lato,system-ui,sans-serif;color:#1c1a17;overflow:auto}
 .arx-top{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
 .arx-x{width:40px;height:40px;border-radius:20px;border:0;background:#fff;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer}
 .arx-tt{text-align:center;display:flex;flex-direction:column}.arx-tt b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:22px}.arx-tt small{font-size:12px;color:#777}
-.arx-stage{position:relative;flex:1 1 auto;min-height:300px;margin:4px 14px 0;background:radial-gradient(ellipse at 50% 70%,#fff 0,#efe9de 70%);border-radius:18px;overflow:hidden}
+.arx-stage{position:relative;flex:1 1 auto;min-height:260px;margin:4px 14px 0;background:radial-gradient(ellipse at 50% 70%,#fff 0,#efe9de 70%);border-radius:18px;overflow:hidden}
 .arx-mv{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;background:transparent}
 .arx-dim{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);padding:6px 10px;border-radius:14px;font-size:12px;color:#444}
 .arx-load{position:absolute;right:12px;top:12px;display:flex;gap:8px;align-items:center;font-size:12px;color:#666;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:14px}
@@ -560,6 +575,29 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 .arx-gi .hand.walk{top:30%;animation:arxwk2 3.2s ease-in-out infinite}
 @keyframes arxwk2{0%,100%{transform:translateX(-22px)}50%{transform:translateX(22px)}}
 .arx-coach .arx-gi .hand{font-size:28px;margin-left:-14px}
+
+.arx-demo{display:flex;align-items:center;gap:14px;margin:6px 16px 0}
+.arx-demo p{margin:0;font-size:15px;line-height:1.4;color:#1c1a17;font-weight:600}
+.arx-ph{position:relative;flex:0 0 64px;height:108px;border:3px solid #0E1B2E;border-radius:14px;background:#fff;overflow:hidden;animation:arxtilt 6s ease-in-out infinite}
+.arx-ph em{position:absolute;top:3px;left:50%;transform:translateX(-50%);font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8A6630;background:#F7F2E8;padding:1px 5px;border-radius:6px}
+.arx-ph .scr{position:absolute;inset:16px 3px 3px;border-radius:8px;overflow:hidden;background:linear-gradient(#e9e4da 0 45%,#d9cfbf 45%)}
+.arx-ph .fl{position:absolute;left:-20%;right:-20%;bottom:0;height:55%;background:repeating-linear-gradient(90deg,#cbbfac 0 2px,transparent 2px 12px);opacity:.6;animation:arxsweep 6s ease-in-out infinite}
+.arx-ph .pc{position:absolute;left:50%;bottom:22%;width:30px;height:16px;margin-left:-15px;background:#8A6630;border-radius:3px;opacity:0;animation:arxpc 6s ease-in-out infinite}
+.arx-ph .f1,.arx-ph .f2{position:absolute;width:12px;height:12px;border-radius:50%;background:rgba(14,27,46,.6);border:2px solid #fff;opacity:0;bottom:24%;left:50%;margin-left:-6px}
+.arx-ph .f1{animation:arxf1 6s ease-in-out infinite}.arx-ph .f2{animation:arxf2 6s ease-in-out infinite}
+@keyframes arxtilt{0%,8%{transform:perspective(200px) rotateX(35deg)}20%,100%{transform:none}}
+@keyframes arxsweep{0%,20%{transform:translateX(0)}28%{transform:translateX(-10px)}36%{transform:translateX(10px)}42%,100%{transform:translateX(0)}}
+@keyframes arxpc{0%,42%{opacity:0;transform:scale(.6)}48%{opacity:1;transform:none}60%{transform:translateX(-9px)}70%{transform:translateX(9px)}76%{transform:none}84%{transform:rotate(-30deg)}94%{transform:rotate(25deg)}100%{opacity:1;transform:none}}
+@keyframes arxf1{0%,52%{opacity:0;transform:none}55%{opacity:1}60%{transform:translateX(-9px)}70%{transform:translateX(9px)}76%{opacity:1;transform:none}78%{opacity:1;transform:translateX(-10px)}84%{transform:translate(-10px,-6px) rotate(-30deg)}94%{transform:translate(-10px,4px)}99%{opacity:1}100%{opacity:0}}
+@keyframes arxf2{0%,77%{opacity:0;transform:translateX(10px)}78%{opacity:1}84%{transform:translate(10px,6px)}94%{transform:translate(10px,-4px)}99%{opacity:1}100%{opacity:0}}
+.arx-ring{width:22px;height:22px;border-radius:50%;background:conic-gradient(#C9A66B calc(var(--p)*1%),rgba(255,255,255,.25) 0);-webkit-mask:radial-gradient(circle 7px,transparent 98%,#000);mask:radial-gradient(circle 7px,transparent 98%,#000)}
+.arx-priv{display:block;text-align:center;font-size:12px;color:#5d6573}
+.arx-after{display:flex;flex-direction:column;gap:10px;padding:8px 14px calc(env(safe-area-inset-bottom) + 14px)}
+.arx-at{font:600 22px/1.2 "Playfair Display",Georgia,serif;color:#0E1B2E;text-align:center;margin-top:4px}
+.arx-after .arx-add{display:flex;align-items:center;justify-content:center;gap:8px}
+.arx-wa{height:48px;border-radius:24px;background:#25D366;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.arx-stones button span{width:52px!important;height:52px!important}
+@media (prefers-reduced-motion: reduce){.arx-ph,.arx-ph *{animation:none!important}.arx-ph .pc{opacity:1}}
 
 #app>.mx:not(.dk){border-radius:36px;box-shadow:0 30px 80px rgba(14,27,46,.25)}
 @media (max-width:520px){body{display:block;background:#F7F2E8}#app>.mx:not(.dk){width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
@@ -844,11 +882,11 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
         <template v-for="(d, d__i) in V.dots" :key="d__i"><span :style="`width: ${d.w}; height: 5px; border-radius: 3px; background: ${d.bg}; box-shadow: 0 0 2px rgba(0,0,0,.4)`"></span></template>
       </span>
       <div style="position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; gap: 8px">
-        <button @click="V.arThis($event)" style="flex: 1; height: 44px; border: 0; border-radius: 22px; background: #0E1B2E; color: #fff; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>{{ V.t.viewRoom }}
+        <button @click="V.arThis($event)" style="flex: 1.4; height: 46px; border: 0; border-radius: 23px; background: #fff; color: #0E1B2E; font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 4px 14px rgba(0,0,0,.18)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>{{ V.t.viewRoom }}
         </button>
-        <button @click="V.tourThis($event)" style="flex: 1; height: 44px; border: 0; border-radius: 22px; background: #fff; color: #0E1B2E; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="#0E1B2E" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>{{ V.tx.k29 }}
+        <button @click="V.tourThis($event)" style="flex: 1; height: 46px; border: 0; border-radius: 23px; background: rgba(14,27,46,.75); color: #fff; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>{{ V.tx.k29 }}
         </button>
       </div>
     </div>
@@ -1699,42 +1737,37 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
     <span style="width:40px"></span>
   </div>
   <div class="arx-stage">
-    <model-viewer id="arxmv" :src="ar.g" :poster="ar.img" :alt="ar.name" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="1.1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" loading="eager" reveal="auto" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" :ar-placement="ar.place" @load="arLoaded" @ar-status="arStatus" class="arx-mv"><span slot="ar-button"></span><span slot="progress-bar"></span><div class="arx-xr"><div class="arx-xrhint">{{ arT('xr') }}</div></div></model-viewer>
-    <span class="arx-dim">{{ ar.dims }} · {{ arT('true') }}</span>
-    <template v-if="!ar.ready"><span class="arx-load"><i></i>{{ arT('prep') }}</span></template>
+    <model-viewer id="arxmv" :src="ar.g" :poster="ar.img" :alt="ar.name" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="1.1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" loading="eager" reveal="auto" ar ar-modes="quick-look scene-viewer webxr" @progress="arProg" ar-scale="fixed" :ar-placement="ar.place" @load="arLoaded" @ar-status="arStatus" class="arx-mv"><span slot="ar-button"></span><span slot="progress-bar"></span><div class="arx-xr"><div class="arx-xrhint">{{ arT('xr') }}</div></div></model-viewer>
+    <span class="arx-dim"><template v-if="ar.stoneName">{{ ar.stoneName }} · </template>{{ ar.dims }} · {{ arT('true') }}</span>
+    
   </div>
   <template v-if="ar.stones.length > 1">
     <div class="arx-stones">
       <template v-for="s in ar.stones" :key="s.id"><button :class="s.id===ar.st ? 'on' : ''" @click="arStone(s)" :aria-label="s.short"><span :style="s.img ? ('background-image:url('+s.img+')') : ('background:'+s.bg)"></span><small>{{ s.short }}</small></button></template>
     </div>
   </template>
-  <template v-if="ar.coach">
-    <div class="arx-coach" role="dialog" aria-modal="true">
-      <b class="arx-ct">{{ arT('coachT') }}</b>
-      <p>{{ arT('coach1') }}</p>
-      <div class="arx-g">
-      <div><span class="arx-gi mv"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="38" width="40" height="12" rx="3" class="fl"/><g class="obj"><rect x="22" y="22" width="20" height="14" rx="2"/></g></svg><em class="hand">👆</em></span><b>{{ arT('mv') }}</b><small>{{ arT('mvS') }}</small></div>
-      <div><span class="arx-gi tn"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="38" width="40" height="12" rx="3" class="fl"/><g class="obj"><rect x="22" y="22" width="20" height="14" rx="2"/></g><path class="arc" d="M14 18 A20 12 0 0 1 50 18" fill="none" stroke-width="3" stroke-linecap="round"/><path class="arc" d="M46 12 L50 18 L43 20" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><em class="hand">🤏</em></span><b>{{ arT('tn') }}</b><small>{{ arT('tnS') }}</small></div>
-      <div><span class="arx-gi wk"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="38" width="40" height="12" rx="3" class="fl"/><rect x="24" y="24" width="16" height="13" rx="2" class="o2"/></svg><em class="hand walk">🚶</em></span><b>{{ arT('wk') }}</b><small>{{ arT('wkS') }}</small></div>
-    </div>
-      <button class="arx-go" @click="arLaunch">{{ arT('gotIt') }}</button>
-    </div>
-  </template>
-  <template v-if="ar.mode==='phone'">
-    <div class="arx-g">
-      <div><span class="arx-gi mv"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="38" width="40" height="12" rx="3" class="fl"/><g class="obj"><rect x="22" y="22" width="20" height="14" rx="2"/></g></svg><em class="hand">👆</em></span><b>{{ arT('mv') }}</b><small>{{ arT('mvS') }}</small></div>
-      <div><span class="arx-gi tn"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="38" width="40" height="12" rx="3" class="fl"/><g class="obj"><rect x="22" y="22" width="20" height="14" rx="2"/></g><path class="arc" d="M14 18 A20 12 0 0 1 50 18" fill="none" stroke-width="3" stroke-linecap="round"/><path class="arc" d="M46 12 L50 18 L43 20" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><em class="hand">🤏</em></span><b>{{ arT('tn') }}</b><small>{{ arT('tnS') }}</small></div>
-      <div><span class="arx-gi wk"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="38" width="40" height="12" rx="3" class="fl"/><rect x="24" y="24" width="16" height="13" rx="2" class="o2"/></svg><em class="hand walk">🚶</em></span><b>{{ arT('wk') }}</b><small>{{ arT('wkS') }}</small></div>
+  <template v-if="ar.mode==='phone' && !ar.back">
+    <div class="arx-demo" aria-hidden="true">
+      <span class="arx-ph"><span class="scr"><span class="fl"></span><span class="pc"></span><span class="f1"></span><span class="f2"></span></span><em>{{ arT('demoTag') }}</em></span>
+      <p>{{ arT('one') }}</p>
     </div>
     <div class="arx-cta">
-      <button class="arx-go" :disabled="!ar.ready" @click="arGo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>{{ ar.ready ? arT('go') : arT('prep') }}</button>
-      <button class="arx-add" @click="arAdd">{{ arT('add') }} · {{ ar.price }}</button>
+      <button class="arx-go" :disabled="!ar.ready" @click="arGo"><span class="arx-ring" v-if="!ar.ready" :style="'--p:'+ar.pct"></span><svg v-else width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>{{ arT('go') }}</button>
+      <small class="arx-priv">{{ arT('priv') }}</small>
     </div>
-    <template v-if="ar.back"><div class="arx-back">{{ arT('back') }}</div></template>
+  </template>
+  <template v-if="ar.mode==='phone' && ar.back">
+    <div class="arx-after">
+      <b class="arx-at">{{ arT('afterT') }}</b>
+      <button class="arx-go" @click="arAdd">{{ arT('add') }} · {{ ar.price }}</button>
+      <button class="arx-add" @click="arGo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>{{ arT('again') }}</button>
+      <a class="arx-wa" :href="arWa()" target="_blank" rel="noopener">{{ arT('wa') }}</a>
+      <small class="arx-priv">{{ arT('tip') }}</small>
+    </div>
   </template>
   <template v-else-if="ar.mode==='nosup'">
     <div class="arx-back">{{ arT('nosup') }}</div>
-    <div class="arx-cta"><button class="arx-go" @click="arDemo">{{ arT('demo') }}</button><button class="arx-add" @click="arAdd">{{ arT('add') }} · {{ ar.price }}</button></div>
+    <div class="arx-cta"><button class="arx-go" @click="arDemo">{{ arT('photo') }}</button><button class="arx-add" @click="arAdd">{{ arT('add') }} · {{ ar.price }}</button></div>
   </template>
   <template v-else>
     <div class="arx-qr">
@@ -1826,11 +1859,14 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
     <div class="dk-wrap">
       <h2 class="serif dk-title">{{ V.t.trending }}</h2>
       <div class="dk-tabs"><template v-for="(h, h__i) in V.homeTabs" :key="h__i"><button @click="h.pick($event)" :class="h.bg==='#0E1B2E' ? 'on' : ''">{{ h.label }}</button></template></div>
+      <div class="dk-car" :class="[car['tr-trend'] && car['tr-trend'].s ? 'at-s' : '', car['tr-trend'] && car['tr-trend'].e ? 'at-e' : '']">
+        <button class="dk-carr l" @click="slide('tr-trend',-1)" :aria-label="V.v6.prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="dk-track" id="tr-trend" @scroll="onTrack($event)">
         <template v-for="(p, p__i) in V.trending" :key="p__i">
           <button class="dk-pc" @click="p.open($event)">
             <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
             <span class="nm">{{ p.name }}</span>
+            <template v-if="p.desc && !p.insp"><span class="ds">{{ p.desc }}</span></template>
             <template v-if="p.insp"><span class="ins">{{ p.insp }}</span></template>
             <span class="pr">AED {{ p.priceTxt }}</span>
             <template v-if="p.rating"><span class="rt">★ {{ p.rating }} <span>({{ p.reviews }})</span></span></template>
@@ -1838,22 +1874,31 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 
         </template>
       </div>
-      <div class="dk-pager"><button @click="slide('tr-trend',-1)" :aria-label="V.v6.prev">⟵</button><span>{{ pg['tr-trend'] || '1 / ' + Math.max(1, Math.ceil(V.trending.length/4)) }}</span><button @click="slide('tr-trend',1)" :aria-label="V.v6.next">⟶</button></div>
+        <button class="dk-carr r" @click="slide('tr-trend',1)" :aria-label="V.v6.next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="dk-prog"><span class="bar"><i :style="`width:${(car['tr-trend'] && car['tr-trend'].w) || 30}%;margin-inline-start:${(car['tr-trend'] && car['tr-trend'].x) || 0}%`"></i></span><span class="num">{{ pg['tr-trend'] || '1 / ' + Math.max(1, Math.ceil(V.trending.length/4)) }}</span></div>
 
       <h2 class="serif dk-title">{{ V.v6.byCat }}</h2>
+      <div class="dk-car" :class="[car['tr-cats'] && car['tr-cats'].s ? 'at-s' : '', car['tr-cats'] && car['tr-cats'].e ? 'at-e' : '']">
+        <button class="dk-carr l" @click="slide('tr-cats',-1)" :aria-label="V.v6.prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="dk-track cats" id="tr-cats" @scroll="onTrack($event)">
         <template v-for="(c, c__i) in V.cats" :key="c__i">
           <button class="dk-cattile" @click="c.go($event)"><img :src="c.img" alt="" :style="`opacity:${c.op}`"><span class="serif">{{ c.name }}</span><small>{{ c.count }}</small></button>
         </template>
       </div>
-      <div class="dk-pager"><button @click="slide('tr-cats',-1)" :aria-label="V.v6.prev">⟵</button><span>{{ pg['tr-cats'] || '1 / ' + Math.ceil(V.cats.length/3) }}</span><button @click="slide('tr-cats',1)" :aria-label="V.v6.next">⟶</button></div>
+        <button class="dk-carr r" @click="slide('tr-cats',1)" :aria-label="V.v6.next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="dk-prog"><span class="bar"><i :style="`width:${(car['tr-cats'] && car['tr-cats'].w) || 30}%;margin-inline-start:${(car['tr-cats'] && car['tr-cats'].x) || 0}%`"></i></span><span class="num">{{ pg['tr-cats'] || '1 / ' + Math.ceil(V.cats.length/3) }}</span></div>
 
       <h2 class="serif dk-title">{{ V.v6.newArr }}</h2>
+      <div class="dk-car" :class="[car['tr-new'] && car['tr-new'].s ? 'at-s' : '', car['tr-new'] && car['tr-new'].e ? 'at-e' : '']">
+        <button class="dk-carr l" @click="slide('tr-new',-1)" :aria-label="V.v6.prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="dk-track" id="tr-new" @scroll="onTrack($event)">
         <template v-for="(p, p__i) in V.newArrivals" :key="p__i">
           <button class="dk-pc" @click="p.open($event)">
             <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
             <span class="nm">{{ p.name }}</span>
+            <template v-if="p.desc && !p.insp"><span class="ds">{{ p.desc }}</span></template>
             <template v-if="p.insp"><span class="ins">{{ p.insp }}</span></template>
             <span class="pr">AED {{ p.priceTxt }}</span>
             <template v-if="p.rating"><span class="rt">★ {{ p.rating }} <span>({{ p.reviews }})</span></span></template>
@@ -1861,7 +1906,9 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 
         </template>
       </div>
-      <div class="dk-pager"><button @click="slide('tr-new',-1)" :aria-label="V.v6.prev">⟵</button><span>{{ pg['tr-new'] || '1 / ' + Math.ceil(V.newArrivals.length/4) }}</span><button @click="slide('tr-new',1)" :aria-label="V.v6.next">⟶</button></div>
+        <button class="dk-carr r" @click="slide('tr-new',1)" :aria-label="V.v6.next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="dk-prog"><span class="bar"><i :style="`width:${(car['tr-new'] && car['tr-new'].w) || 30}%;margin-inline-start:${(car['tr-new'] && car['tr-new'].x) || 0}%`"></i></span><span class="num">{{ pg['tr-new'] || '1 / ' + Math.ceil(V.newArrivals.length/4) }}</span></div>
     </div>
 
     <section class="dk-trends">
@@ -1967,6 +2014,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <button class="dk-pc" @click="p.open($event)">
             <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
             <span class="nm">{{ p.name }}</span>
+            <template v-if="p.desc && !p.insp"><span class="ds">{{ p.desc }}</span></template>
             <template v-if="p.insp"><span class="ins">{{ p.insp }}</span></template>
             <span class="pr">AED {{ p.priceTxt }}</span>
             <template v-if="p.rating"><span class="rt">★ {{ p.rating }} <span>({{ p.reviews }})</span></span></template>
@@ -2037,6 +2085,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <button class="dk-pc" @click="p.open($event)">
             <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
             <span class="nm">{{ p.name }}</span>
+            <template v-if="p.desc && !p.insp"><span class="ds">{{ p.desc }}</span></template>
             <template v-if="p.insp"><span class="ins">{{ p.insp }}</span></template>
             <span class="pr">AED {{ p.priceTxt }}</span>
             <template v-if="p.rating"><span class="rt">★ {{ p.rating }} <span>({{ p.reviews }})</span></span></template>
@@ -2176,6 +2225,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <button class="dk-pc" @click="p.open($event)">
             <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
             <span class="nm">{{ p.name }}</span>
+            <template v-if="p.desc && !p.insp"><span class="ds">{{ p.desc }}</span></template>
             <template v-if="p.insp"><span class="ins">{{ p.insp }}</span></template>
             <span class="pr">AED {{ p.priceTxt }}</span>
             <template v-if="p.rating"><span class="rt">★ {{ p.rating }} <span>({{ p.reviews }})</span></span></template>
@@ -2200,6 +2250,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <button class="dk-pc" @click="p.open($event)">
             <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
             <span class="nm">{{ p.name }}</span>
+            <template v-if="p.desc && !p.insp"><span class="ds">{{ p.desc }}</span></template>
             <template v-if="p.insp"><span class="ins">{{ p.insp }}</span></template>
             <span class="pr">AED {{ p.priceTxt }}</span>
             <template v-if="p.rating"><span class="rt">★ {{ p.rating }} <span>({{ p.reviews }})</span></span></template>
@@ -2764,6 +2815,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=adcaaba503"></script>
+<script src="app.js?v=fe3e0722f6"></script>
 </body>
 </html>
