@@ -512,6 +512,27 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 .dk-prog .bar i{display:block;height:100%;background:var(--gold);transition:margin .35s,width .35s}
 .dk-prog .num{font-size:13px;letter-spacing:.08em;color:#777}
 .dk-pc .ds{font-size:12.5px;color:#7a7f87;margin-top:2px}
+
+/* showcase carousel v2 (Peter 20 Dec 2026): full-bleed, centred slide, neighbours peek, round arrows, progress */
+.dk-showwrap{--sw:min(1180px,76vw);--pad:calc((100vw - var(--sw))/2);margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.dk-showtrack{gap:28px;padding:10px var(--pad) 24px;scroll-padding:0 var(--pad);scroll-snap-type:x mandatory}
+.dk-sslide{flex:0 0 var(--sw);scroll-snap-align:center;border-radius:4px;overflow:hidden;box-shadow:0 18px 44px rgba(20,20,20,.09);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1),filter .5s ease;opacity:.55;transform:scale(.92);filter:saturate(.7);cursor:pointer}
+.dk-sslide.on{opacity:1;transform:none;filter:none;cursor:auto}
+.dk-showwrap::before,.dk-showwrap::after{content:'';position:absolute;top:0;bottom:0;width:calc(var(--pad) - 10px);z-index:1;pointer-events:none}
+.dk-showwrap::before{left:0;background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
+.dk-showwrap::after{right:0;background:linear-gradient(270deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
+.dk-sarr{display:none!important}
+.dk-sarr2{position:absolute;top:calc(50% - 7px);transform:translateY(-50%);z-index:3;width:58px!important;height:58px!important}
+.dk-sarr2:hover{transform:translateY(-50%) scale(1.06)}
+.dk-sarr2.l{left:calc(var(--pad) - 29px)}.dk-sarr2.r{right:calc(var(--pad) - 29px)}
+.dk-sprog{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px auto 0;max-width:520px}
+.dk-sprog .bar{flex:1;height:2px;background:#e6e1d8;position:relative;overflow:hidden}
+.dk-sprog .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width .5s ease}
+.dk-sprog .c{font-size:12px;letter-spacing:.14em;color:#777;min-width:56px;text-align:end}
+.dk-showthumbs{padding-top:6px}
+.dk-showthumbs button{flex:0 0 68px;height:68px;border-radius:50%!important;overflow:hidden;background:var(--soft);border:1px solid #e6e1d8!important;transition:opacity .3s,transform .3s}
+.dk-showthumbs button.on{border:2px solid var(--gold)!important;transform:scale(1.06)}
+.dk-showthumbs img{object-fit:contain;padding:6px;box-sizing:border-box}
 .arx{position:fixed;inset:0;z-index:9999;background:#F7F2E8;display:flex;flex-direction:column;font-family:Lato,system-ui,sans-serif;color:#1c1a17;overflow:auto}
 .arx-top{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
 .arx-x{width:40px;height:40px;border-radius:20px;border:0;background:#fff;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer}
@@ -2035,11 +2056,10 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <div class="dk-showwrap">
         <div class="dk-showtrack" id="dkfeed">
           <template v-for="(it, it__i) in V.feed.items" :key="it.id">
-            <section class="dk-sslide">
+            <section class="dk-sslide" :class="it__i === V.feed.fi ? 'on' : ''" @click.capture="it__i !== V.feed.fi && ($event.stopPropagation(), $event.preventDefault(), it.jump($event))">
               <div class="media" :class="it.cut ? 'cut' : 'full'" @click="it.open($event)">
                 <template v-if="it.showSpin"><my-spin :src="it.spin" class="spin" @click.stop></my-spin></template>
                 <template v-else><img :src="it.img" :alt="it.name" loading="lazy"></template>
-                <span class="num">{{ it.counter }}</span>
               </div>
               <div class="info">
                 <div class="eb">{{ it.eyebrow }}</div>
@@ -2065,9 +2085,10 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
             </section>
           </template>
         </div>
-        <button class="dk-sarr l" @click="slide('dkfeed',-1)" :aria-label="V.v6.prev">⟵</button>
-        <button class="dk-sarr r" @click="slide('dkfeed',1)" :aria-label="V.v6.next">⟶</button>
+        <button class="dk-carr l dk-sarr2" v-if="V.feed.fi > 0" @click="slide('dkfeed',-1)" :aria-label="V.v6.prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="dk-carr r dk-sarr2" v-if="V.feed.fi < V.feed.items.length - 1" @click="slide('dkfeed',1)" :aria-label="V.v6.next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
+      <div class="dk-sprog"><span class="bar"><i :style="`width:${(V.feed.fi + 1) / Math.max(1, V.feed.items.length) * 100}%`"></i></span><span class="c">{{ V.feed.fi + 1 }} / {{ V.feed.items.length }}</span></div>
       <div class="dk-showhint">{{ V.v8.keys }}</div>
       <div class="dk-showthumbs">
         <template v-for="(it, it__i) in V.feed.items" :key="it.id"><button :class="it__i === V.feed.fi ? 'on' : ''" @click="it.jump($event)"><img :src="it.img" alt="" loading="lazy"></button></template>
@@ -2815,6 +2836,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=1abce67d69"></script>
+<script src="app.js?v=52ba361816"></script>
 </body>
 </html>
