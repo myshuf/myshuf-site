@@ -143,6 +143,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.col){S.col=+b.dataset.col;full();return;}
  if(b.dataset.stone){S.stone=b.dataset.stone;full();return;}
  if(b.hasAttribute('data-q')){openQ('quote');return;}
+ if(b.hasAttribute('data-r3')){b.classList.add('busy');import('./render3d.js?v=7ee258ba').then(m=>m.openRender()).catch(err=>{console.error(err);}).finally(()=>b.classList.remove('busy'));return;}
  if(b.id==='samp'){openQ('samples');return;}
 });
 document.addEventListener('input',e=>{const r=e.target.dataset.r,n=e.target.dataset.n;
@@ -192,4 +193,5 @@ function applyLang(){document.documentElement.lang=lang;document.documentElement
 $('lang').onchange=e=>{lang=e.target.value;applyLang();};
 $('kSofa').classList.toggle('on',S.kind==='sofa');$('kTable').classList.toggle('on',S.kind==='table');
 applyLang();
+window.CFG={S,T:(k,...x)=>T(k,...x),lang:()=>lang,FAB,LEGC,BASEC,TT,STONES,texUrl,rows,price,fmt,openQ};
 })();

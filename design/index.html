@@ -111,8 +111,24 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
  .sheet{align-self:flex-end;border-radius:16px 16px 0 0;max-height:94vh}
  .ov{padding:0;align-items:flex-end}
 }
+.r3btn{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--navy);color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;box-shadow:0 6px 18px rgba(14,27,46,.25)}
+[dir=rtl] .r3btn{right:auto;left:12px}.r3btn.busy{opacity:.6}.r3btn svg{color:#d9c08f}
+.r3ov{position:fixed;inset:0;z-index:60;background:rgba(14,27,46,.5);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.r3ov.on{opacity:1;pointer-events:auto}
+.r3{background:var(--cream);width:min(760px,100%);max-height:100%;overflow:auto;border-radius:10px;padding:14px 18px 20px;display:flex;flex-direction:column}
+.r3-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.r3-x{width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.r3-tt{text-align:center}.r3-tt b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:28px;color:var(--navy)}.r3-tt small{color:var(--mut);font-size:13px}
+.r3-stage{position:relative;margin-top:12px;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#fff,#efe9de)}
+.r3-stage model-viewer{width:100%;height:min(52vh,440px);--poster-color:transparent;background:transparent}
+.r3-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--navy);font-size:14px;transition:opacity .3s}.r3-wait.off{opacity:0;pointer-events:none}
+.r3-spin{width:22px;height:22px;border-radius:50%;border:2.5px solid #d9cfbd;border-top-color:var(--gold2);animation:r3s 0.9s linear infinite}@keyframes r3s{to{transform:rotate(360deg)}}
+.r3-dim{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:16px;padding:6px 12px;font-size:12.5px;color:#1d2533}[dir=rtl] .r3-dim{left:auto;right:12px}
+.r3-hint{text-align:center;color:var(--mut);font-size:12.5px;margin:10px 0 4px}
+.r3-cta{display:flex;gap:10px;margin-top:8px}.r3-cta .btn{display:flex;align-items:center;justify-content:center;gap:8px}.r3-cta .btn.gold[disabled]{opacity:.55}
+.r3-no{color:var(--gold2);font-size:13px;text-align:center;margin:10px 0 0}
+@media (max-width:900px){.r3ov{align-items:stretch}.r3{border-radius:0;width:100%;height:100%;padding:max(12px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}.r3-stage model-viewer{height:56vh}.r3-cta{flex-direction:column}.r3-cta .btn{flex:none;width:100%}}
 </style>
-<script src="i18n.js"></script>
+<script src="i18n.js?v=ff594858"></script>
 </head>
 <body>
 <header><div class="hd">
@@ -131,7 +147,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
  </section>
  <section class="grid">
   <div class="stage">
-   <div class="prev"><span class="cap" id="cap"></span><div id="pv"></div></div>
+   <div class="prev"><span class="cap" id="cap"></span><div id="pv"></div><button class="r3btn" data-r3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span data-t="r3Btn"></span></button></div>
    <div class="sumc">
     <div class="lbl" data-t="est"></div>
     <div class="price" id="price"></div>
@@ -146,6 +162,8 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 </main>
 <div class="bar"><div class="p"><b id="bprice"></b><small id="bmo"></small></div><button class="btn gold" data-q data-t="quote"></button></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
-<script src="app.js"></script>
+<div class="r3ov" id="r3ov"></div>
+<script type="module" src="../model-viewer.min.js"></script>
+<script src="app.js?v=520beed1"></script>
 </body>
 </html>
