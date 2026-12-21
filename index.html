@@ -550,6 +550,10 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 @media (prefers-reduced-motion: reduce){.twist.zm{animation:none}}
 :has(> img.twist.zm){overflow:hidden}
 @media (max-width:767px){.twist.zm{transform-origin:50% 14%}}
+.dk-ar .foot.dsgf{flex-direction:column;align-items:flex-start;gap:8px;text-align:start;padding:80px 28px 26px}
+.dk-ar .foot.dsgf .serif{font-size:40px;line-height:1.05}
+.dk-ar .foot.dsgf b{background:none;color:#EEE6D6;padding:0;font-weight:400;font-size:15px;max-width:420px}
+.dk-ar .foot.dsgf::after{content:'→';position:absolute;right:28px;bottom:26px;width:48px;height:48px;border-radius:50%;background:#F7F2E8;color:#0E1B2E;display:flex;align-items:center;justify-content:center;font-size:20px}
 .arx{position:fixed;inset:0;z-index:9999;background:#F7F2E8;display:flex;flex-direction:column;font-family:Lato,system-ui,sans-serif;color:#1c1a17;overflow:auto}
 .arx-top{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
 .arx-x{width:40px;height:40px;border-radius:20px;border:0;background:#fff;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer}
@@ -1827,7 +1831,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <div class="mx dk" :dir="V.dir">
   <div class="dk-util">
     <div class="dk-wrap dk-utilrow">
-      <div class="dk-utilinks"><template v-for="(m, m__i) in V.marquee.slice(0,4)" :key="m__i"><span>{{ m }}</span></template></div>
+      <div class="dk-utilinks"><template v-for="(m, m__i) in V.marquee.filter((m, i) => i !== 1).slice(0,4)" :key="m__i"><span>{{ m }}</span></template></div>
       <div class="dk-utilright">
         <div class="dk-langwrap">
           <button class="dk-lang" @click="V.toggleLang($event)" :aria-label="V.tx.k114" :aria-expanded="V.langOpen ? 'true' : 'false'">
@@ -1983,12 +1987,9 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <span class="dk-stoneimg"><img :src="V.stoneHeroImg" alt=""><i>{{ V.tx.k2 }}</i></span>
           <span class="dk-stonestrip"><template v-for="(s, s__i) in V.stoneStrip" :key="s__i"><span><span class="dot" :style="`background:${s.bg}`"><template v-if="s.hasImg"><img :src="s.img" alt=""></template></span>{{ s.priceK }}</span></template></span>
         </button>
-        <button class="dk-ar" @click="V.openArHalo($event)">
+        <button class="dk-ar" @click="V.goDesign($event)">
           <img :src="V.arRoomImg" alt="">
-          <img class="cut" :src="V.arHaloCut" alt="">
-          <span class="dim">{{ V.tx.k3 }}</span>
-          <span class="dash"></span>
-          <span class="foot"><span class="serif">{{ V.t.viewRoom }}</span><b>{{ V.tx.k4 }}</b></span>
+          <span class="foot dsgf"><span class="serif">{{ V.dsg.lbl }}</span><b>{{ V.dsg.sub }}</b></span>
         </button>
       </div>
 
@@ -2098,7 +2099,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
                   <button class="dk-btn outline" @click="it.open($event)">{{ V.v8.detail }}</button>
                 </div>
                 <div class="mini">
-                  <button @click="it.ar($event)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>{{ V.t.viewRoom }}</button>
                   <button @click="it.like($event)"><svg width="18" height="18" viewBox="0 0 24 24" :fill="it.heartFill" :stroke="it.heartStroke" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>{{ it.likes }}</button>
                   <button @click="it.share($event)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3"/></svg>{{ V.v8.share }}</button>
                 </div>
@@ -2199,14 +2199,12 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           </div>
           <div class="dk-mainimg" :class="[V.curCut ? 'cut' : '', V.is3dV ? '' : 'tap']" @click="V.photoTap($event)">
             <template v-if="V.isSpinV"><my-spin :src="V.m3s" class="spin"></my-spin></template>
-            <template v-if="V.is3dV"><model-viewer :src="V.m3g" :poster="V.curImg" :alt="V.curName" camera-controls interaction-prompt="auto" interaction-prompt-threshold="600" ar ar-modes="webxr quick-look scene-viewer" shadow-intensity="1" exposure="1.05" environment-image="neutral" class="mv"><button slot="ar-button" class="dk-arbtn">{{ V.v6.inRoom }}</button></model-viewer></template>
+            <template v-if="V.is3dV"><model-viewer :src="V.m3g" :poster="V.curImg" :alt="V.curName" camera-controls interaction-prompt="auto" interaction-prompt-threshold="600" shadow-intensity="1" exposure="1.05" environment-image="neutral" class="mv"><button slot="ar-button" class="dk-arbtn">{{ V.v6.inRoom }}</button></model-viewer></template>
             <template v-if="V.isImgV"><img class="twist" :class="V.isStoneP ? 'zm' : ''" :key="V.imgKey" :src="V.curImg" :alt="V.curName"></template>
             <button class="rb" @click.stop="V.nextImgV($event)" :aria-label="V.tx.k119"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="1.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
             <span class="hint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>{{ V.is3dV ? V.v7.dragHint : (V.has3d || V.hasSpin ? V.v7.turnHint : V.v6.tapTurn) }}</span><template v-if="V.is3dV"><button class="dk-back3d" @click.stop="V.backToPhoto($event)">{{ V.v7.backPhotos }}</button></template><template v-if="V.stoneShown"><span class="dk-shownin">{{ V.v7.shownIn }}</span></template>
           </div>
           <div class="dk-row8" style="margin-top:12px">
-            
-            <button class="dk-btn outline" style="flex:1" @click="V.arThis($event)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>{{ V.t.viewRoom }}</button>
             <button class="dk-btn outline" style="flex:1" @click="V.tourThis($event)"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>{{ V.tx.k29 }}</button>
           </div>
         </div>
@@ -2857,6 +2855,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=bc60864423"></script>
+<script src="app.js?v=1b98f08dbb"></script>
 </body>
 </html>
