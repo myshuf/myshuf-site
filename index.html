@@ -540,6 +540,16 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 .dk-navdsg{color:var(--gold2)!important}
 .dk-dsglink{display:inline-block;margin:2px 0 8px;background:none!important;border:0!important;padding:0!important;color:var(--gold2);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1560px){.dk-navrow{gap:17px}.dk-nav button{letter-spacing:.06em;font-size:11.5px}}
+
+/* Stone detail zoom (Peter 21 Dec 2026): after the swing, glide in on the stone to show the veining, then back out */
+@keyframes dkzoom{0%{transform:scale(1)}28%{transform:scale(2.15)}46%{transform:scale(2.15) translateX(-6%)}64%{transform:scale(2.15) translateX(6%)}82%{transform:scale(2.15)}100%{transform:scale(1)}}
+.twist.zm{animation:dktwist 5.2s linear .4s both,dkzoom 7s ease-in-out 5.9s forwards;transform-origin:50% 34%}
+.dk-mainimg{overflow:hidden}
+.dk-mainimg img.zm{cursor:zoom-in}
+.dk-mainimg img.zm.hz{animation:none!important;transition:transform .25s ease-out}
+@media (prefers-reduced-motion: reduce){.twist.zm{animation:none}}
+:has(> img.twist.zm){overflow:hidden}
+@media (max-width:767px){.twist.zm{transform-origin:50% 14%}}
 .arx{position:fixed;inset:0;z-index:9999;background:#F7F2E8;display:flex;flex-direction:column;font-family:Lato,system-ui,sans-serif;color:#1c1a17;overflow:auto}
 .arx-top{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
 .arx-x{width:40px;height:40px;border-radius:20px;border:0;background:#fff;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer}
@@ -897,7 +907,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
     <div style="position: relative; height: 460px; background: #efe9de">
       <div @click="V.photoTap($event)" style="position: absolute; inset: 0">
         <template v-if="V.isSpinV"><my-spin :src="V.m3s" style="display: block; width: 100%; height: 100%; background: #fff"></my-spin></template>
-        <template v-if="V.isImgV"><img class="twist" :key="V.imgKey" :src="V.curImg" :alt="V.curName" style="width: 100%; height: 100%; object-fit: cover; display: block"></template>
+        <template v-if="V.isImgV"><img :class="V.twCls" :key="V.imgKey" :src="V.curImg" :alt="V.curName" style="width: 100%; height: 100%; object-fit: cover; display: block"></template>
       </div>
       <template v-if="V.is3dV"><model-viewer :src="V.m3g" :poster="V.curImg" auto-rotate-delay="0" :alt="V.curName" camera-controls touch-action="pan-y" interaction-prompt="auto" interaction-prompt-threshold="600" ar ar-modes="webxr quick-look scene-viewer" shadow-intensity="1" exposure="1.05" environment-image="neutral" style="width: 100%; height: 100%; background: #f3f1ee; --poster-color: #f3f1ee"><button slot="ar-button" style="position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%); height: 40px; padding: 0 16px; border-radius: 20px; border: 0; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 12.5px; white-space: nowrap">{{ V.v6.inRoom }}</button></model-viewer></template>
       <template v-if="V.is3dV"><button @click="V.backToPhoto($event)" style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); height: 32px; padding: 0 12px; border-radius: 16px; border: 0; background: rgba(255,255,255,.94); color: #0E1B2E; font-size: 11.5px; font-weight: 800; white-space: nowrap">{{ V.v7.backPhotos }}</button></template>
@@ -924,12 +934,12 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
     </div>
     <div style="padding: 14px 14px 0">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
-        <div class="serif" style="font-size: 23px; color: #0E1B2E; line-height: 1.2">{{ V.curName }}</div><template v-if="V.canDsg"><button @click="V.goDesignCur($event)" style="margin-top: 6px; background: none; border: 0; padding: 0; color: #8A6630; font-weight: 700; font-size: 13px; text-decoration: underline">{{ V.dsg.cust }} ›</button></template>
-        <template v-if="V.curInsp"><div style="font-size: 13.5px; color: #4f5664; line-height: 1.4; margin-top: 4px; font-style: italic">{{ V.curInsp }}</div></template>
+        <div style="flex: 1; min-width: 0"><div class="serif" style="font-size: 23px; color: #0E1B2E; line-height: 1.2">{{ V.curName }}</div><template v-if="V.curInsp"><div style="font-size: 13.5px; color: #4f5664; line-height: 1.4; margin-top: 4px; font-style: italic">{{ V.curInsp }}</div></template></div>
         <div style="font-size: 19px; font-weight: 800; color: #0E1B2E; white-space: nowrap">AED {{ V.priceTxt }}</div>
       </div>
       <div style="font-size: 12.5px; color: #8A6630; font-weight: 700">{{ V.ratingLine }}</div>
       <div style="font-size: 12.5px; color: #4f5664">{{ V.instLine }}</div>
+      <template v-if="V.canDsg"><button @click="V.goDesignCur($event)" style="margin-top: 2px; display: block; background: none; border: 0; padding: 0; color: #8A6630; font-weight: 700; font-size: 13px; text-decoration: underline">{{ V.dsg.cust }} ›</button></template>
       <button @click="V.openBnpl($event)" style="background: none; border: 0; padding: 0; min-height: 28px; color: #8A6630; font-weight: 700; font-size: 12.5px; text-align: start">{{ V.fromMonthly }}</button>
       <template v-if="V.cur.stone">
         <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline">
@@ -2190,7 +2200,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <div class="dk-mainimg" :class="[V.curCut ? 'cut' : '', V.is3dV ? '' : 'tap']" @click="V.photoTap($event)">
             <template v-if="V.isSpinV"><my-spin :src="V.m3s" class="spin"></my-spin></template>
             <template v-if="V.is3dV"><model-viewer :src="V.m3g" :poster="V.curImg" :alt="V.curName" camera-controls interaction-prompt="auto" interaction-prompt-threshold="600" ar ar-modes="webxr quick-look scene-viewer" shadow-intensity="1" exposure="1.05" environment-image="neutral" class="mv"><button slot="ar-button" class="dk-arbtn">{{ V.v6.inRoom }}</button></model-viewer></template>
-            <template v-if="V.isImgV"><img class="twist" :key="V.imgKey" :src="V.curImg" :alt="V.curName"></template>
+            <template v-if="V.isImgV"><img class="twist" :class="V.isStoneP ? 'zm' : ''" :key="V.imgKey" :src="V.curImg" :alt="V.curName"></template>
             <button class="rb" @click.stop="V.nextImgV($event)" :aria-label="V.tx.k119"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="1.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
             <span class="hint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>{{ V.is3dV ? V.v7.dragHint : (V.has3d || V.hasSpin ? V.v7.turnHint : V.v6.tapTurn) }}</span><template v-if="V.is3dV"><button class="dk-back3d" @click.stop="V.backToPhoto($event)">{{ V.v7.backPhotos }}</button></template><template v-if="V.stoneShown"><span class="dk-shownin">{{ V.v7.shownIn }}</span></template>
           </div>
@@ -2847,6 +2857,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=11e8c79e55"></script>
+<script src="app.js?v=bc60864423"></script>
 </body>
 </html>
