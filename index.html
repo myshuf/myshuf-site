@@ -536,6 +536,10 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 
 .dk-catsub{color:#fff;font-size:17px;font-style:italic;margin-top:8px;opacity:.92;max-width:560px}
 .dk-showsub{color:#6b6f76;font-size:16px;font-style:italic;margin-top:4px}
+
+.dk-navdsg{color:var(--gold2)!important}
+.dk-dsglink{display:inline-block;margin:2px 0 8px;background:none!important;border:0!important;padding:0!important;color:var(--gold2);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1560px){.dk-navrow{gap:17px}.dk-nav button{letter-spacing:.06em;font-size:11.5px}}
 .arx{position:fixed;inset:0;z-index:9999;background:#F7F2E8;display:flex;flex-direction:column;font-family:Lato,system-ui,sans-serif;color:#1c1a17;overflow:auto}
 .arx-top{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
 .arx-x{width:40px;height:40px;border-radius:20px;border:0;background:#fff;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer}
@@ -685,6 +689,11 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       </template>
     </div>
 
+    <button @click="V.goDesign($event)" style="margin: 14px 12px 0; width: calc(100% - 24px); display: flex; align-items: center; gap: 14px; text-align: start; border: 0; border-radius: 14px; background: #0E1B2E; color: #fff; padding: 16px">
+      <svg width="44" height="44" viewBox="0 0 40 40" fill="none" stroke="#C9A96E" stroke-width="1.5" aria-hidden="true" style="flex-shrink: 0"><path d="M6 24v-8a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v8"/><path d="M4 22a2 2 0 0 1 4 0v4h24v-4a2 2 0 0 1 4 0v8H4z"/><path d="M8 30v3M32 30v3"/></svg>
+      <span style="flex: 1"><span class="serif" style="display: block; font-size: 22px; line-height: 1.1">{{ V.dsg.lbl }}</span><span style="display: block; font-size: 12.5px; color: #EEE6D6; margin-top: 4px; line-height: 1.35">{{ V.dsg.sub }}</span></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
     <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 12px 8px">
       <span class="serif" style="font-size: 22px; color: #0E1B2E">{{ V.t.tourRooms }}</span>
       <button @click="V.openTour0($event)" style="background: none; border: 0; color: #8A6630; font-weight: 700; font-size: 13px; height: 32px">{{ V.tx.k1 }}</button>
@@ -915,7 +924,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
     </div>
     <div style="padding: 14px 14px 0">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
-        <div class="serif" style="font-size: 23px; color: #0E1B2E; line-height: 1.2">{{ V.curName }}</div>
+        <div class="serif" style="font-size: 23px; color: #0E1B2E; line-height: 1.2">{{ V.curName }}</div><template v-if="V.canDsg"><button @click="V.goDesignCur($event)" style="margin-top: 6px; background: none; border: 0; padding: 0; color: #8A6630; font-weight: 700; font-size: 13px; text-decoration: underline">{{ V.dsg.cust }} ›</button></template>
         <template v-if="V.curInsp"><div style="font-size: 13.5px; color: #4f5664; line-height: 1.4; margin-top: 4px; font-style: italic">{{ V.curInsp }}</div></template>
         <div style="font-size: 19px; font-weight: 800; color: #0E1B2E; white-space: nowrap">AED {{ V.priceTxt }}</div>
       </div>
@@ -1849,7 +1858,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
         <template v-for="(c, c__i) in V.cats" :key="c__i">
           <button :class="(V.isCat || (V.isFeed && V.feedSrcCat)) && V.curCatName===c.name ? 'on' : ''" @click="c.go($event)">{{ c.name }}</button>
         </template>
-        <button :class="V.isTrend ? 'on' : ''" @click="V.goTrends($event)">{{ V.v7.trends }}</button>
+        <button @click="V.goDesign($event)" class="dk-navdsg">{{ V.dsg.lbl }}</button><button :class="V.isTrend ? 'on' : ''" @click="V.goTrends($event)">{{ V.v7.trends }}</button>
         <button :class="V.isTour ? 'on' : ''" @click="V.openTour0($event)">{{ V.t.tTour }}</button>
         <button @click="V.goClub($event)">{{ V.tx.k10 }}</button>
       </div>
@@ -2193,7 +2202,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
         </div>
         <div class="dk-info">
           <div class="dk-titlerow">
-            <h1 class="serif dk-h1c">{{ V.curName }}</h1>
+            <h1 class="serif dk-h1c">{{ V.curName }}</h1><template v-if="V.canDsg"><button class="dk-dsglink" @click="V.goDesignCur($event)">{{ V.dsg.cust }} ›</button></template>
             <template v-if="V.curInsp"><p class="dk-insp">{{ V.curInsp }}</p></template>
             <div class="dk-icons2">
               <button @click="V.toggleWish($event)" :aria-label="V.ck.Savetowishlist"><svg width="20" height="20" viewBox="0 0 24 24" :fill="V.wishFill" :stroke="V.wishStroke" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg></button>
@@ -2838,6 +2847,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=de59c9f5cd"></script>
+<script src="app.js?v=11e8c79e55"></script>
 </body>
 </html>
