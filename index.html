@@ -559,6 +559,39 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 .dk-nav button{letter-spacing:.06em}
 @media (max-width:1500px){.dk-navrow > button:nth-last-child(-n+2){display:none}}
 @media (max-width:1180px){.dk-navrow{flex-wrap:wrap;height:auto;row-gap:0;padding:4px 0}.dk-nav button{height:38px;font-size:11px;letter-spacing:.03em}}
+
+/* Tour room arrows v2 (Peter 22 Dec 2026: more elegant). Thin-line arrow in a frosted ring; on hover a preview of the next room slides out (codrops "arrow navigation" pattern) */
+.dk-tnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:flex!important;align-items:center;gap:0;padding:0!important;background:none!important;border:0!important;color:#fff;cursor:pointer}
+.dk-tnav.l{left:22px}.dk-tnav.r{right:22px;flex-direction:row-reverse}
+.dk-tnav .ring{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.55);background:rgba(20,18,16,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .45s cubic-bezier(.2,.7,.2,1),color .45s,border-color .45s,transform .45s cubic-bezier(.2,.7,.2,1);flex-shrink:0}
+.dk-tnav .ring svg{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.dk-tnav:hover .ring{background:#fff;color:#1c1a17;border-color:#fff}
+.dk-tnav.l:hover .ring svg{transform:translateX(-3px)}.dk-tnav.r:hover .ring svg{transform:translateX(3px)}
+.dk-tnav .peek{display:flex;align-items:center;gap:12px;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;background:rgba(255,255,255,.96);color:#1c1a17;height:54px;transition:max-width .55s cubic-bezier(.2,.7,.2,1),opacity .35s,margin .55s cubic-bezier(.2,.7,.2,1);margin:0;padding:0}
+.dk-tnav.l .peek{margin-left:0}.dk-tnav.r .peek{flex-direction:row-reverse;text-align:end}
+.dk-tnav:hover .peek{max-width:260px;opacity:1}
+.dk-tnav.l:hover .peek{margin-left:10px;padding-right:16px}.dk-tnav.r:hover .peek{margin-right:10px;padding-left:16px}
+.dk-tnav .peek img{width:54px;height:54px;object-fit:cover;display:block;flex-shrink:0}
+.dk-tnav .pt small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9a8a6c}
+.dk-tnav .pt b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:21px;line-height:1.1;color:#1c1a17}
+.dk-tnav:focus-visible .ring{outline:2px solid var(--gold);outline-offset:3px}
+.dk-tnav{top:auto;bottom:22px;transform:none}
+.dk-tnav,.dk-tnav .peek{direction:ltr}
+.dk-tnav .pt{direction:inherit}
+[dir="rtl"] .dk-tnav .pt{direction:rtl}
+[dir="rtl"] .dk-tnav.l{left:auto;right:22px;flex-direction:row-reverse}
+[dir="rtl"] .dk-tnav.l .peek{flex-direction:row-reverse}
+[dir="rtl"] .dk-tnav.l:hover .peek{margin-left:0;padding-right:0;margin-right:10px;padding-left:16px}
+[dir="rtl"] .dk-tnav.r{right:auto;left:22px;flex-direction:row}
+[dir="rtl"] .dk-tnav.r .peek{flex-direction:row}
+[dir="rtl"] .dk-tnav.r:hover .peek{margin-right:0;padding-left:0;margin-left:10px;padding-right:16px}
+[dir="rtl"] .dk-tnav .ring svg{transform:scaleX(-1)}
+[dir="rtl"] .dk-tnav.l:hover .ring svg{transform:scaleX(-1) translateX(-3px)}
+[dir="rtl"] .dk-tnav.r:hover .ring svg{transform:scaleX(-1) translateX(3px)}
+.dk-tnav .ring{background:rgba(20,18,16,.34);border-color:rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.dk-tnav .ring svg{stroke-width:1.3}
+.dk-tnav .ring{color:#fff!important}
+.dk-tnav:hover .ring{color:#1c1a17!important}
 .arx{position:fixed;inset:0;z-index:9999;background:#F7F2E8;display:flex;flex-direction:column;font-family:Lato,system-ui,sans-serif;color:#1c1a17;overflow:auto}
 .arx-top{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
 .arx-x{width:40px;height:40px;border-radius:20px;border:0;background:#fff;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer}
@@ -2166,8 +2199,12 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
               </div>
             </template>
           </template>
-          <button class="dk-tarr l" @click="V.dkTour.prev($event)" :aria-label="V.v7.prevRoom">⟵</button>
-          <button class="dk-tarr r" @click="V.dkTour.next($event)" :aria-label="V.v7.nextRoom">⟶</button>
+          <template v-for="(a, a__i) in [{ c: 'l', d: -1, go: V.dkTour.prev, lbl: V.v7.prevRoom }, { c: 'r', d: 1, go: V.dkTour.next, lbl: V.v7.nextRoom }]" :key="a.c">
+            <button class="dk-tnav" :class="a.c" @click="a.go($event)" :aria-label="a.lbl">
+              <span class="ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="a.c === 'l' ? 'M20 12H4M10 6l-6 6 6 6' : 'M4 12h16M14 6l6 6-6 6'"/></svg></span>
+              <span class="peek"><img :src="V.dkTour.rooms[(V.dkTour.rooms.findIndex((r) => r.on) + a.d + V.dkTour.rooms.length) % V.dkTour.rooms.length].img" alt=""><span class="pt"><small>{{ a.lbl }}</small><b>{{ V.dkTour.rooms[(V.dkTour.rooms.findIndex((r) => r.on) + a.d + V.dkTour.rooms.length) % V.dkTour.rooms.length].name }}</b></span></span>
+            </button>
+          </template>
           <span class="dk-tcount">{{ V.dkTour.counter }}</span>
           <span class="dk-thint">{{ V.v7.tapNum }}</span>
         </div>
@@ -2867,6 +2904,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=7171418158"></script>
+<script src="app.js?v=dd696373b1"></script>
 </body>
 </html>
