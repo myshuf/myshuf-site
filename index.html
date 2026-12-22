@@ -554,6 +554,11 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 .dk-ar .foot.dsgf .serif{font-size:40px;line-height:1.05}
 .dk-ar .foot.dsgf b{background:none;color:#EEE6D6;padding:0;font-weight:400;font-size:15px;max-width:420px}
 .dk-ar .foot.dsgf::after{content:'→';position:absolute;right:28px;bottom:26px;width:48px;height:48px;border-radius:50%;background:#F7F2E8;color:#0E1B2E;display:flex;align-items:center;justify-content:center;font-size:20px}
+/* catalogue round: 11 categories in the bar */
+.dk-navrow{gap:clamp(10px,1.25vw,22px)}
+.dk-nav button{letter-spacing:.06em}
+@media (max-width:1500px){.dk-navrow > button:nth-last-child(-n+2){display:none}}
+@media (max-width:1180px){.dk-navrow{flex-wrap:wrap;height:auto;row-gap:0;padding:4px 0}.dk-nav button{height:38px;font-size:11px;letter-spacing:.03em}}
 .arx{position:fixed;inset:0;z-index:9999;background:#F7F2E8;display:flex;flex-direction:column;font-family:Lato,system-ui,sans-serif;color:#1c1a17;overflow:auto}
 .arx-top{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
 .arx-x{width:40px;height:40px;border-radius:20px;border:0;background:#fff;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer}
@@ -931,9 +936,9 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
         <template v-for="(d, d__i) in V.dots" :key="d__i"><span :style="`width: ${d.w}; height: 5px; border-radius: 3px; background: ${d.bg}; box-shadow: 0 0 2px rgba(0,0,0,.4)`"></span></template>
       </span>
       <div style="position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; gap: 8px">
-        <button @click="V.arThis($event)" style="flex: 1.4; height: 46px; border: 0; border-radius: 23px; background: #fff; color: #0E1B2E; font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 4px 14px rgba(0,0,0,.18)">
+        <template v-if="V.has3d"><button @click="V.arThis($event)" style="flex: 1.4; height: 46px; border: 0; border-radius: 23px; background: #fff; color: #0E1B2E; font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 4px 14px rgba(0,0,0,.18)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>{{ V.t.viewRoom }}
-        </button>
+        </button></template>
         <button @click="V.tourThis($event)" style="flex: 1; height: 46px; border: 0; border-radius: 23px; background: rgba(14,27,46,.75); color: #fff; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>{{ V.tx.k29 }}
         </button>
@@ -1483,7 +1488,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
             <div :style="`position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: ${it.grad}; pointer-events: none`"></div>
             <div :style="`position: absolute; right: 10px; bottom: 236px; display: flex; flex-direction: column; gap: 14px; align-items: center; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; text-align: center`">
               <button @click="it.like($event)" :aria-label="V.ck.Savetowishlist" :style="`background: none; border: 0; padding: 0; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; width: 56px`"><span :style="`display: flex; width: 46px; height: 46px; margin: 0 auto 3px; border-radius: 23px; background: ${it.railBg}; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-items: center; justify-content: center`"><svg width="23" height="23" viewBox="0 0 24 24" :fill="it.heartFill" :stroke="it.heartStroke" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>{{ it.likes }}</button>
-              <button @click="it.ar($event)" :style="`background: none; border: 0; padding: 0; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; width: 56px`"><span :style="`display: flex; width: 46px; height: 46px; margin: 0 auto 3px; border-radius: 23px; background: ${it.railBg}; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-items: center; justify-content: center`"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>{{ V.v8.yourRoom }}</button>
+              <template v-if="it.has3d"><button @click="it.ar($event)" :style="`background: none; border: 0; padding: 0; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; width: 56px`"><span :style="`display: flex; width: 46px; height: 46px; margin: 0 auto 3px; border-radius: 23px; background: ${it.railBg}; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-items: center; justify-content: center`"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>{{ V.v8.yourRoom }}</button></template>
               <button @click="it.add($event)" :style="`background: none; border: 0; padding: 0; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; width: 56px`"><span :style="`display: flex; width: 46px; height: 46px; margin: 0 auto 3px; border-radius: 23px; background: ${it.railBg}; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-items: center; justify-content: center`"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>{{ V.v8.add }}</button>
               <button @click="it.share($event)" :style="`background: none; border: 0; padding: 0; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; width: 56px`"><span :style="`display: flex; width: 46px; height: 46px; margin: 0 auto 3px; border-radius: 23px; background: ${it.railBg}; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-items: center; justify-content: center`"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3"/></svg></span>{{ V.v8.share }}</button>
             </div>
@@ -1583,7 +1588,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
               </div>
             </div>
             <div style="display: flex; gap: 8px; margin-top: 12px">
-              <button @click="V.pick.ar($event)" style="flex: 1; height: 46px; border: 1px solid #0E1B2E; border-radius: 10px; background: #fff; color: #0E1B2E; font-weight: 800; font-size: 13px">{{ V.t.viewRoom }}</button>
+              <template v-if="V.pick.has3d"><button @click="V.pick.ar($event)" style="flex: 1; height: 46px; border: 1px solid #0E1B2E; border-radius: 10px; background: #fff; color: #0E1B2E; font-weight: 800; font-size: 13px">{{ V.t.viewRoom }}</button></template>
               <button @click="V.pick.add($event)" style="flex: 1; height: 46px; border: 0; border-radius: 10px; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 13px">{{ V.t.add }}</button>
             </div>
             <button @click="V.pick.open($event)" style="width: 100%; margin-top: 6px; height: 40px; background: none; border: 0; color: #8A6630; font-weight: 800">{{ V.tx.k100 }}</button>
@@ -1877,7 +1882,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
     <nav class="dk-nav">
       <div class="dk-wrap dk-navrow">
         <template v-for="(c, c__i) in V.cats" :key="c__i">
-          <button :class="(V.isCat || (V.isFeed && V.feedSrcCat)) && V.curCatName===c.name ? 'on' : ''" @click="c.go($event)">{{ c.name }}</button>
+          <button :class="(V.isCat || (V.isFeed && V.feedSrcCat)) && V.curCatName===c.name ? 'on' : ''" @click="c.go($event)" :title="c.name">{{ c.short }}</button>
         </template>
         <button @click="V.goDesign($event)" class="dk-navdsg">{{ V.dsg.lbl }}</button><button :class="V.isTrend ? 'on' : ''" @click="V.goTrends($event)">{{ V.v7.trends }}</button>
         <button :class="V.isTour ? 'on' : ''" @click="V.openTour0($event)">{{ V.t.tTour }}</button>
@@ -2726,7 +2731,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
               </div>
             </div>
             <div style="display: flex; gap: 8px; margin-top: 12px">
-              <button @click="V.pick.ar($event)" style="flex: 1; height: 46px; border: 1px solid #0E1B2E; border-radius: 10px; background: #fff; color: #0E1B2E; font-weight: 800; font-size: 13px">{{ V.t.viewRoom }}</button>
+              <template v-if="V.pick.has3d"><button @click="V.pick.ar($event)" style="flex: 1; height: 46px; border: 1px solid #0E1B2E; border-radius: 10px; background: #fff; color: #0E1B2E; font-weight: 800; font-size: 13px">{{ V.t.viewRoom }}</button></template>
               <button @click="V.pick.add($event)" style="flex: 1; height: 46px; border: 0; border-radius: 10px; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 13px">{{ V.t.add }}</button>
             </div>
             <button @click="V.pick.open($event)" style="width: 100%; margin-top: 6px; height: 40px; background: none; border: 0; color: #8A6630; font-weight: 800">{{ V.tx.k100 }}</button>
@@ -2862,6 +2867,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=d791e2bbf0"></script>
+<script src="app.js?v=7171418158"></script>
 </body>
 </html>
