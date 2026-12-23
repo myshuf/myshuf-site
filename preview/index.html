@@ -695,13 +695,13 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 .dk-nav .chev{opacity:.6}
 .dk-mega{position:absolute;inset-inline:0;top:100%;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 26px 40px rgba(20,18,16,.12);padding:28px 0 32px;max-height:calc(100vh - 170px);overflow-y:auto;z-index:30}
 .dk-mega button{height:auto!important;border:0!important;letter-spacing:0!important;text-transform:none!important;text-align:start;white-space:normal!important;background:none}
-.dk-mega .mg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 26px}
-.dk-mega .mgc{display:flex;flex-direction:column;align-items:stretch}
+.dk-mega .mg5{columns:5;column-gap:26px}
+.dk-mega .mgc{break-inside:avoid;margin-bottom:24px;display:flex;flex-direction:column;align-items:stretch}
 .dk-mega .mgh{padding:0!important;margin-bottom:6px;display:block}
-.dk-mega .mgh img{display:block;width:100%;height:84px;background:#fff;margin-bottom:9px}
+.dk-mega .mgh img{display:block;width:100%;height:72px;background:#fff;margin-bottom:8px}
 .dk-mega .mgh .serif{font-size:20px;color:var(--ink);line-height:1.15}
 .dk-mega .mgh:hover .serif{color:var(--gold)}
-.dk-mega .mgt{font-size:14px!important;color:#4a4a4a!important;padding:4px 0!important;line-height:1.35}
+.dk-mega .mgt{font-size:14px!important;color:#4a4a4a!important;padding:3px 0!important;line-height:1.35}
 .dk-mega .mgt:hover{color:var(--gold)!important}
 .dk-mega .mg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 26px}
 .dk-mega .mgs{display:flex!important;gap:14px;align-items:center;padding:0!important}
@@ -711,13 +711,28 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 .dk-mega .mgs:hover b{color:var(--gold)}
 .dk-mega .mgl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 40px;max-width:900px;margin:0 auto}
 .dk-mega .mgl .mgt{font-size:16px!important;padding:9px 0!important}
+.dk-mega .mgm{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8A6630;margin:10px 0 3px}
+.mtohits{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 22px}.mtohits.ph{padding:0 12px;margin:0 0 12px}
+.mtohits button{display:flex;gap:16px;align-items:center;text-align:start;background:#fff;border:1px solid #e3d9c6;padding:0;overflow:hidden;width:390px;max-width:100%;color:#1d2533;cursor:pointer}
+.mtohits.ph button{border-radius:12px;width:100%}
+.mtohits img{width:150px;height:112px;object-fit:cover;flex-shrink:0}.mtohits span{padding:8px 12px 8px 0;display:block}[dir=rtl] .mtohits span{padding:8px 0 8px 12px}
+.mtohits small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8A6630}.mtohits b{display:block;font-size:20px;font-weight:400;line-height:1.2;margin:3px 0 5px}.mtohits i{font-style:normal;font-size:13px;font-weight:700;color:#8A6630}
+.mto-l{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start;margin:14px 0 56px}
+.mto-l .ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.mto-n{font-size:13px;color:#666;margin-top:9px}
+.mto-l h1{font-size:clamp(34px,3.4vw,50px);font-weight:400;line-height:1.08;margin:6px 0 12px;color:var(--ink)}
+.mto-e{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8A6630;font-weight:700}
+.mto-d{font-size:17px;line-height:1.5;color:#3d3d3d}
+.mto-s{list-style:none;counter-reset:m;margin:20px 0;padding:0}.mto-s li{counter-increment:m;display:flex;gap:12px;align-items:center;padding:8px 0;font-size:15px;line-height:1.4;color:#1d2533}.mto-s li::before{content:counter(m);flex:0 0 28px;height:28px;border-radius:50%;border:1px solid #C9A66B;color:#8A6630;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.mto-f label{display:block;font-size:14px;color:#3d3d3d;margin-bottom:12px}.mto-f input,.mto-f textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:1px solid #cfc6b6;background:#fff;padding:12px;font:inherit;font-size:16px;color:#1d2533}.mto-f textarea{height:96px;resize:vertical}
+.mto-f a{display:flex;align-items:center;justify-content:center;min-height:52px;background:#1f7a45;color:#fff;font-weight:700;font-size:16px;text-decoration:none}.mto-f a:hover{background:#19653a}
+.mto-p{background:#F7F2E8;padding-bottom:110px}.mto-p .mto-f input,.mto-p .mto-f textarea,.mto-p .mto-f a{border-radius:10px}
 .dk-chipn{color:#999;font-size:11px;margin-inline-start:5px}
 .dk-showchips{margin:0 0 16px!important;gap:8px 24px!important}
 .dk-hits{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px;font-size:14px;color:#666}
 .dk-hits button{border:1px solid var(--gold)!important;padding:9px 16px!important;color:var(--ink);font-size:14px}
 .dk-hits button:hover{background:var(--gold)!important;color:#fff}
 @media (max-width:1180px){.dk-navrow{flex-wrap:nowrap!important}}
-@media (max-width:1000px){.dk-mega .mg5{grid-template-columns:repeat(4,minmax(0,1fr))}.dk-mega .mg4{grid-template-columns:repeat(2,minmax(0,1fr))}.dk-mega .mgh img{height:60px}}
+@media (max-width:1000px){.dk-mega .mg5{columns:4}.dk-mega .mg4{grid-template-columns:repeat(2,minmax(0,1fr))}.dk-mega .mgh img{height:60px}}
 </style>
 </head>
 <body>
@@ -938,6 +953,8 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 12px">
       <button v-for="s in V.nav9.stones" :key="s.name" @click="s.go($event)" style="border: 0; padding: 0 0 10px; border-radius: 12px; overflow: hidden; background: #fff; color: #1d2533; font-size: 13px; font-weight: 700"><img :src="s.img" alt="" loading="lazy" style="width: 100%; height: 104px; object-fit: contain; display: block">{{ s.name }}</button>
     </div>
+    <div class="serif" style="padding: 22px 14px 8px; font-size: 22px; color: #0E1B2E">{{ V.nav9.lbl.mto }}</div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 12px"><button v-for="m in V.nav9.mto" :key="m.id" @click="m.go($event)" style="border: 0; padding: 0 0 12px; border-radius: 12px; overflow: hidden; background: #fff; color: #1d2533; text-align: start; display: flex; flex-direction: column"><img :src="m.img" alt="" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><span style="padding: 9px 11px 0; font-size: 14px; font-weight: 700; line-height: 1.3">{{ m.name }}</span><span style="padding: 4px 11px 0; font-size: 12.5px; color: #8A6630; font-weight: 700; margin-top: auto">{{ V.nav9.lbl.ask }}</span></button></div>
     <div style="height: 110px"></div>
   </template>
 
@@ -1093,6 +1110,14 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
   </template>
 
   <!-- TREND -->
+  <template v-if="V.isMto"><div class="mto-p">
+    <img :src="V.mto.img" :alt="V.mto.name" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+    <div style="padding: 8px 14px 0"><div class="mto-n" style="margin: 0 0 14px">{{ V.mto.note }}</div><div class="mto-e">{{ V.nav9.lbl.mto }}</div><h1 class="serif" style="font-size: 29px; font-weight: 400; line-height: 1.15; margin: 4px 0 8px; color: #0E1B2E">{{ V.mto.name }}</h1><div class="mto-d">{{ V.mto.desc }}</div>
+        <ol class="mto-s"><li v-for="s in V.mto.steps" :key="s">{{ s }}</li></ol>
+        <div class="mto-f"><label>{{ V.mto.f.n }}<input :value="V.mto.nm" @input="V.mto.onN($event)" autocomplete="name"></label><label>{{ V.mto.f.m }}<textarea :value="V.mto.ms" @input="V.mto.onM($event)"></textarea></label><a :href="V.mto.wa" target="_blank" rel="noopener">{{ V.mto.f.w }}</a></div></div>
+    <div class="serif" style="padding: 26px 14px 8px; font-size: 22px; color: #0E1B2E">{{ V.mto.moreLbl }}</div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 12px"><button v-for="m in V.mto.more" :key="m.id" @click="m.go($event)" style="border: 0; padding: 0 0 12px; border-radius: 12px; overflow: hidden; background: #fff; color: #1d2533; text-align: start; display: flex; flex-direction: column"><img :src="m.img" alt="" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><span style="padding: 9px 11px 0; font-size: 14px; font-weight: 700; line-height: 1.3">{{ m.name }}</span><span style="padding: 4px 11px 0; font-size: 12.5px; color: #8A6630; font-weight: 700; margin-top: auto">{{ V.nav9.lbl.ask }}</span></button></div>
+  </div></template>
   <template v-if="V.isTrend">
     <div style="background: #fff">
       <div style="position: relative; height: 300px; background: #f4f2ef">
@@ -1148,8 +1173,9 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       </template>
     </div>
     <div v-if="V.nav9.hits.length" style="padding: 0 12px 10px; display: flex; flex-wrap: wrap; gap: 8px"><button v-for="h in V.nav9.hits" :key="h.label" @click="h.go($event)" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #C9A66B; background: #fff; color: #0E1B2E; font-size: 13.5px; font-weight: 700">{{ h.label }} <span style="color: #5d6573; font-weight: 400">{{ h.n }}</span></button></div>
-    <div style="padding: 0 12px 6px; font-size: 12.5px; color: #4f5664">{{ V.resultsTxt }}</div>
-    <div style="padding: 10px 12px 0"><button @click="V.feedFromSearch($event)" style="width: 100%; height: 46px; border: 0; background: #1c1a17; color: #fff; font-size: 12.5px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.swipeThem }}</button></div>
+    <div v-if="V.nav9.mtoHits.length" class="mtohits ph"><button v-for="m in V.nav9.mtoHits" :key="m.id" @click="m.go($event)"><img :src="m.img" alt=""><span><small>{{ V.nav9.lbl.mto }}</small><b class="serif">{{ m.name }}</b><i>{{ V.nav9.lbl.ask }}</i></span></button></div>
+    <div v-if="!V.nav9.mtoOnly" style="padding: 0 12px 6px; font-size: 12.5px; color: #4f5664">{{ V.resultsTxt }}</div>
+    <div v-if="!V.nav9.mtoOnly" style="padding: 10px 12px 0"><button @click="V.feedFromSearch($event)" style="width: 100%; height: 46px; border: 0; background: #1c1a17; color: #fff; font-size: 12.5px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.swipeThem }}</button></div>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; padding: 0 12px">
       <template v-for="(p, p__i) in V.results" :key="p__i">
         <button @click="p.open($event)" style="background: none; border: 0; padding: 0; text-align: start; color: #1d2533">
@@ -1838,6 +1864,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
             <div v-if="d.open" style="padding: 0 14px 8px; padding-inline-start: 80px">
               <button @click="d.go($event)" style="display: flex; justify-content: space-between; width: 100%; background: none; border: 0; padding: 11px 0; font-size: 14px; font-weight: 700; color: #8A6630; text-align: start">{{ V.nav9.lbl.all }}<span>{{ d.n }}</span></button>
               <button v-for="t in d.types" :key="t.name" @click="t.go($event)" style="display: flex; justify-content: space-between; gap: 10px; width: 100%; background: none; border: 0; padding: 11px 0; font-size: 14px; color: #1d2533; text-align: start">{{ t.name }}<span style="color: #5d6573">{{ t.n }}</span></button>
+              <template v-if="d.mto.length"><div style="font-size: 11.5px; font-weight: 800; letter-spacing: .06em; color: #8A6630; padding: 10px 0 2px; text-transform: uppercase">{{ V.nav9.lbl.mto }}</div><button v-for="t in d.mto" :key="t.id" @click="t.go($event)" style="display: block; width: 100%; background: none; border: 0; padding: 11px 0; font-size: 14px; color: #1d2533; text-align: start">{{ t.name }}</button></template>
             </div>
           </div>
         </template>
@@ -1979,6 +2006,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <div v-for="d in (V.nav9.mega==='p' ? V.nav9.deps : V.nav9.rooms)" :key="d.id" class="mgc">
             <button class="mgh" @click="d.go($event)"><img :src="d.img" alt="" :style="`object-fit: ${d.fit}`"><span class="serif">{{ d.name }}</span></button>
             <button v-for="t in d.types" :key="t.name" class="mgt" @click="t.go($event)">{{ t.name }}</button>
+            <template v-if="d.mto.length"><span class="mgm">{{ V.nav9.lbl.mto }}</span><button v-for="t in d.mto" :key="t.id" class="mgt" @click="t.go($event)">{{ t.name }}</button></template>
           </div>
         </div>
         <div v-else-if="V.nav9.mega==='s'" class="mg4"><button v-for="s in V.nav9.stones" :key="s.name" class="mgs" @click="s.go($event)"><img :src="s.img" alt=""><span><b class="serif">{{ s.name }}</b><small>{{ s.note }}</small></span></button></div>
@@ -2142,6 +2170,8 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <div class="dk-grid4"><button v-for="r in V.nav9.rooms" :key="r.id" class="dk-cattile" @click="r.go($event)"><img :src="r.img" alt=""><span class="serif">{{ r.name }}</span><small>{{ r.count }}</small></button></div>
       <h2 class="serif dk-title">{{ V.nav9.lbl.s }}</h2>
       <div class="dk-grid4"><button v-for="s in V.nav9.stones" :key="s.name" class="dk-pc" @click="s.go($event)"><span class="im cut"><img class="a" :src="s.img" alt="" loading="lazy"><img class="b" :src="s.img" alt="" loading="lazy"></span><span class="nm">{{ s.name }}</span><span class="ds">{{ s.note }}</span></button></div>
+      <h2 class="serif dk-title">{{ V.nav9.lbl.mto }}</h2>
+      <div class="dk-grid4 mtogrid"><button v-for="m in V.nav9.mto" :key="m.id" class="dk-pc" @click="m.go($event)"><span class="im"><img class="a" :src="m.img" alt="" loading="lazy" style="object-fit:cover"><img class="b" :src="m.img" alt="" loading="lazy" style="object-fit:cover"></span><span class="nm">{{ m.name }}</span><span class="ds">{{ m.desc }}</span><span class="pr">{{ V.nav9.lbl.ask }}</span></button></div>
     </div>
   </template>
 
@@ -2225,6 +2255,16 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
   </template>
 
   <!-- TREND -->
+  <template v-if="V.isMto">
+    <div class="dk-wrap">
+      <div class="dk-crumb"><button @click="V.goHome($event)">{{ V.t.tHome }}</button> / <button @click="V.mto.goDep($event)">{{ V.mto.depName }}</button> / <b>{{ V.mto.name }}</b></div>
+      <div class="mto-l"><div class="ph"><img :src="V.mto.img" :alt="V.mto.name"><div class="mto-n">{{ V.mto.note }}</div></div><div><div class="mto-e">{{ V.nav9.lbl.mto }}</div><h1 class="serif">{{ V.mto.name }}</h1><div class="mto-d">{{ V.mto.desc }}</div>
+        <ol class="mto-s"><li v-for="s in V.mto.steps" :key="s">{{ s }}</li></ol>
+        <div class="mto-f"><label>{{ V.mto.f.n }}<input :value="V.mto.nm" @input="V.mto.onN($event)" autocomplete="name"></label><label>{{ V.mto.f.m }}<textarea :value="V.mto.ms" @input="V.mto.onM($event)"></textarea></label><a :href="V.mto.wa" target="_blank" rel="noopener">{{ V.mto.f.w }}</a></div></div></div>
+      <h2 class="serif dk-title">{{ V.mto.moreLbl }}</h2>
+      <div class="dk-grid4 mtogrid"><button v-for="m in V.mto.more" :key="m.id" class="dk-pc" @click="m.go($event)"><span class="im"><img class="a" :src="m.img" alt="" loading="lazy" style="object-fit:cover"><img class="b" :src="m.img" alt="" loading="lazy" style="object-fit:cover"></span><span class="nm">{{ m.name }}</span><span class="ds">{{ m.desc }}</span><span class="pr">{{ V.nav9.lbl.ask }}</span></button></div>
+    </div>
+  </template>
   <template v-if="V.isTrend">
     <section class="dk-trendhero"><span class="im"><img :src="V.curTrend.img" alt=""></span><div class="tx"><div class="dk-eyebrow">{{ V.v7.trendTitle }}</div><h1 class="serif">{{ V.curTrend.title }}</h1><p><b>{{ V.v7.seenAt }}:</b> {{ V.curTrend.seen }}</p><p><b>{{ V.v7.why }}:</b> {{ V.curTrend.take }}</p><span class="dk-muted">{{ V.curTrend.count }}</span></div></section>
     <div class="dk-wrap">
@@ -2396,7 +2436,8 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       </template>
       <div class="dk-chips big"><template v-for="(w, w__i) in V.popular" :key="w__i"><button @click="w.pick($event)">{{ w.label }}</button></template></div>
       <div v-if="V.nav9.hits.length" class="dk-hits">{{ V.nav9.lbl.goTo }}<button v-for="h in V.nav9.hits" :key="h.label" @click="h.go($event)">{{ h.label }} <span class="dk-chipn">{{ h.n }}</span></button></div>
-      <div class="dk-tabrow"><div class="dk-muted" style="margin:8px 0 14px">{{ V.resultsTxt }}</div><div class="dk-viewtog"><button class="" @click="V.feedFromSearch($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.showcase }}</button><button class="on" @click="V.feedToGrid($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>{{ V.v8.gridView }}</button></div></div>
+      <div v-if="V.nav9.mtoHits.length" class="mtohits"><button v-for="m in V.nav9.mtoHits" :key="m.id" @click="m.go($event)"><img :src="m.img" alt=""><span><small>{{ V.nav9.lbl.mto }}</small><b class="serif">{{ m.name }}</b><i>{{ V.nav9.lbl.ask }}</i></span></button></div>
+      <div v-if="!V.nav9.mtoOnly" class="dk-tabrow"><div class="dk-muted" style="margin:8px 0 14px">{{ V.resultsTxt }}</div><div class="dk-viewtog"><button class="" @click="V.feedFromSearch($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.showcase }}</button><button class="on" @click="V.feedToGrid($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>{{ V.v8.gridView }}</button></div></div>
       <div class="dk-grid4 cards">
         <template v-for="(p, p__i) in V.results" :key="p__i">
           <button class="dk-pc" @click="p.open($event)">
@@ -2967,6 +3008,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="preview/app.js?v=6d938ac821"></script>
+<script src="preview/app.js?v=57eb3795cf"></script>
 </body>
 </html>
