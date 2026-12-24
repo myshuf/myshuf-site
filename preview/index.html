@@ -733,6 +733,22 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 .dk-hits button:hover{background:var(--gold)!important;color:#fff}
 @media (max-width:1180px){.dk-navrow{flex-wrap:nowrap!important}}
 @media (max-width:1000px){.dk-mega .mg5{columns:4}.dk-mega .mg4{grid-template-columns:repeat(2,minmax(0,1fr))}.dk-mega .mgh img{height:60px}}
+
+/* 406-piece shop (Peter, 24 Dec 2026): one photo background, 16 category tiles */
+.dk-pc .im.std{background:#f4f2ef}.dk-pc .im.std img{padding:0;object-fit:contain;mix-blend-mode:normal}.dk-pc .im.std img.b{object-fit:cover}
+.dk-mainimg.std{background:#f4f2ef}.dk-mainimg.std img{padding:0;object-fit:contain;mix-blend-mode:normal}
+.dk-sslide .media.std{background:#f4f2ef!important}.dk-sslide .media.std img{inset:0;width:100%;height:100%;mix-blend-mode:normal}
+.dk-cattile.pack{background:#f4f2ef;aspect-ratio:1/1.24}.dk-cattile.pack img{height:auto;aspect-ratio:1/1;filter:none;object-fit:contain}
+.dk-cattile.pack .serif{color:var(--ink);font-size:25px;line-height:1.1;bottom:36px;inset-inline-start:18px;inset-inline-end:12px;text-align:start}.dk-cattile.pack small{color:#6d675e;inset-inline-start:18px;bottom:15px}
+.dk-mega .mg8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:20px 22px}
+.dk-mega .mgr:nth-child(n+3){padding-inline-start:0}
+.dk-mega .mgrh{font-size:20px!important;font-family:inherit;color:var(--ink)!important;padding:0 0 8px!important;width:100%;border-bottom:1px solid var(--line)!important;margin-bottom:10px;display:block!important}
+.dk-mega .mgrh:hover{color:var(--gold)!important}
+.dk-mega .mgrt{display:grid;gap:0 16px}
+.dk-mega .mgi{padding:0!important;display:block!important;font-size:14px!important;color:#3d3d3d!important;line-height:1.3}
+.dk-mega .mgi img{display:block;width:100%;aspect-ratio:1/.86;object-fit:cover;margin-bottom:7px}
+.dk-mega .mgi:hover{color:var(--gold)!important}
+.dk-mega .mgx{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:baseline;margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}.dk-mega .mgx b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A6630}
 </style>
 </head>
 <body>
@@ -905,7 +921,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
         <span style="display: block; font-size: 22px">💬</span><b style="font-size: 14px">{{ V.tx.k12 }}</b><br><span style="font-size: 12px; color: #5d6573">{{ V.tx.k13 }}</span>
       </button>
       <button @click="V.goSamples($event)" style="border: 0; border-radius: 14px; background: #fff; padding: 14px 12px; text-align: start; color: #1d2533; min-height: 120px">
-        <span style="display: block; font-size: 22px">◐</span><b style="font-size: 14px">{{ V.tx.k14 }}</b><br><span style="font-size: 12px; color: #5d6573">{{ V.tx.k15 }}</span>
+        <span style="display: block; font-size: 22px">◐</span><b style="font-size: 14px">{{ V.tx.k14 }}</b><br><span style="font-size: 12px; color: #5d6573">{{ V.noAmt(V.tx.k15) }}</span>
       </button>
       <button @click="V.goAgents($event)" style="border: 0; border-radius: 14px; background: #fff; padding: 14px 12px; text-align: start; color: #1d2533; min-height: 120px">
         <span style="display: block; font-size: 22px">🤖</span><b style="font-size: 14px">{{ V.tx.k16 }}</b><br><span style="font-size: 12px; color: #5d6573">{{ V.tx.k17 }}</span>
@@ -931,16 +947,11 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
   <!-- SHOP -->
   <template v-if="V.isShop">
     <div class="serif" style="padding: 18px 14px 10px; font-size: 26px; color: #0E1B2E">{{ V.t.shopAll }}</div>
-    <div style="display: flex; flex-direction: column; gap: 10px; padding: 0 12px">
-      <template v-for="(c, c__i) in V.cats" :key="c__i">
-        <button @click="c.go($event)" style="height: 116px; border: 0; padding: 0; border-radius: 14px; overflow: hidden; position: relative; background: #0E1B2E; display: flex">
-          <img :src="c.img" alt="" :style="`width: 58%; height: 100%; object-fit: cover; display: block; opacity: ${c.op}`">
-          <span style="flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 14px; color: #fff; text-align: start">
-            <span class="serif" style="font-size: 19px; line-height: 1.15">{{ c.name }}</span>
-            <span style="font-size: 12px; color: #C9A66B; margin-top: 4px">{{ c.count }}</span>
-          </span>
-        </button>
-      </template>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 12px">
+      <button v-for="c in V.cats" :key="c.name" @click="c.go($event)" style="border: 0; padding: 0 0 12px; border-radius: 12px; overflow: hidden; background: #f4f2ef; color: #0E1B2E; text-align: start; display: flex; flex-direction: column">
+        <img :src="c.img" alt="" loading="lazy" style="width: 100%; aspect-ratio: 1; object-fit: contain; display: block">
+        <span style="padding: 2px 12px 0; font-size: 14.5px; font-weight: 700; line-height: 1.25">{{ c.name }}</span><span style="padding: 3px 12px 0; font-size: 12px; color: #6d675e">{{ c.count }}</span>
+      </button>
     </div>
     <div class="serif" style="padding: 22px 14px 8px; font-size: 22px; color: #0E1B2E">{{ V.tx.k25 }}</div>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 12px">
@@ -1004,7 +1015,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
     <div style="position: relative; height: 460px; background: #efe9de">
       <div @click="V.photoTap($event)" style="position: absolute; inset: 0">
         <template v-if="V.isSpinV"><my-spin :src="V.m3s" style="display: block; width: 100%; height: 100%; background: #fff"></my-spin></template>
-        <template v-if="V.isImgV"><img :class="V.twCls" :key="V.imgKey" :src="V.curImg" :alt="V.curName" style="width: 100%; height: 100%; object-fit: cover; display: block"></template>
+        <template v-if="V.isImgV"><img :class="V.twCls" :key="V.imgKey" :src="V.curImg" :alt="V.curName" :style="`width: 100%; height: 100%; object-fit: ${V.curStd ? 'contain' : 'cover'}; background: #f4f2ef; display: block`"></template>
       </div>
       <template v-if="V.is3dV"><model-viewer :src="V.m3g" :poster="V.curImg" auto-rotate-delay="0" :alt="V.curName" camera-controls touch-action="pan-y" interaction-prompt="auto" interaction-prompt-threshold="600" shadow-intensity="1" exposure="1.05" environment-image="neutral" style="width: 100%; height: 100%; background: #f3f1ee; --poster-color: #f3f1ee"><button @click="V.arThis($event)" style="position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%); height: 40px; padding: 0 16px; border-radius: 20px; border: 0; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 12.5px; white-space: nowrap">{{ V.v6.inRoom }}</button></model-viewer></template>
       <template v-if="V.is3dV"><button @click="V.backToPhoto($event)" style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); height: 32px; padding: 0 12px; border-radius: 16px; border: 0; background: rgba(255,255,255,.94); color: #0E1B2E; font-size: 11.5px; font-weight: 800; white-space: nowrap">{{ V.v7.backPhotos }}</button></template>
@@ -1037,7 +1048,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <div style="font-size: 12.5px; color: #8A6630; font-weight: 700">{{ V.ratingLine }}</div>
       <div style="font-size: 12.5px; color: #4f5664">{{ V.instLine }}</div>
       <template v-if="V.canDsg"><button @click="V.goDesignCur($event)" style="margin-top: 2px; display: block; background: none; border: 0; padding: 0; color: #8A6630; font-weight: 700; font-size: 13px; text-decoration: underline">{{ V.dsg.cust }} ›</button></template>
-      <button @click="V.openBnpl($event)" style="background: none; border: 0; padding: 0; min-height: 28px; color: #8A6630; font-weight: 700; font-size: 12.5px; text-align: start">{{ V.fromMonthly }}</button>
+      <button v-if="V.priced" @click="V.openBnpl($event)" style="background: none; border: 0; padding: 0; min-height: 28px; color: #8A6630; font-weight: 700; font-size: 12.5px; text-align: start">{{ V.fromMonthly }}</button>
       <template v-if="V.cur.stone">
         <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline">
           <span style="font-weight: 800; font-size: 13px">{{ V.t.stone }}: <span style="font-weight: 400">{{ V.curStoneName }}</span></span>
@@ -1063,12 +1074,12 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
         <template v-for="(a, a__i) in V.addons" :key="a__i">
           <button @click="a.toggle($event)" style="width: 100%; display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 10px 0; text-align: start; color: #1d2533; font-size: 13px; border-bottom: 1px solid #f1ebe0">
             <span :style="`width: 22px; height: 22px; border-radius: 6px; border: 2px solid #0E1B2E; background: ${a.bg}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0`">{{ a.mark }}</span>
-            <span style="flex: 1"><b>{{ a.label }}</b><br><span style="color: #5d6573; font-size: 12px">{{ a.desc }}</span></span><b>+{{ a.priceTxt }}</b>
+            <span style="flex: 1"><b>{{ a.label }}</b><br><span style="color: #5d6573; font-size: 12px">{{ a.desc }}</span></span><b>AED {{ a.priceTxt }}</b>
           </button>
         </template>
       </div>
       <div style="margin-top: 10px; background: #fff; border-radius: 12px; padding: 12px">
-        <div style="font-size: 13px"><b>{{ V.t.made }}</b> · {{ V.curLead }}</div>
+        <div style="font-size: 13px"><b>{{ V.madeTxt }}</b> · {{ V.curLead }}</div>
         <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 10px; text-align: center; font-size: 10.5px; color: #4f5664">
           <span><span style="display: block; width: 12px; height: 12px; border-radius: 6px; background: #8A6630; margin: 0 auto 3px"></span>{{ V.tx.k31 }}</span>
           <span><span style="display: block; width: 12px; height: 12px; border-radius: 6px; background: #e3d9c6; margin: 0 auto 3px"></span>{{ V.tx.k32 }}</span>
@@ -1237,7 +1248,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
         </template>
         <template v-if="V.showSealUpsell">
           <button @click="V.addSealKit($event)" style="width: 100%; margin-top: 10px; display: flex; align-items: center; gap: 10px; background: #EEE6D6; border: 1px dashed #8A6630; border-radius: 12px; padding: 10px; text-align: start; color: #1d2533; font-size: 13px">
-            <img :src="V.sealImg" alt="" style="width: 48px; height: 48px; border-radius: 8px; object-fit: cover"><span style="flex: 1"><b>{{ V.tx.k47 }}</b><br>{{ V.tx.k48 }}</span><b style="color: #8A6630">{{ V.tx.k49 }}</b>
+            <img :src="V.sealImg" alt="" style="width: 48px; height: 48px; border-radius: 8px; object-fit: cover"><span style="flex: 1"><b>{{ V.tx.k47 }}</b><br>{{ V.noAmt(V.tx.k48) }}</span><b style="color: #8A6630">{{ V.tx.k49 }}</b>
           </button>
         </template>
         <div style="margin-top: 12px; font-size: 13.5px; display: flex; flex-direction: column; gap: 3px">
@@ -1248,13 +1259,13 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <div style="color: #8A6630; font-weight: 700; font-size: 12.5px">{{ V.earnLine }}</div>
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px">
-          <button @click="V.goCheckout($event)" style="height: 52px; border: 0; border-radius: 10px; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 15px">{{ V.ck.Checkout }} · AED {{ V.totalTxt }}</button>
+          <button @click="V.goCheckout($event)" style="height: 52px; border: 0; border-radius: 10px; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 15px">{{ V.ck.Checkout }}<template v-if="V.priced"> · AED {{ V.totalTxt }}</template></button>
           <div style="font-size: 11.5px; color: #4f5664; text-align: center; font-weight: 700">{{ V.ck.Expresscheckout }}</div>
           <div style="display: flex; gap: 8px">
             <button @click="V.goExpress($event)" style="flex: 1; height: 46px; border: 0; border-radius: 10px; background: #000; color: #fff; font-weight: 800; font-size: 15px"> Pay</button>
             <button @click="V.goCheckout($event)" style="flex: 1; height: 46px; border: 1px solid #d9cfbd; border-radius: 10px; background: #fff; color: #1d2533; font-weight: 800; font-size: 15px">G Pay</button>
           </div>
-          <button @click="V.openBnplBag($event)" style="background: none; border: 0; color: #8A6630; font-weight: 700; font-size: 12.5px; min-height: 36px">{{ V.bagMonthly }}</button>
+          <button v-if="V.priced" @click="V.openBnplBag($event)" style="background: none; border: 0; color: #8A6630; font-weight: 700; font-size: 12.5px; min-height: 36px">{{ V.bagMonthly }}</button>
         </div>
         <div style="font-size: 12px; color: #4f5664; margin-top: 10px">{{ V.tx.k55 }}</div>
       </template>
@@ -1452,7 +1463,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
   <template v-if="V.isSamples">
     <div style="padding: 16px 14px">
       <div class="serif" style="font-size: 25px; color: #0E1B2E">{{ V.tx.k14 }}</div>
-      <div style="font-size: 13px; color: #4f5664">{{ V.tx.k75 }}</div>
+      <div style="font-size: 13px; color: #4f5664">{{ V.noAmt(V.tx.k75) }}</div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px">
         <template v-for="(s, s__i) in V.sampleOpts" :key="s__i">
           <button @click="s.toggle($event)" :style="`background: #fff; border: 2px solid ${s.border}; border-radius: 14px; padding: 0; overflow: hidden; text-align: start; color: #1d2533; position: relative`">
@@ -1496,7 +1507,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <div class="serif" style="font-size: 25px; color: #0E1B2E; line-height: 1.2">{{ V.tx.k81 }}</div>
       <div style="margin-top: 12px; background: #fff; border-radius: 14px; padding: 12px; font-size: 13px">
         <div style="font-size: 11px; color: #5d6573; font-weight: 700">{{ V.tx.k82 }}</div>
-        <div style="background: #EEE6D6; border-radius: 12px 12px 4px 12px; padding: 9px 11px; margin: 8px 0 8px 40px">{{ V.tx.k83 }}</div>
+        <div style="background: #EEE6D6; border-radius: 12px 12px 4px 12px; padding: 9px 11px; margin: 8px 0 8px 40px">{{ V.noPriceAsk }}</div>
         <div style="background: #0E1B2E; color: #fff; border-radius: 12px 12px 12px 4px; padding: 10px 11px; margin-right: 30px">{{ V.agentReply }}</div>
         <div style="display: flex; gap: 8px; margin-top: 10px">
           <button @click="V.agentOrder($event)" style="flex: 1; height: 42px; border: 0; border-radius: 10px; background: #1f7a45; color: #fff; font-weight: 800">{{ V.tx.k84 }}</button>
@@ -1576,7 +1587,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <div :style="`height: 100%; position: relative; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; background: ${it.bg}`">
             <template v-if="it.showSpin"><my-spin :src="it.spin" style="position: absolute; left: 0; right: 0; top: 13%; height: 58%; display: block"></my-spin></template>
             <template v-if="it.noSpin">
-              <template v-if="it.cut"><img :src="it.img" :alt="it.name" loading="lazy" style="position: absolute; left: 4%; right: 4%; top: 14%; width: 92%; height: 56%; object-fit: contain; mix-blend-mode: multiply"></template>
+              <template v-if="it.cut"><img :src="it.img" :alt="it.name" loading="lazy" :style="`position: absolute; left: ${it.std ? 0 : 4}%; top: ${it.std ? 11 : 14}%; width: ${it.std ? 100 : 92}%; height: 56%; object-fit: contain; mix-blend-mode: ${it.std ? 'normal' : 'multiply'}`"></template>
               <template v-if="it.full"><img :src="it.img" :alt="it.name" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></template>
             </template>
             <div :style="`position: absolute; left: 0; right: 0; top: 0; height: 130px; background: ${it.topGrad}; pointer-events: none`"></div>
@@ -1591,7 +1602,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
               <div :style="`font-size: 10.5px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: ${it.eb}`">{{ it.eyebrow }}</div>
               <button @click="it.open($event)" class="serif" :style="`display: block; background: none; border: 0; padding: 0; margin: 3px 0 5px; color: ${it.fg}; font-size: 27px; line-height: 1.08; text-align: start`">{{ it.name }}</button>
               <template v-if="it.insp"><div style="font-size: 12.5px; line-height: 1.35; margin: 0 0 6px; opacity: .92; font-style: italic">{{ it.insp }}</div></template>
-              <div style="font-size: 15px; font-weight: 800">AED {{ it.priceTxt }} <span style="font-weight: 400; font-size: 12px; opacity: .85">· 4 × {{ it.instTxt }}</span></div>
+              <div style="font-size: 15px; font-weight: 800">AED {{ it.priceTxt }} <span v-if="V.priced" style="font-weight: 400; font-size: 12px; opacity: .85">· 4 × {{ it.instTxt }}</span></div>
               <template v-if="it.stone">
                 <div style="display: flex; gap: 6px; align-items: center; margin-top: 10px; flex-wrap: nowrap">
                   <template v-for="(s, s__i) in it.stones" :key="s__i">
@@ -1805,7 +1816,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <a href="https://wa.me/" :aria-label="V.tx.k130" style="width: 52px; height: 50px; border-radius: 10px; background: #1f7a45; display: flex; align-items: center; justify-content: center">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg>
       </a>
-      <button @click="V.addToBag($event)" style="flex: 1; height: 50px; border: 0; border-radius: 10px; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 15px">{{ V.t.add }} · AED {{ V.lineTxt }}</button>
+      <button @click="V.addToBag($event)" style="flex: 1; height: 50px; border: 0; border-radius: 10px; background: #0E1B2E; color: #fff; font-weight: 800; font-size: 15px">{{ V.t.add }}<template v-if="V.priced"> · AED {{ V.lineTxt }}</template></button>
     </div>
   </template>
   <template v-if="V.showTabs">
@@ -2002,8 +2013,15 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
         <button :class="V.nav9.mega==='h' ? 'on' : ''" :aria-expanded="V.nav9.mega==='h'" @mouseenter="mgIn('h')" @mouseleave="mgOut()" @click="mgClick('h')">{{ V.nav9.lbl.h }}<svg class="chev" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
       </div>
       <div v-if="V.nav9.mega" class="dk-mega" @mouseenter="mgIn(V.nav9.mega)" @mouseleave="mgOut()"><div class="dk-wrap">
-        <div v-if="V.nav9.mega==='p' || V.nav9.mega==='r'" class="mg5">
-          <div v-for="d in (V.nav9.mega==='p' ? V.nav9.deps : V.nav9.rooms)" :key="d.id" class="mgc">
+        <div v-if="V.nav9.mega==='p'">
+          <div class="mg8"><div v-for="d in V.nav9.deps" :key="d.id" class="mgr" :style="`grid-column: span ${d.types.length}`">
+            <button class="mgrh" @click="d.go($event)">{{ d.name }} <span class="dk-chipn">{{ d.n }}</span></button>
+            <div class="mgrt" :style="`grid-template-columns: repeat(${d.types.length}, minmax(0, 1fr))`"><button v-for="t in d.types" :key="t.name" class="mgi" @click="t.go($event)"><img :src="t.img" alt=""><span>{{ t.name }}</span></button></div>
+          </div></div>
+          <div class="mgx"><b>{{ V.nav9.lbl.mto }}</b><button v-for="t in V.nav9.mto" :key="t.id" class="mgt" @click="t.go($event)">{{ t.name }}</button></div>
+        </div>
+        <div v-else-if="V.nav9.mega==='r'" class="mg5">
+          <div v-for="d in V.nav9.rooms" :key="d.id" class="mgc">
             <button class="mgh" @click="d.go($event)"><img :src="d.img" alt="" :style="`object-fit: ${d.fit}`"><span class="serif">{{ d.name }}</span></button>
             <button v-for="t in d.types" :key="t.name" class="mgt" @click="t.go($event)">{{ t.name }}</button>
             <template v-if="d.mto.length"><span class="mgm">{{ V.nav9.lbl.mto }}</span><button v-for="t in d.mto" :key="t.id" class="mgt" @click="t.go($event)">{{ t.name }}</button></template>
@@ -2046,7 +2064,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <div class="dk-track" id="tr-trend" @scroll="onTrack($event)">
         <template v-for="(p, p__i) in V.trending" :key="p__i">
           <button class="dk-pc" @click="p.open($event)">
-            <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
+            <span class="im" :class="[p.cut ? 'cut' : '', p.std ? 'std' : '']"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
             <span class="nm">{{ p.name }}</span>
             <template v-if="p.desc && !p.insp"><span class="ds">{{ p.desc }}</span></template>
             <template v-if="p.insp"><span class="ins">{{ p.insp }}</span></template>
@@ -2065,7 +2083,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
         <button class="dk-carr l" @click="slide('tr-cats',-1)" :aria-label="V.v6.prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="dk-track cats" id="tr-cats" @scroll="onTrack($event)">
         <template v-for="(c, c__i) in V.cats" :key="c__i">
-          <button class="dk-cattile" @click="c.go($event)"><img :src="c.img" alt="" :style="`opacity:${c.op}`"><span class="serif">{{ c.name }}</span><small>{{ c.count }}</small></button>
+          <button class="dk-cattile pack" @click="c.go($event)"><img :src="c.img" alt=""><span class="serif">{{ c.name }}</span><small>{{ c.count }}</small></button>
         </template>
       </div>
         <button class="dk-carr r" @click="slide('tr-cats',1)" :aria-label="V.v6.next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -2078,7 +2096,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <div class="dk-track" id="tr-new" @scroll="onTrack($event)">
         <template v-for="(p, p__i) in V.newArrivals" :key="p__i">
           <button class="dk-pc" @click="p.open($event)">
-            <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
+            <span class="im" :class="[p.cut ? 'cut' : '', p.std ? 'std' : '']"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
             <span class="nm">{{ p.name }}</span>
             <template v-if="p.desc && !p.insp"><span class="ds">{{ p.desc }}</span></template>
             <template v-if="p.insp"><span class="ins">{{ p.insp }}</span></template>
@@ -2150,7 +2168,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 
       <div class="dk-grid4 feats">
         <button class="dk-feat" @click="V.goAsk($event)"><span>💬</span><b>{{ V.tx.k12 }}</b><small>{{ V.tx.k13 }}</small></button>
-        <button class="dk-feat" @click="V.goSamples($event)"><span>◐</span><b>{{ V.tx.k14 }}</b><small>{{ V.tx.k15 }}</small></button>
+        <button class="dk-feat" @click="V.goSamples($event)"><span>◐</span><b>{{ V.tx.k14 }}</b><small>{{ V.noAmt(V.tx.k15) }}</small></button>
         <button class="dk-feat" @click="V.goAgents($event)"><span>🤖</span><b>{{ V.tx.k16 }}</b><small>{{ V.tx.k17 }}</small></button>
         <button class="dk-feat" @click="V.guideTile.go($event)"><span>◇</span><b>{{ V.guideTile.t }}</b><small>{{ V.guideTile.d }}</small></button>
       </div>
@@ -2163,7 +2181,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <h1 class="serif dk-title top">{{ V.t.shopAll }}</h1>
       <div class="dk-grid4">
         <template v-for="(c, c__i) in V.cats" :key="c__i">
-          <button class="dk-cattile" @click="c.go($event)"><img :src="c.img" alt="" :style="`opacity:${c.op}`"><span class="serif">{{ c.name }}</span><small>{{ c.count }}</small></button>
+          <button class="dk-cattile pack" @click="c.go($event)"><img :src="c.img" alt=""><span class="serif">{{ c.name }}</span><small>{{ c.count }}</small></button>
         </template>
       </div>
       <h2 class="serif dk-title">{{ V.tx.k25 }}</h2>
@@ -2191,7 +2209,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <div class="dk-grid4 cards">
         <template v-for="(p, p__i) in V.catProducts" :key="p__i">
           <button class="dk-pc" @click="p.open($event)">
-            <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
+            <span class="im" :class="[p.cut ? 'cut' : '', p.std ? 'std' : '']"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
             <span class="nm">{{ p.name }}</span>
             <template v-if="p.desc && !p.insp"><span class="ds">{{ p.desc }}</span></template>
             <template v-if="p.insp"><span class="ins">{{ p.insp }}</span></template>
@@ -2216,7 +2234,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
         <div class="dk-showtrack" id="dkfeed">
           <template v-for="(it, it__i) in V.feed.items" :key="it.id">
             <section class="dk-sslide" :class="it__i === V.feed.fi ? 'on' : ''" @click.capture="it__i !== V.feed.fi && ($event.stopPropagation(), $event.preventDefault(), it.jump($event))">
-              <div class="media" :class="it.cut ? 'cut' : 'full'" @click="it.open($event)">
+              <div class="media" :class="[it.cut ? 'cut' : 'full', it.std ? 'std' : '']" @click="it.open($event)">
                 <template v-if="it.showSpin"><my-spin :src="it.spin" class="spin" @click.stop></my-spin></template>
                 <template v-else><img :src="it.img" :alt="it.name" loading="lazy"></template>
               </div>
@@ -2272,7 +2290,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <div class="dk-grid4 cards">
         <template v-for="(p, p__i) in V.curTrend.items" :key="p__i">
           <button class="dk-pc" @click="p.open($event)">
-            <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
+            <span class="im" :class="[p.cut ? 'cut' : '', p.std ? 'std' : '']"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
             <span class="nm">{{ p.name }}</span>
             <template v-if="p.desc && !p.insp"><span class="ds">{{ p.desc }}</span></template>
             <template v-if="p.insp"><span class="ins">{{ p.insp }}</span></template>
@@ -2348,12 +2366,12 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
             <template v-for="(g, g__i) in V.gThumbs" :key="g__i"><button :class="g.on ? 'on' : ''" @click="g.pick($event)"><img :src="g.img" alt=""></button></template>
             
           </div>
-          <div class="dk-mainimg" :class="[V.curCut ? 'cut' : '', V.is3dV ? '' : 'tap']" @click="V.photoTap($event)">
+          <div class="dk-mainimg" :class="[V.curCut ? 'cut' : '', V.curStd ? 'std' : '', V.is3dV ? '' : 'tap']" @click="V.photoTap($event)">
             <template v-if="V.isSpinV"><my-spin :src="V.m3s" class="spin"></my-spin></template>
             <template v-if="V.is3dV"><model-viewer :src="V.m3g" :poster="V.curImg" :alt="V.curName" camera-controls interaction-prompt="auto" interaction-prompt-threshold="600" shadow-intensity="1" exposure="1.05" environment-image="neutral" class="mv"><button slot="ar-button" class="dk-arbtn">{{ V.v6.inRoom }}</button></model-viewer></template>
             <template v-if="V.isImgV"><img class="twist" :class="V.isStoneP ? 'zm' : ''" :key="V.imgKey" :src="V.curImg" :alt="V.curName"></template>
             <button class="rb" @click.stop="V.nextImgV($event)" :aria-label="V.tx.k119"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2E" stroke-width="1.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-            <span class="hint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>{{ V.is3dV ? V.v7.dragHint : (V.has3d || V.hasSpin ? V.v7.turnHint : V.v6.tapTurn) }}</span><template v-if="V.is3dV"><button class="dk-back3d" @click.stop="V.backToPhoto($event)">{{ V.v7.backPhotos }}</button></template><template v-if="V.stoneShown"><span class="dk-shownin">{{ V.v7.shownIn }}</span></template>
+            <span v-if="V.has3d || V.hasSpin" class="hint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>{{ V.is3dV ? V.v7.dragHint : (V.has3d || V.hasSpin ? V.v7.turnHint : V.v6.tapTurn) }}</span><template v-if="V.is3dV"><button class="dk-back3d" @click.stop="V.backToPhoto($event)">{{ V.v7.backPhotos }}</button></template><template v-if="V.stoneShown"><span class="dk-shownin">{{ V.v7.shownIn }}</span></template>
           </div>
           <div class="dk-row8" style="margin-top:12px">
             <button class="dk-btn outline" style="flex:1" @click="V.tourThis($event)"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>{{ V.tx.k29 }}</button>
@@ -2371,7 +2389,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <div class="gold" style="font-size:14px">{{ V.ratingLine }}</div>
           <div class="dk-price">AED {{ V.priceTxt }}</div>
           <div class="dk-muted">{{ V.instLine }}</div>
-          <button class="dk-link" @click="V.openBnpl($event)">{{ V.fromMonthly }}</button>
+          <button v-if="V.priced" class="dk-link" @click="V.openBnpl($event)">{{ V.fromMonthly }}</button>
           <template v-if="V.cur.stone">
             <div class="dk-optrow"><span><b>{{ V.t.stone }}:</b> {{ V.curStoneName }}</span><button class="dk-link" @click="V.goSamples($event)">{{ V.tx.k30 }}</button></div>
             <div class="dk-stones">
@@ -2385,15 +2403,15 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <div class="dk-chips"><template v-for="(z, z__i) in V.sizeOpts" :key="z__i"><button @click="z.pick($event)" :class="z.bg==='#0E1B2E' ? 'on' : ''">{{ z.label }}</button></template></div>
           <div class="dk-panel tight">
             <template v-for="(a, a__i) in V.addons" :key="a__i">
-              <button class="dk-addon" @click="a.toggle($event)"><span class="box" :style="`background:${a.bg}`">{{ a.mark }}</span><span style="flex:1"><b>{{ a.label }}</b><br><span class="dk-muted">{{ a.desc }}</span></span><b>+{{ a.priceTxt }}</b></button>
+              <button class="dk-addon" @click="a.toggle($event)"><span class="box" :style="`background:${a.bg}`">{{ a.mark }}</span><span style="flex:1"><b>{{ a.label }}</b><br><span class="dk-muted">{{ a.desc }}</span></span><b>AED {{ a.priceTxt }}</b></button>
             </template>
           </div>
           <div class="dk-row8" style="margin-top:16px">
             <a href="https://wa.me/" :aria-label="V.tx.k130" class="dk-wa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg></a>
-            <button class="dk-btn dark big" style="flex:1" @click="V.addToBag($event)">{{ V.t.add }} · AED {{ V.lineTxt }}</button>
+            <button class="dk-btn dark big" style="flex:1" @click="V.addToBag($event)">{{ V.t.add }}<template v-if="V.priced"> · AED {{ V.lineTxt }}</template></button>
           </div>
           <div class="dk-panel">
-            <div><b>{{ V.t.made }}</b> · {{ V.curLead }}</div>
+            <div><b>{{ V.madeTxt }}</b> · {{ V.curLead }}</div>
             <div class="dk-steps5">
               <span><i class="on"></i>{{ V.tx.k31 }}</span><span><i></i>{{ V.tx.k32 }}</span><span><i></i>{{ V.tx.k33 }}</span><span><i></i>{{ V.tx.k34 }}</span><span><i></i>{{ V.tx.k35 }}</span>
             </div>
@@ -2414,7 +2432,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <div class="dk-grid4 cards">
         <template v-for="(p, p__i) in V.related" :key="p__i">
           <button class="dk-pc" @click="p.open($event)">
-            <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
+            <span class="im" :class="[p.cut ? 'cut' : '', p.std ? 'std' : '']"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
             <span class="nm">{{ p.name }}</span>
             <template v-if="p.desc && !p.insp"><span class="ds">{{ p.desc }}</span></template>
             <template v-if="p.insp"><span class="ins">{{ p.insp }}</span></template>
@@ -2441,7 +2459,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <div class="dk-grid4 cards">
         <template v-for="(p, p__i) in V.results" :key="p__i">
           <button class="dk-pc" @click="p.open($event)">
-            <span class="im" :class="p.cut ? 'cut' : ''"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
+            <span class="im" :class="[p.cut ? 'cut' : '', p.std ? 'std' : '']"><img class="a" :src="p.img" :alt="p.name" loading="lazy"><img class="b" :src="p.img2 || p.img" alt="" loading="lazy"><template v-if="p.badge"><i>{{ p.badge }}</i></template></span>
             <span class="nm">{{ p.name }}</span>
             <template v-if="p.desc && !p.insp"><span class="ds">{{ p.desc }}</span></template>
             <template v-if="p.insp"><span class="ins">{{ p.insp }}</span></template>
@@ -2470,7 +2488,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
               <div class="dk-panel dk-bagrow"><img :src="b.img" alt=""><div style="flex:1"><b>{{ b.name }}</b><br>{{ b.opt }}<br><span class="dk-muted">{{ b.lead }}</span></div><div style="text-align:end"><b>AED {{ b.priceTxt }}</b><br><button class="dk-link" @click="b.remove($event)">{{ V.tx.k46 }}</button></div></div>
             </template>
             <template v-if="V.showSealUpsell">
-              <button class="dk-upsell" @click="V.addSealKit($event)"><img :src="V.sealImg" alt=""><span style="flex:1"><b>{{ V.tx.k47 }}</b><br>{{ V.tx.k48 }}</span><b class="gold">{{ V.tx.k49 }}</b></button>
+              <button class="dk-upsell" @click="V.addSealKit($event)"><img :src="V.sealImg" alt=""><span style="flex:1"><b>{{ V.tx.k47 }}</b><br>{{ V.noAmt(V.tx.k48) }}</span><b class="gold">{{ V.tx.k49 }}</b></button>
             </template>
           </div>
           <aside class="dk-panel dk-summary">
@@ -2479,10 +2497,10 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
             <div class="ln"><span>{{ V.tx.k52 }}</span><span>{{ V.deliveryTxt }}</span></div>
             <div class="ln tot"><b>{{ V.tx.k53 }}</b><b>AED {{ V.totalTxt }}</b></div>
             <div class="gold" style="font-weight:700;font-size:13px">{{ V.earnLine }}</div>
-            <button class="dk-btn dark big" style="width:100%;margin-top:14px" @click="V.goCheckout($event)">{{ V.ck.Checkout }} · AED {{ V.totalTxt }}</button>
+            <button class="dk-btn dark big" style="width:100%;margin-top:14px" @click="V.goCheckout($event)">{{ V.ck.Checkout }}<template v-if="V.priced"> · AED {{ V.totalTxt }}</template></button>
             <div class="dk-muted" style="text-align:center;font-weight:700;margin:10px 0 6px">{{ V.ck.Expresscheckout }}</div>
             <div class="dk-row8"><button class="dk-btn black" style="flex:1" @click="V.goExpress($event)"> Pay</button><button class="dk-btn outline" style="flex:1" @click="V.goCheckout($event)">G Pay</button></div>
-            <button class="dk-link" style="width:100%;margin-top:8px" @click="V.openBnplBag($event)">{{ V.bagMonthly }}</button>
+            <button v-if="V.priced" class="dk-link" style="width:100%;margin-top:8px" @click="V.openBnplBag($event)">{{ V.bagMonthly }}</button>
             <div class="dk-muted" style="margin-top:8px">{{ V.tx.k55 }}</div>
           </aside>
         </div>
@@ -2676,7 +2694,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
   </template><template v-if="V.isSamples">
     <div style="padding: 16px 14px">
       <div class="serif" style="font-size: 25px; color: #0E1B2E">{{ V.tx.k14 }}</div>
-      <div style="font-size: 13px; color: #4f5664">{{ V.tx.k75 }}</div>
+      <div style="font-size: 13px; color: #4f5664">{{ V.noAmt(V.tx.k75) }}</div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px">
         <template v-for="(s, s__i) in V.sampleOpts" :key="s__i">
           <button @click="s.toggle($event)" :style="`background: #fff; border: 2px solid ${s.border}; border-radius: 14px; padding: 0; overflow: hidden; text-align: start; color: #1d2533; position: relative`">
@@ -2714,7 +2732,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <div class="serif" style="font-size: 25px; color: #0E1B2E; line-height: 1.2">{{ V.tx.k81 }}</div>
       <div style="margin-top: 12px; background: #fff; border-radius: 14px; padding: 12px; font-size: 13px">
         <div style="font-size: 11px; color: #5d6573; font-weight: 700">{{ V.tx.k82 }}</div>
-        <div style="background: #EEE6D6; border-radius: 12px 12px 4px 12px; padding: 9px 11px; margin: 8px 0 8px 40px">{{ V.tx.k83 }}</div>
+        <div style="background: #EEE6D6; border-radius: 12px 12px 4px 12px; padding: 9px 11px; margin: 8px 0 8px 40px">{{ V.noPriceAsk }}</div>
         <div style="background: #0E1B2E; color: #fff; border-radius: 12px 12px 12px 4px; padding: 10px 11px; margin-right: 30px">{{ V.agentReply }}</div>
         <div style="display: flex; gap: 8px; margin-top: 10px">
           <button @click="V.agentOrder($event)" style="flex: 1; height: 42px; border: 0; border-radius: 10px; background: #1f7a45; color: #fff; font-weight: 800">{{ V.tx.k84 }}</button>
@@ -3008,6 +3026,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="preview/app.js?v=57eb3795cf"></script>
+<script src="preview/app.js?v=e42ac15066"></script>
 </body>
 </html>
