@@ -1162,7 +1162,7 @@ const Component = class Component extends DCLogic {
       })(),
       nav9: (() => {
         const typesFor = (id) => typesOf(id).map((k) => ({ name: L(NAV.types[k].l), n: byType(k).length, img: NAV.types[k].img, go: goCat(id, NAV.types[k].l) }));
-        const open = S.mega || S.menuOpen || S.screen === 'shop' || !!hits.length;
+        const open = S.mega || S.menuOpen || S.screen === 'shop' || S.screen === 'home' || !!hits.length;
         const grp = (c, id) => { const ts = open ? typesFor(id) : []; return { id, name: L(c.name), img: c.img, fit: c.cut ? 'contain' : 'cover', go: goCat(id), types: ts, mto: open ? mtoIn(id).map(mtoCard) : [], n: ts.reduce((a, t) => a + t.n, 0), count: L('{0} designs', ts.reduce((a, t) => a + t.n, 0)), open: S.mOpen === id, toggle: () => set({ mOpen: S.mOpen === id ? '' : id }) }; };
         const isCol = S.screen === 'cat' || (S.screen === 'feed' && (S.feedSrc || 'cat') === 'cat');
         const sec = !isCol ? '' : (S.cat === 'icons' ? 'i' : (catStone ? 's' : (S.cat.slice(0, 2) === 'r:' ? 'r' : 'p')));
