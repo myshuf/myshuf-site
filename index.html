@@ -45,8 +45,12 @@ img[src*="rm_bathroom"]{object-position:78% 50%}[dir=rtl] img[src*="rm_bathroom"
 /* Still to be sourced (Peter, 25 Dec 2026) */
 .dk-pc.ns,.dk-pc.ns *{cursor:default!important}.dk-pc.ns .nm{color:#6b6252}.dk-pc.ns .im i{background:#fff;color:#8A6630;border:1px dashed #b9ab8f}.dk-pc.ns:hover .im img{transform:none!important}
 .srcline{font-size:15px;color:#8A6630;font-weight:700;margin:0 0 18px}.srcline.ph{font-size:13.5px;margin:0;padding:0 14px 10px}.srcline.in{margin:0;font-size:14px;white-space:nowrap}
-.dk-reelname small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}.dk-tourtabs{margin:6px 0 4px}
-.dk-tstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0 20px}.dk-tstrip button{padding:0;border:2px solid transparent;aspect-ratio:1/1;overflow:hidden;background:#eee}.dk-tstrip button.on{border-color:var(--gold)}.dk-tstrip img{width:100%;height:100%;object-fit:cover;display:block}
+.dk-reelname small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}.dk-tour .dk-tourgrid{grid-template-columns:min(max(300px,calc(100vh - 212px)),60vw) minmax(0,1fr);gap:40px;margin-top:14px}
+.dk-tour .dk-tourstage{max-height:none}.dk-tour .dk-tourstage .kb2{animation:none}.dk-tour .dk-tourside{max-width:640px}.dk-tour .dk-tourside h1{font-size:40px;margin:2px 0 10px}
+.dk-trooms{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.dk-tour .dk-trooms button{height:30px;padding:0 11px!important;border:1px solid #d9d3c8!important;font-size:12.5px;color:#444;background:#fff}.dk-tour .dk-trooms button:hover{border-color:var(--gold)!important}.dk-tour .dk-trooms button.on{background:#1c1a17;border-color:#1c1a17!important;color:#fff}
+.dk-tour .dk-tlabel{margin:14px 0 2px;padding-top:12px}.dk-tour .dk-ttotal{margin:12px 0 10px}
+@media (max-width:1000px){.dk-tour .dk-tourgrid{grid-template-columns:1fr}.dk-tour .dk-tourstage{width:min(100%,max(300px,calc(100vh - 212px)))}.dk-tour .dk-tourside{max-width:none}}
+.dk-tstrip{display:grid;grid-template-columns:repeat(5,minmax(0,92px));gap:8px;margin:0 0 14px}.dk-tstrip button{padding:0;border:2px solid transparent;aspect-ratio:1/1;overflow:hidden;background:#eee}.dk-tstrip button.on{border-color:var(--gold)}.dk-tstrip img{width:100%;height:100%;object-fit:cover;display:block}
 .nst{display:block;font-style:normal;font-size:12px;color:#8A6630}
 </style>
 
@@ -750,7 +754,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 .dk-navrow{gap:clamp(12px,1.9vw,34px)!important}
 @media (max-width:1180px){.dk-navrow{flex-wrap:nowrap!important;gap:13px!important}.dk-nav button{letter-spacing:0!important;text-transform:none;font-size:12.5px!important}.dk-nav .chev{display:none}.dk-cts{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
-<script>(function(){try{fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\w{10}$/.test(t)&&t!=="19f1a6fff2"&&sessionStorage.msv!==t){sessionStorage.msv=t;var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u)}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){try{fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\w{10}$/.test(t)&&t!=="b7851089de"&&sessionStorage.msv!==t){sessionStorage.msv=t;var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u)}}).catch(function(){})}catch(e){}})()</script>
 </head>
 <body>
 <div id="app"></div>
@@ -2096,8 +2100,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
   <!-- TOUR (desktop) -->
   <template v-if="V.isTour">
     <div class="dk-wrap dk-tour">
-      <div class="dk-crumb"><button @click="V.goHome($event)">{{ V.t.tHome }}</button> / <b>{{ V.t.tourRooms }}</b></div>
-      <div class="dk-tabs left dk-tourtabs"><button v-for="t in V.dkTour.tabs" :key="t.name" @click="t.go($event)" :class="t.on ? 'on' : ''">{{ t.name }}</button></div>
       <div class="dk-tourgrid">
         <div class="dk-tourstage">
           <img :key="V.dkTour.img" class="kb2" :src="V.dkTour.img" :alt="V.dkTour.name">
@@ -2120,8 +2122,8 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <span class="dk-thint">{{ V.v7.tapNum }}</span>
         </div>
         <aside class="dk-tourside">
-          <div class="dk-eyebrow">{{ V.dkTour.counter }}</div>
           <h1 class="serif">{{ V.dkTour.name }}</h1>
+          <div class="dk-trooms"><button v-for="t in V.dkTour.tabs" :key="t.name" @click="t.go($event)" :class="t.on ? 'on' : ''">{{ t.name }}</button></div>
           <div class="dk-tstrip"><button v-for="r in V.dkTour.rooms.filter((x) => x.same)" :key="r.img" @click="r.open($event)" :class="r.on ? 'on' : ''" :aria-label="r.name + ' ' + r.n"><img :src="r.img" alt="" loading="lazy"></button></div>
           <div class="dk-tlabel">{{ V.dkTour.shopLbl }}</div>
           <template v-for="(h, h__i) in V.dkTour.spots" :key="h__i">
@@ -2139,9 +2141,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
             <button class="dk-btn outline" style="flex:1" @click="V.shareTour($event)">{{ V.tx.k97 }}</button>
           </div>
         </aside>
-      </div>
-      <div class="dk-troomstrip">
-        <template v-for="(r, r__i) in V.dkTour.rooms" :key="r__i"><button :class="r.on ? 'on' : ''" @click="r.open($event)"><img :src="r.img" alt=""><span>{{ r.name }}</span></button></template>
       </div>
     </div>
   </template>
@@ -2763,6 +2762,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=19f1a6fff2"></script>
+<script src="app.js?v=b7851089de"></script>
 </body>
 </html>
