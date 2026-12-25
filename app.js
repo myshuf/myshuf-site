@@ -1582,17 +1582,13 @@ const app=createApp({template:'<template v-if="D">'+dsk+'</template><template v-
   const mgClick=(k)=>{clearTimeout(mgT);comp.state.mega=comp.state.mega===k?'':k;};
   addEventListener('keydown',(e)=>{if(e.key==='Escape')comp.state.mega='';});
   const dkCloseViewer=(e)=>{const v=V.value;if(v.isTour)v.closeTour(e);else if(v.isAr)v.closeAr(e);else v.goBack(e);};
-  const hs=ref(0);let ht=null;
-  const heroGo=(d)=>{hs.value=(hs.value+d+2)%2;sched();};
-  const sched=()=>{clearTimeout(ht);ht=setTimeout(()=>{if(V.value.isHome&&D.value&&!document.hidden)heroGo(1);else sched();},hs.value===0?17000:7000);};
-  sched();
   const pg=reactive({});
   const stp=(el)=>{if(!el||el.id!=='dkfeed')return el?el.clientWidth:1;const c=el.children[0];if(!c)return el.clientWidth;return c.offsetWidth+(parseFloat(getComputedStyle(el).columnGap)||0);};const slide=(id,d)=>{const el=document.getElementById(id);if(!el)return;const dir=getComputedStyle(el).direction==='rtl'?-1:1;if(id==='dkfeed'){const st=stp(el);const n=el.children.length;const i=Math.max(0,Math.min(n-1,Math.round(Math.abs(el.scrollLeft)/st)+d));el.scrollTo({left:dir*i*st,behavior:'smooth'});return;}el.scrollBy({left:d*dir*el.clientWidth,behavior:'smooth'});};
   const car=reactive({});const carUp=(el)=>{const sl=Math.abs(el.scrollLeft),mx=Math.max(1,el.scrollWidth-el.clientWidth);const w=Math.min(100,el.clientWidth/el.scrollWidth*100);car[el.id]={s:sl<4,e:sl>=mx-4,w:w,x:(100-w)*Math.min(1,sl/mx)};};
   setTimeout(()=>document.querySelectorAll('.dk-track').forEach(carUp),800);addEventListener('resize',()=>document.querySelectorAll('.dk-track').forEach(carUp));
   const onTrack=(e)=>{const el=e.target;carUp(el);const n=Math.max(1,Math.ceil(el.scrollWidth/el.clientWidth-0.05));const mx=el.scrollWidth-el.clientWidth;const sl=Math.abs(el.scrollLeft);const i=sl>=mx-4?n:Math.min(n,Math.round(sl/el.clientWidth)+1);pg[el.id]=i+' / '+n;};
   const dkSearchGo=()=>{if(!V.value.isSearch)V.value.goSearch();};
-  watch(()=>[comp.state.screen,D.value,hs.value],playVids);
+  watch(()=>[comp.state.screen,D.value],playVids);
   let fiT=null;
   /* hover magnifier on stone product photos (laptop) */
   document.addEventListener('mousemove',(e)=>{const im=e.target.closest&&e.target.closest('.dk-mainimg img.zm');if(!im)return;const r=im.getBoundingClientRect();im.classList.add('hz');im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%';im.style.transform='scale(2.3)';},{passive:true});
@@ -1648,6 +1644,6 @@ fa:{nosup:'این گوشی یا مرورگر از واقعیت افزوده پش
   const arHash=()=>{const m=/^#ar=([a-z0-9]+)\.([a-z]+)/.exec(location.hash||'');if(m&&window.myshufOpen){history.replaceState(null,'',location.pathname);window.myshufOpen(m[1],m[2]);}};
   setTimeout(arHash,300);
 
-  return {car,ar,arT,arSize,arClose,arLoaded,arStatus,arGo,arLaunch,arTurn,arProg,arWa,arAdd,arDemo,V,D,S,dkSearch,dkSearchFocus,mgIn,mgOut,mgClick,dkCloseViewer,hs,heroGo,pg,slide,onTrack,dkSearchGo};}});
+  return {car,ar,arT,arSize,arClose,arLoaded,arStatus,arGo,arLaunch,arTurn,arProg,arWa,arAdd,arDemo,V,D,S,dkSearch,dkSearchFocus,mgIn,mgOut,mgClick,dkCloseViewer,pg,slide,onTrack,dkSearchGo};}});
 app.config.compilerOptions.isCustomElement=(t)=>t==='my-spin'||t==='model-viewer';
 app.mount('#app');playVids();

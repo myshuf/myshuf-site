@@ -754,7 +754,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 .dk-navrow{gap:clamp(12px,1.9vw,34px)!important}
 @media (max-width:1180px){.dk-navrow{flex-wrap:nowrap!important;gap:13px!important}.dk-nav button{letter-spacing:0!important;text-transform:none;font-size:12.5px!important}.dk-nav .chev{display:none}.dk-cts{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
-<script>(function(){try{fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\w{10}$/.test(t)&&t!=="b7851089de"&&sessionStorage.msv!==t){sessionStorage.msv=t;var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u)}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){try{fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\w{10}$/.test(t)&&t!=="62feb50b6f"&&sessionStorage.msv!==t){sessionStorage.msv=t;var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u)}}).catch(function(){})}catch(e){}})()</script>
 </head>
 <body>
 <div id="app"></div>
@@ -1891,18 +1891,12 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
   <!-- HOME -->
   <template v-if="V.isHome">
     <section class="dk-hero">
-      <div class="dk-slide" :class="hs===0 ? 'on' : ''">
+      <div class="dk-slide on">
         <video data-auto="1" preload="auto" src="video/hero.mp4?v=998eab4b" poster="video/hero-poster.jpg?v=998eab4b" autoplay muted loop playsinline aria-hidden="true"></video>
         <div class="cap"><div class="dk-wrap"><div class="serif dk-h1">{{ V.tx.k0 }}</div>
           <div class="dk-row8"><button class="dk-btn light" @click="V.goShop($event)">{{ V.v6.shopColl }}</button><button class="dk-btn ghost" @click="V.openTour0($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>{{ V.t.tourCta }}</button></div></div></div>
       </div>
-      <div class="dk-slide" :class="hs===1 ? 'on' : ''">
-        <img class="kb" :src="V.heroImg" :alt="V.tx.k116">
-        <div class="cap"><div class="dk-wrap"><div class="serif dk-h1">{{ V.tx.k0 }}</div>
-          <div class="dk-row8"><button class="dk-btn light" @click="V.goShop($event)">{{ V.t.shopAll }}</button></div></div></div>
-      </div>
     </section>
-    <div class="dk-pager"><button @click="heroGo(-1)" :aria-label="V.v6.prev">⟵</button><span>{{ hs+1 }} / 2</span><button @click="heroGo(1)" :aria-label="V.v6.next">⟶</button></div>
 
     <div class="dk-wrap">
       <h2 class="serif dk-title">{{ V.tx.k25 }}</h2>
@@ -2762,6 +2756,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=b7851089de"></script>
+<script src="app.js?v=62feb50b6f"></script>
 </body>
 </html>
