@@ -33,6 +33,9 @@ a{color:#0E1B2E;text-decoration:none}a:hover{color:#8A6630}
 @media (prefers-reduced-motion: reduce){.mx .pan,.mx .prog,.mx .pulse,.mx .marq,.mx .kb,.mx .scan{animation:none}}
 .dk-grid4.feats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dk-ct{align-self:start}
+.dk-cattile.room::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,18,26,.72),rgba(14,18,26,.3) 34%,transparent 58%)}
+.dk-cattile.room .serif,.dk-cattile.room small{z-index:1}
+img[src*="rm_bathroom"]{object-position:78% 50%}[dir=rtl] img[src*="rm_bathroom"]{scale:-1 1}
 .wa-off,.soc span{cursor:default}
 .soc{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px}.soc.mid{justify-content:center;padding:22px 12px 4px}.soc.dark{padding:20px 0 0}
 .soc a,.soc span{width:40px;height:40px;border-radius:50%;border:1px solid #cdbf9f;color:#0E1B2E;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
@@ -740,7 +743,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 .dk-navrow{gap:clamp(12px,1.9vw,34px)!important}
 @media (max-width:1180px){.dk-navrow{flex-wrap:nowrap!important;gap:13px!important}.dk-nav button{letter-spacing:0!important;text-transform:none;font-size:12.5px!important}.dk-nav .chev{display:none}.dk-cts{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
-<script>(function(){try{fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\w{10}$/.test(t)&&t!=="30bbfc27db"&&sessionStorage.msv!==t){sessionStorage.msv=t;var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u)}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){try{fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\w{10}$/.test(t)&&t!=="3a1eb50d37"&&sessionStorage.msv!==t){sessionStorage.msv=t;var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u)}}).catch(function(){})}catch(e){}})()</script>
 </head>
 <body>
 <div id="app"></div>
@@ -2747,6 +2750,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=30bbfc27db"></script>
+<script src="app.js?v=3a1eb50d37"></script>
 </body>
 </html>
