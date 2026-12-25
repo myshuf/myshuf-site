@@ -42,6 +42,10 @@ img[src*="rm_bathroom"]{object-position:78% 50%}[dir=rtl] img[src*="rm_bathroom"
 .soc a,.soc span{width:40px;height:40px;border-radius:50%;border:1px solid #cdbf9f;color:#0E1B2E;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .soc.mid{gap:6px}.soc.mid a,.soc.mid span{width:36px;height:36px}
 .soc.dark a,.soc.dark span{border-color:#5d5648;color:#EEE6D6}.soc a:hover{color:#A98B5B;border-color:#A98B5B}
+/* Still to be sourced (Peter, 25 Dec 2026) */
+.dk-pc.ns,.dk-pc.ns *{cursor:default!important}.dk-pc.ns .nm{color:#6b6252}.dk-pc.ns .im i{background:#fff;color:#8A6630;border:1px dashed #b9ab8f}.dk-pc.ns:hover .im img{transform:none!important}
+.srcline{font-size:15px;color:#8A6630;font-weight:700;margin:0 0 18px}.srcline.ph{font-size:13.5px;margin:0;padding:0 14px 10px}.srcline.in{margin:0;font-size:14px;white-space:nowrap}
+.nst{display:block;font-style:normal;font-size:12px;color:#8A6630}
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
@@ -744,7 +748,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 .dk-navrow{gap:clamp(12px,1.9vw,34px)!important}
 @media (max-width:1180px){.dk-navrow{flex-wrap:nowrap!important;gap:13px!important}.dk-nav button{letter-spacing:0!important;text-transform:none;font-size:12.5px!important}.dk-nav .chev{display:none}.dk-cts{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
-<script>(function(){try{fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\w{10}$/.test(t)&&t!=="2f56cd6c14"&&sessionStorage.msv!==t){sessionStorage.msv=t;var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u)}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){try{fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(/^\w{10}$/.test(t)&&t!=="bad94d3674"&&sessionStorage.msv!==t){sessionStorage.msv=t;var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u)}}).catch(function(){})}catch(e){}})()</script>
 </head>
 <body>
 <div id="app"></div>
@@ -798,7 +802,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
     <div class="serif" style="padding: 22px 12px 8px; font-size: 22px; color: #0E1B2E">{{ V.tx.k25 }}</div>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 12px"><button v-for="r in V.nav9.rooms" :key="r.id" @click="r.go($event)" style="height: 122px; border: 0; padding: 0; border-radius: 12px; overflow: hidden; position: relative; background: #fff"><img :src="r.img" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 11px 9px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.6)); color: #fff; font-weight: 700; font-size: 15px; text-align: start">{{ r.name }}</span></button></div>
     <div class="serif" style="padding: 22px 12px 0; font-size: 22px; color: #0E1B2E">{{ V.v6.byCat }}</div>
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 12px 0"><button v-for="c in V.cats.slice(0, 15)" :key="c.name" @click="c.go($event)" style="border: 0; padding: 0 0 9px; border-radius: 10px; overflow: hidden; background: #f4f2ef; color: #0E1B2E; text-align: start; display: flex; flex-direction: column"><img :src="c.img" alt="" loading="lazy" style="width: 100%; aspect-ratio: 1; object-fit: cover; display: block"><span style="padding: 3px 8px 0; font-size: 12.5px; font-weight: 700; line-height: 1.25; overflow-wrap: break-word">{{ c.name }}</span></button></div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 12px 0"><button v-for="c in V.cats.slice(0, 15)" :key="c.name" @click="c.go($event)" style="border: 0; padding: 0 0 9px; border-radius: 10px; overflow: hidden; background: #f4f2ef; color: #0E1B2E; text-align: start; display: flex; flex-direction: column"><img :src="c.img" alt="" loading="lazy" style="width: 100%; aspect-ratio: 1; object-fit: cover; display: block"><span style="padding: 3px 8px 0; font-size: 12.5px; font-weight: 700; line-height: 1.25; overflow-wrap: break-word">{{ c.name }}</span><em v-if="c.ns" class="nst" style="padding: 0 8px">{{ c.ns }}</em></button></div>
     <button @click="V.goShop($event)" style="margin: 12px 12px 0; width: calc(100% - 24px); height: 46px; border: 1px solid #0E1B2E; border-radius: 23px; background: none; color: #0E1B2E; font-size: 14px; font-weight: 700">{{ V.nav9.lbl.all }}</button>
 
 
@@ -867,7 +871,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 
     <button @click="V.openArHalo($event)" style="display: block; margin: 12px 12px 0; width: calc(100% - 24px); height: 300px; border: 0; padding: 0; border-radius: 16px; overflow: hidden; position: relative; background: #000">
       <img :src="V.arRoomImg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
-      <img :src="V.arHaloCut" alt="" style="position: absolute; left: 34%; top: 56%; width: 140px">
+      <img :src="V.arHaloCut" alt="" style="position: absolute; left: 22%; top: 60%; width: 200px">
       <span style="position: absolute; left: 36%; top: 50%; background: rgba(14,27,46,.85); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px">{{ V.tx.k3 }}</span>
       <span style="position: absolute; inset: 10px; border: 2px dashed rgba(255,255,255,.7); border-radius: 12px"></span>
       <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 14px; background: linear-gradient(rgba(14,27,46,0), rgba(14,27,46,.85)); display: flex; justify-content: space-between; align-items: flex-end; text-align: start">
@@ -920,7 +924,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
   <!-- SHOP -->
   <template v-if="V.isShop">
     <div class="serif" style="padding: 18px 14px 10px; font-size: 26px; color: #0E1B2E">{{ V.t.shopAll }}</div>
-    <template v-for="d in V.nav9.deps" :key="d.id"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 20px 14px 9px"><span class="serif" style="font-size: 23px; color: #0E1B2E">{{ d.name }}</span><button @click="d.go($event)" style="background: none; border: 0; padding: 6px 0; color: #8A6630; font-size: 13.5px; font-weight: 700">{{ V.nav9.lbl.all }}</button></div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 12px"><button v-for="c in d.types" :key="c.name" @click="c.go($event)" style="border: 0; padding: 0 0 9px; border-radius: 10px; overflow: hidden; background: #f4f2ef; color: #0E1B2E; text-align: start; display: flex; flex-direction: column"><img :src="c.img" alt="" loading="lazy" style="width: 100%; aspect-ratio: 1; object-fit: cover; display: block"><span style="padding: 3px 8px 0; font-size: 12.5px; font-weight: 700; line-height: 1.25; overflow-wrap: break-word">{{ c.name }}</span></button></div></template>
+    <template v-for="d in V.nav9.deps" :key="d.id"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 20px 14px 9px"><span class="serif" style="font-size: 23px; color: #0E1B2E">{{ d.name }}</span><button @click="d.go($event)" style="background: none; border: 0; padding: 6px 0; color: #8A6630; font-size: 13.5px; font-weight: 700">{{ V.nav9.lbl.all }}</button></div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 12px"><button v-for="c in d.types" :key="c.name" @click="c.go($event)" style="border: 0; padding: 0 0 9px; border-radius: 10px; overflow: hidden; background: #f4f2ef; color: #0E1B2E; text-align: start; display: flex; flex-direction: column"><img :src="c.img" alt="" loading="lazy" style="width: 100%; aspect-ratio: 1; object-fit: cover; display: block"><span style="padding: 3px 8px 0; font-size: 12.5px; font-weight: 700; line-height: 1.25; overflow-wrap: break-word">{{ c.name }}</span><em v-if="c.ns" class="nst" style="padding: 0 8px">{{ c.ns }}</em></button></div></template>
     <div style="height: 110px"></div>
   </template>
 
@@ -941,6 +945,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
         <button @click="ch.pick($event)" :style="`flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid ${ch.border}; background: ${ch.bg}; color: ${ch.fg}; font-size: 12.5px; font-weight: 700`">{{ ch.label }}</button>
       </template>
     </div>
+    <template v-if="V.srcTxt"><div class="srcline ph">{{ V.srcTxt }}</div></template>
     <template v-if="V.catSoon">
       <div style="margin: 0 12px; background: #fff; border-radius: 14px; padding: 18px">
         <div class="serif" style="font-size: 22px; color: #0E1B2E">{{ V.tx.k26 }}</div>
@@ -950,14 +955,14 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
     </template>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; padding: 0 12px">
       <template v-for="(p, p__i) in V.catProducts" :key="p__i">
-        <button @click="p.open($event)" style="background: none; border: 0; padding: 0; text-align: start; color: #1d2533">
+        <button :disabled="p.ns" @click="p.open($event)" style="background: none; border: 0; padding: 0; text-align: start; color: #1d2533">
           <span style="display: block; position: relative">
             <img :src="p.img" :alt="p.name" :style="`width: 100%; aspect-ratio: 4 / 5; object-fit: ${p.fit}; border-radius: 12px; display: block; background: ${p.fbg}`">
             <template v-if="p.badge"><span style="position: absolute; left: 7px; top: 7px; background: #F7F2E8; color: #0E1B2E; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 10px">{{ p.badge }}</span></template>
           </span>
           <span style="display: block; font-size: 13px; font-weight: 700; margin-top: 6px; line-height: 1.25">{{ p.name }}</span>
           <template v-if="p.insp"><span style="display: block; font-size: 11.5px; color: #4f5664; line-height: 1.3; margin: 2px 0 2px; font-style: italic">{{ p.insp }}</span></template>
-          <span style="display: block; font-size: 12.5px; font-weight: 700">AED {{ p.priceTxt }}</span>
+          <span v-if="!p.ns" style="display: block; font-size: 12.5px; font-weight: 700">AED {{ p.priceTxt }}</span>
         </button>
       </template>
     </div>
@@ -1474,7 +1479,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
             </template>
             <div :style="`position: absolute; left: 0; right: 0; top: 0; height: 130px; background: ${it.topGrad}; pointer-events: none`"></div>
             <div :style="`position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: ${it.grad}; pointer-events: none`"></div>
-            <div :style="`position: absolute; right: 10px; bottom: 236px; display: flex; flex-direction: column; gap: 14px; align-items: center; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; text-align: center`">
+            <div v-if="!it.ns" :style="`position: absolute; right: 10px; bottom: 236px; display: flex; flex-direction: column; gap: 14px; align-items: center; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; text-align: center`">
               <button @click="it.like($event)" :aria-label="V.ck.Savetowishlist" :style="`background: none; border: 0; padding: 0; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; width: 56px`"><span :style="`display: flex; width: 46px; height: 46px; margin: 0 auto 3px; border-radius: 23px; background: ${it.railBg}; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-items: center; justify-content: center`"><svg width="23" height="23" viewBox="0 0 24 24" :fill="it.heartFill" :stroke="it.heartStroke" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>{{ it.likes }}</button>
               <template v-if="it.has3d"><button @click="it.ar($event)" :style="`background: none; border: 0; padding: 0; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; width: 56px`"><span :style="`display: flex; width: 46px; height: 46px; margin: 0 auto 3px; border-radius: 23px; background: ${it.railBg}; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-items: center; justify-content: center`"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>{{ V.v8.yourRoom }}</button></template>
               <button @click="it.add($event)" :style="`background: none; border: 0; padding: 0; color: ${it.railFg}; font-size: 10.5px; font-weight: 800; width: 56px`"><span :style="`display: flex; width: 46px; height: 46px; margin: 0 auto 3px; border-radius: 23px; background: ${it.railBg}; box-shadow: 0 2px 8px rgba(0,0,0,.12); align-items: center; justify-content: center`"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>{{ V.v8.add }}</button>
@@ -1484,9 +1489,9 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
               <div :style="`font-size: 10.5px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: ${it.eb}`">{{ it.eyebrow }}</div>
               <button @click="it.open($event)" class="serif" :style="`display: block; background: none; border: 0; padding: 0; margin: 3px 0 5px; color: ${it.fg}; font-size: 27px; line-height: 1.08; text-align: start`">{{ it.name }}</button>
               <template v-if="it.insp"><div style="font-size: 12.5px; line-height: 1.35; margin: 0 0 6px; opacity: .92; font-style: italic">{{ it.insp }}</div></template>
-              <div style="font-size: 15px; font-weight: 800">AED {{ it.priceTxt }} <span v-if="V.priced" style="font-weight: 400; font-size: 12px; opacity: .85">· 4 × {{ it.instTxt }}</span></div>
+              <div v-if="!it.ns" style="font-size: 15px; font-weight: 800">AED {{ it.priceTxt }} <span v-if="V.priced" style="font-weight: 400; font-size: 12px; opacity: .85">· 4 × {{ it.instTxt }}</span></div>
             </div>
-            <div style="position: absolute; left: 14px; right: 14px; bottom: 22px; display: flex; gap: 8px">
+            <div v-if="!it.ns" style="position: absolute; left: 14px; right: 14px; bottom: 22px; display: flex; gap: 8px">
               <button @click="it.open($event)" :style="`flex: 1; height: 48px; border: 0; background: ${it.ctaABg}; color: ${it.ctaAFg}; font-size: 12px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase`">{{ V.v8.detail }}</button>
               <button @click="it.add($event)" style="flex: 1; height: 48px; border: 0; background: #A98B5B; color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase">{{ V.v8.addBag }}</button>
             </div>
@@ -1737,7 +1742,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
           <div v-if="d.open" style="padding: 0 14px 10px">
             <button @click="d.go($event)" style="display: flex; justify-content: space-between; width: 100%; background: none; border: 0; padding: 11px 0; font-size: 14px; font-weight: 700; color: #8A6630; text-align: start">{{ V.nav9.lbl.all }}<span>{{ d.n }}</span></button>
             <template v-for="g in d.groups" :key="g.name"><div style="font-size: 12.5px; font-weight: 800; color: #8A6630; padding: 10px 0 4px">{{ g.name }}</div>
-            <button v-for="t in g.types" :key="t.name" @click="t.go($event)" style="display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; padding: 4px 0; min-height: 46px; font-size: 14.5px; color: #1d2533; text-align: start"><img :src="t.img" alt="" loading="lazy" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #f4f2ef"><span style="flex: 1">{{ t.name }}</span><span style="color: #5d6573">{{ t.n }}</span></button></template>
+            <button v-for="t in g.types" :key="t.name" @click="t.go($event)" style="display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; padding: 4px 0; min-height: 46px; font-size: 14.5px; color: #1d2533; text-align: start"><img :src="t.img" alt="" loading="lazy" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #f4f2ef"><span style="flex: 1">{{ t.name }}</span><span style="color: #5d6573; font-size: 12.5px">{{ t.ns || t.n }}</span></button></template>
           </div>
         </div>
         <button @click="V.nav9.icons($event)" style="width: 100%; display: flex; align-items: center; gap: 12px; background: #0E1B2E; border: 0; padding: 9px 14px; text-align: start; color: #fff; font-size: 15px; font-weight: 700"><img :src="V.nav9.iconImg" alt="" style="width: 54px; height: 42px; border-radius: 6px; object-fit: cover">{{ V.nav9.lbl.i }}</button>
@@ -1895,7 +1900,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
       <div class="dk-grid4"><button v-for="r in V.nav9.rooms" :key="r.id" class="dk-cattile room" @click="r.go($event)"><img :src="r.img" alt=""><span class="serif">{{ r.name }}</span><small>{{ r.count }}</small></button></div>
 
       <h2 class="serif dk-title">{{ V.v6.byCat }}</h2>
-      <div class="dk-cts"><button v-for="c in V.cats" :key="c.name" class="dk-ct" @click="c.go($event)"><img :src="c.img" alt="" loading="lazy"><span>{{ c.name }}</span></button></div>
+      <div class="dk-cts"><button v-for="c in V.cats" :key="c.name" class="dk-ct" @click="c.go($event)"><img :src="c.img" alt="" loading="lazy"><span>{{ c.name }}</span><em v-if="c.ns" class="nst">{{ c.ns }}</em></button></div>
 
       <h2 class="serif dk-title">{{ V.v6.newArr }}</h2>
       <div class="dk-car" :class="[car['tr-new'] && car['tr-new'].s ? 'at-s' : '', car['tr-new'] && car['tr-new'].e ? 'at-e' : '']">
@@ -1985,7 +1990,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
   <template v-if="V.isShop">
     <div class="dk-wrap">
       <h1 class="serif dk-title top">{{ V.t.shopAll }}</h1>
-      <template v-for="d in V.nav9.deps" :key="d.id"><div class="dk-rmh"><h2 class="serif">{{ d.name }}</h2><button @click="d.go($event)">{{ V.nav9.lbl.all }} ({{ d.n }})</button></div><div class="dk-cts"><button v-for="c in d.types" :key="c.name" class="dk-ct" @click="c.go($event)"><img :src="c.img" alt="" loading="lazy"><span>{{ c.name }}</span></button></div></template>
+      <template v-for="d in V.nav9.deps" :key="d.id"><div class="dk-rmh"><h2 class="serif">{{ d.name }}</h2><button @click="d.go($event)">{{ V.nav9.lbl.all }} ({{ d.n }})</button></div><div class="dk-cts"><button v-for="c in d.types" :key="c.name" class="dk-ct" @click="c.go($event)"><img :src="c.img" alt="" loading="lazy"><span>{{ c.name }}</span><em v-if="c.ns" class="nst">{{ c.ns }}</em></button></div></template>
     </div>
   </template>
 
@@ -1995,6 +2000,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
     <div class="dk-wrap">
       <div class="dk-crumb"><button @click="V.goHome($event)">{{ V.t.tHome }}</button> / <button @click="V.goShop($event)">{{ V.t.shopAll }}</button> / <b>{{ V.curCatName }}</b></div>
       <div class="dk-tabrow"><div class="dk-tabs left"><template v-for="(ch, ch__i) in V.chips" :key="ch__i"><button @click="ch.pick($event)" :class="ch.on ? 'on' : ''">{{ ch.label }}<span class="dk-chipn">{{ ch.n }}</span></button></template></div><template v-if="!V.catSoon"><div class="dk-viewtog"><button class="" @click="V.feedFromCat($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.showcase }}</button><button class="on" @click="V.feedToGrid($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>{{ V.v8.gridView }}</button></div></template></div>
+      <div v-if="V.srcTxt" class="srcline">{{ V.srcTxt }}</div>
       <template v-if="V.catSoon">
         <div class="dk-panel" style="max-width:640px">
           <div class="serif dk-h2">{{ V.tx.k26 }}</div>
@@ -2022,7 +2028,7 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
     <div class="dk-wrap dk-show">
       <div class="dk-showtop">
         <div><div class="dk-crumb"><button @click="V.goHome($event)">{{ V.t.tHome }}</button> / <button @click="V.feedToGrid($event)">{{ V.feed.title }}</button></div><h1 class="serif">{{ V.feed.title }}</h1><template v-if="V.curCatSub && V.feedSrcCat"><div class="dk-showsub">{{ V.curCatSub }}</div></template></div>
-        <div class="dk-showmeta"><span class="cnt">{{ V.feed.counter }}</span><div class="dk-viewtog"><button class="on" @click="V.feedFromCat($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.showcase }}</button><button class="" @click="V.feedToGrid($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>{{ V.v8.gridView }}</button></div></div>
+        <div class="dk-showmeta"><span v-if="V.srcTxt && V.feedSrcCat" class="srcline in">{{ V.srcTxt }}</span><span class="cnt">{{ V.feed.counter }}</span><div class="dk-viewtog"><button class="on" @click="V.feedFromCat($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>{{ V.v8.showcase }}</button><button class="" @click="V.feedToGrid($event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>{{ V.v8.gridView }}</button></div></div>
       </div>
       <div v-if="V.feedSrcCat && V.chips.length>2" class="dk-tabs left dk-showchips"><button v-for="ch in V.chips" :key="ch.label" @click="ch.pick($event)" :class="ch.on ? 'on' : ''">{{ ch.label }}<span class="dk-chipn">{{ ch.n }}</span></button></div>
       <div class="dk-showwrap">
@@ -2037,13 +2043,13 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
                 <div class="eb">{{ it.eyebrow }}</div>
                 <button class="nm serif" @click="it.open($event)">{{ it.name }}</button>
                 <template v-if="it.insp"><p class="dk-insp">{{ it.insp }}</p></template>
-                <div class="pr">AED {{ it.priceTxt }}</div>
+                <div v-if="!it.ns" class="pr">AED {{ it.priceTxt }}</div>
                 <div class="inst">{{ it.instLine }}</div>
-                <div class="acts">
+                <div v-if="!it.ns" class="acts">
                   <button class="dk-btn gold" @click="it.add($event)">{{ V.v8.addBag }}</button>
                   <button class="dk-btn outline" @click="it.open($event)">{{ V.v8.detail }}</button>
                 </div>
-                <div class="mini">
+                <div v-if="!it.ns" class="mini">
                   <button @click="it.like($event)"><svg width="18" height="18" viewBox="0 0 24 24" :fill="it.heartFill" :stroke="it.heartStroke" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>{{ it.likes }}</button>
                   <button @click="it.share($event)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3"/></svg>{{ V.v8.share }}</button>
                 </div>
@@ -2751,6 +2757,6 @@ model-viewer[ar-status="session-started"] .arx-xr{display:flex;position:absolute
 <script type="module" src="model-viewer.min.js"></script>
 <script src="qrcode.js"></script>
 <script src="vue.global.prod.js"></script>
-<script src="app.js?v=2f56cd6c14"></script>
+<script src="app.js?v=bad94d3674"></script>
 </body>
 </html>
