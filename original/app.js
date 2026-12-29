@@ -87,7 +87,7 @@ let ht;$('#cats').addEventListener('pointerover',e=>{clearTimeout(ht);const b=e.
 $('#cats').addEventListener('keydown',e=>{const k=Object.keys(DEP),b=e.target.closest('[data-dep]');if(!b||!/^Arrow(Left|Right)$/.test(e.key))return;const n=k[(k.indexOf(dep)+((e.key==='ArrowRight')!==rtl()?1:3))%4];pick(n);$('#d-'+n).focus()});
 function counts(){$$('[data-n=s]').forEach(e=>e.textContent=saved.length||'');$$('[data-n=w]').forEach(e=>e.textContent=nWant()||'')}
 const lead=k=>LEAD[k].map(i=>by[i]);
-const card1=(k,p,x,n)=>`<article class="card"${x?' aria-hidden="true"':''}><a href="#/p/${p.i}"${x?' tabindex="-1"':''} draggable="false"><div class="im"><img src="${im(p)}" alt="${x?'':ty(p)}" ${n?'loading="lazy"':''} width="560" height="560" draggable="false"></div><h3>${nm(p)}</h3><p>${ty(p)}</p><p class="ct">${tr(C[k])}</p></a>${x?sv(p).replace('<button','<button tabindex="-1"'):sv(p)}</article>`;
+const card1=(k,p,x,n)=>`<article class="card"${x?' aria-hidden="true"':''}><a href="#/p/${p.i}"${x?' tabindex="-1"':''} draggable="false"><div class="im"><img src="${im(p)}" alt="${x?'':ty(p)}" ${n?'loading="lazy"':''} width="560" height="560" draggable="false"></div><h3>${nm(p)}</h3><p>${ty(p)}</p></a>${x?sv(p).replace('<button','<button tabindex="-1"'):sv(p)}</article>`;
 function home(){
  let n=-1;const row=k=>{n++;const a=lead(k),one=p=>card1(k,p,0,n);
   return `<section class="sec${n?'':' first'}"><div class="sh"><div><h2>${tr(C[k])}</h2><p>${tr(C[k],4)}</p></div><a class="all" href="#/c/${k}">${T('See the Collection','شاهد المجموعة')}</a></div><div class="run" data-len="${a.length}" tabindex="0" role="region" data-k="${k}" aria-label="${tr(C[k])}">${a.map(p=>one(p)).join('')}</div><div class="cap">${n?'':`<span>${T('Some pictures are samples or our own illustrations.','بعض الصور نماذج أو رسومات من إعدادنا.')}</span>`}<button data-step="-1" aria-label="${T('Previous','السابق')}">${ic(rtl()?'r':'l')}</button><button class="pz"></button><button data-step="1" aria-label="${T('Next','التالي')}">${ic(rtl()?'l':'r')}</button></div></section>`};
@@ -175,7 +175,7 @@ const index=()=>{if(idxL===lang)return;idxL=lang;IDX=D.map(p=>({p,n:norm(p.n.joi
 function langBox(){$('#lang').setAttribute('aria-label',T('Language','اللغة'));$('#lang').innerHTML=`<div class="dh"><h2>${T('Language','اللغة')}</h2><button class="x" data-close aria-label="${T('Close','إغلاق')}">${ic('x')}</button></div><div class="ll">${Object.keys(LN).map(k=>`<button data-lang="${k}" lang="${k}" aria-pressed="${k===lang}">${LN[k]}</button>`).join('')}</div>`}
 const FONT={hi:'Noto+Sans+Devanagari',zh:'Noto+Sans+SC'},got={};
 async function setLang(l){
- if(l!=='en'&&l!=='ar'&&!got[l]){try{const r=await fetch('lang/'+l+'.json?v=6');if(!r.ok)throw 0;got[l]=await r.json()}catch(e){toast(T('Could not load this language. Check your connection.','تعذر تحميل اللغة. تحقق من الاتصال.'));return}}
+ if(l!=='en'&&l!=='ar'&&!got[l]){try{const r=await fetch('lang/'+l+'.json?v=7');if(!r.ok)throw 0;got[l]=await r.json()}catch(e){toast(T('Could not load this language. Check your connection.','تعذر تحميل اللغة. تحقق من الاتصال.'));return}}
  if(FONT[l]&&!$('#f-'+l))document.head.insertAdjacentHTML('beforeend',`<link id="f-${l}" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${FONT[l]}:wght@400;500;600&display=swap">`);
  X=got[l]||{};lang=l;store.set('lang',l);
 }
