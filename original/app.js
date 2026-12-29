@@ -177,7 +177,7 @@ const index=()=>{if(idxL===lang)return;idxL=lang;IDX=D.map(p=>({p,n:norm(p.n.joi
 function langBox(){$('#lang').setAttribute('aria-label',T('Language','اللغة'));$('#lang').innerHTML=`<div class="dh"><h2>${T('Language','اللغة')}</h2><button class="x" data-close aria-label="${T('Close','إغلاق')}">${ic('x')}</button></div><div class="ll">${Object.keys(LN).map(k=>`<button data-lang="${k}" lang="${k}" aria-pressed="${k===lang}">${LN[k]}</button>`).join('')}</div>`}
 const FONT={hi:'Noto+Sans+Devanagari',zh:'Noto+Sans+SC'},got={};
 async function setLang(l){
- if(l!=='en'&&l!=='ar'&&!got[l]){try{const r=await fetch('lang/'+l+'.json?v=8');if(!r.ok)throw 0;got[l]=await r.json()}catch(e){toast(T('Could not load this language. Check your connection.','تعذر تحميل اللغة. تحقق من الاتصال.'));return}}
+ if(l!=='en'&&l!=='ar'&&!got[l]){try{const r=await fetch('lang/'+l+'.json?v=9');if(!r.ok)throw 0;got[l]=await r.json()}catch(e){toast(T('Could not load this language. Check your connection.','تعذر تحميل اللغة. تحقق من الاتصال.'));return}}
  if(FONT[l]&&!$('#f-'+l))document.head.insertAdjacentHTML('beforeend',`<link id="f-${l}" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${FONT[l]}:wght@400;500;600&display=swap">`);
  X=got[l]||{};lang=l;store.set('lang',l);
 }
