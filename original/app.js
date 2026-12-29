@@ -23,6 +23,7 @@ av:['Audio, Video & Gaming','الصوت والصورة والألعاب','Audio 
 gadgets:['Wearables & Gadgets','الأجهزة القابلة للارتداء','Wearables & Gadgets','أجهزة ذكية','Smart rings, health bands and satellite phones.','خواتم ذكية وأساور صحية وهواتف فضائية.','oura'],
 smarthome:['Cleaning & Smart Home','التنظيف والمنزل الذكي','Smart Home','تنظيف ومنزل ذكي','Robot vacuums, smart locks, cameras and laundry.','مكانس روبوتية وأقفال ذكية وكاميرات وغسالات.','u-tec'],
 robotics:['Robotics','الروبوتات','Robotics','روبوتات','Robots that clean, mow, keep watch and keep company.','روبوتات تنظّف وتقص العشب وتراقب المنزل وترافقك.','robodog'],
+print3d:['3D Printing','الطباعة ثلاثية الأبعاد','3D Printing','طباعة ثلاثية الأبعاد','Multi-color, large and child-friendly printers.','طابعات متعددة الألوان وكبيرة وأخرى مناسبة للأطفال.','bambu-a2l'],
 toys:['Heirloom Toys','ألعاب تُورَّث','Heirloom Toys','ألعاب تُورَّث','Wooden, painted and built to be handed down.','ألعاب خشبية وملوّنة صُنعت لتُورَّث.','toy-car'],
 gifts:['The Gifting Suite','جناح الهدايا','The Gifting Suite','جناح الهدايا','Presents people remember, chosen from every collection.','هدايا لا تُنسى، مختارة من كل المجموعات.','hermes']};
 const OR={'United States':'الولايات المتحدة',China:'الصين',India:'الهند',Italy:'إيطاليا',UAE:'الإمارات','Saudi Arabia':'السعودية',France:'فرنسا',Switzerland:'سويسرا','United Kingdom':'المملكة المتحدة',Japan:'اليابان',Germany:'ألمانيا',Australia:'أستراليا',Spain:'إسبانيا','South Korea':'كوريا الجنوبية',Denmark:'الدنمارك',Taiwan:'تايوان',Sweden:'السويد',Poland:'بولندا',Kuwait:'الكويت','Hong Kong':'هونغ كونغ',Ukraine:'أوكرانيا',Turkey:'تركيا',Thailand:'تايلاند','Sri Lanka':'سريلانكا','South Africa':'جنوب أفريقيا',Singapore:'سنغافورة',Qatar:'قطر',Philippines:'الفلبين',Pakistan:'باكستان',Oman:'عُمان',Norway:'النرويج',Netherlands:'هولندا',Malaysia:'ماليزيا',Lebanon:'لبنان',Israel:'إسرائيل',Indonesia:'إندونيسيا',Ghana:'غانا',Finland:'فنلندا',Canada:'كندا',Belgium:'بلجيكا',Bahrain:'البحرين',Austria:'النمسا'};
@@ -36,7 +37,7 @@ const sv=p=>`<button class="sv" data-save="${p.i}" aria-pressed="${saved.include
 const card=p=>`<article class="card"><a href="#/p/${p.i}"><div class="im"><img src="${im(p)}" alt="${ty(p)}" loading="lazy" width="560" height="560"></div><h3>${nm(p)}</h3><p>${sub(p)}</p></a>${sv(p)}</article>`;
 const rail=a=>`<div class="rail" tabindex="0">${a.map(card).join('')}</div>`;
 /* what each category opens with */
-const DEP={style:['Style','أناقة',['watches','apparel','beauty','gifts']],home:['Home','المنزل',['furniture','stone','rugs','kitchen','smarthome']],active:['Active Life','حياة نشطة',['outdoors','grills','marine','emobility','fitness']],play:['Tech & Play','تقنية ولعب',['av','gadgets','robotics','toys']]};
+const DEP={style:['Style','أناقة',['watches','apparel','beauty','gifts']],home:['Home','المنزل',['furniture','stone','rugs','kitchen','smarthome']],active:['Active Life','حياة نشطة',['outdoors','grills','marine','emobility','fitness']],play:['Tech & Play','تقنية ولعب',['av','gadgets','robotics','print3d','toys']]};
 let dep='active';
 const LEAD=Object.fromEntries(Object.entries({
 watches:'chaumet hublot cartier graff audemars-piguet mouawad jaeger-lecoultre al-fardan',
@@ -55,6 +56,7 @@ av:'infiniarc rega xgimi omp gleim valve devialet insta360 pxn trak-racer',
 gadgets:'oura whoop inmarsat remarkable fossil beurer blackview',
 smarthome:'ecovacs vacdock u-tec shark hikvision comac zkteco fmart',
 robotics:'robodog humanoid vacdock deskbot smartpool patrol mower fluffy ecovacs litter',
+print3d:'bambu-a2l snapmaker-u1 creality-k2-plus anycubic-kobra-x aoseed-x-maker-joy',
 toys:'toy-car toy-horse toy-kitchen toy-railway toy-piano toy-rainbow toy-house toy-tent toy-bike',
 gifts:'cartier rega amouage oura montblanc hermes toy-horse mouawad rimowa remarkable'}).map(([k,v])=>[k,v.split(' ').filter(i=>by[i]&&by[i].c.includes(k))]));
 const DULL=new Set(['officechair','desk','storage','mattress']);
@@ -93,7 +95,7 @@ function home(){
   return `<section class="sec${n?'':' first'}"><div class="sh"><div><h2>${tr(C[k])}</h2><p>${tr(C[k],4)}</p></div><a class="all" href="#/c/${k}">${T('See the Collection','شاهد المجموعة')}</a></div><div class="run" data-len="${a.length}" tabindex="0" role="region" data-k="${k}" aria-label="${tr(C[k])}">${a.map(p=>one(p)).join('')}</div><div class="cap">${n?'':`<span>${T('Some pictures are samples or our own illustrations.','بعض الصور نماذج أو رسومات من إعدادنا.')}</span>`}<button data-step="-1" aria-label="${T('Previous','السابق')}">${ic(rtl()?'r':'l')}</button><button class="pz"></button><button data-step="1" aria-label="${T('Next','التالي')}">${ic(rtl()?'l':'r')}</button></div></section>`};
  $('#main').innerHTML=`<h1 class="vh">${T('Only the pieces people are asking for.','فقط القطع التي يطلبها الناس.')}</h1>${ROWS.map(([d,ks])=>`<div class="grp"><p class="gl"><span>${pn(d)}</span></p>${ks.map(row).join('')}</div>`).join('')}
  ${seen.length>1?`<section class="sec"><div class="sh"><h2>${T('Recently Viewed','شاهدتها مؤخراً')}</h2></div>${rail(seen.slice(0,10).map(i=>by[i]))}</section>`:''}`;
- const twin=r=>{if(r.children.length>+r.dataset.len)return;r.insertAdjacentHTML('beforeend',lead(r.dataset.k).map(p=>card1(r.dataset.k,p,1)).join(''))};
+ const twin=r=>{if(r.children.length>+r.dataset.len)return;r.insertAdjacentHTML('beforeend',lead(r.dataset.k).map(p=>card1(r.dataset.k,p,1)).join('').repeat(Math.max(1,Math.ceil(r.clientWidth*1.3/(r.scrollWidth||1)))))};
  const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){twin(x.target);io.unobserve(x.target)}}),{rootMargin:'900px 0px'});$$('.run').forEach(r=>io.observe(r));
  drift();
 }
@@ -116,7 +118,7 @@ function drift(){
  cancelAnimationFrame(raf);raf=requestAnimationFrame(step);
 }
 /* home page rows, in order */
-const ROWS=[['active',['fitness','emobility','outdoors','marine','grills']],['play',['robotics','av','gadgets','toys']],['home',['furniture','stone','rugs','kitchen','smarthome']],['style',['watches','apparel','beauty','gifts']]];
+const ROWS=[['active',['fitness','emobility','outdoors','marine','grills']],['play',['robotics','print3d','av','gadgets','toys']],['home',['furniture','stone','rugs','kitchen','smarthome']],['style',['watches','apparel','beauty','gifts']]];
 let F={},page=1,cat='';const PER=24,F0=()=>({g:'',o:'',m:'',s:'f'});F=F0();
 function rows(){
  let q=inC(cat).filter(p=>(!F.g||p.g===F.g)&&(!F.o||p.o===F.o)&&(!F.m||(F.m==='m')===!!p.m));
@@ -175,7 +177,7 @@ const index=()=>{if(idxL===lang)return;idxL=lang;IDX=D.map(p=>({p,n:norm(p.n.joi
 function langBox(){$('#lang').setAttribute('aria-label',T('Language','اللغة'));$('#lang').innerHTML=`<div class="dh"><h2>${T('Language','اللغة')}</h2><button class="x" data-close aria-label="${T('Close','إغلاق')}">${ic('x')}</button></div><div class="ll">${Object.keys(LN).map(k=>`<button data-lang="${k}" lang="${k}" aria-pressed="${k===lang}">${LN[k]}</button>`).join('')}</div>`}
 const FONT={hi:'Noto+Sans+Devanagari',zh:'Noto+Sans+SC'},got={};
 async function setLang(l){
- if(l!=='en'&&l!=='ar'&&!got[l]){try{const r=await fetch('lang/'+l+'.json?v=7');if(!r.ok)throw 0;got[l]=await r.json()}catch(e){toast(T('Could not load this language. Check your connection.','تعذر تحميل اللغة. تحقق من الاتصال.'));return}}
+ if(l!=='en'&&l!=='ar'&&!got[l]){try{const r=await fetch('lang/'+l+'.json?v=8');if(!r.ok)throw 0;got[l]=await r.json()}catch(e){toast(T('Could not load this language. Check your connection.','تعذر تحميل اللغة. تحقق من الاتصال.'));return}}
  if(FONT[l]&&!$('#f-'+l))document.head.insertAdjacentHTML('beforeend',`<link id="f-${l}" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${FONT[l]}:wght@400;500;600&display=swap">`);
  X=got[l]||{};lang=l;store.set('lang',l);
 }
