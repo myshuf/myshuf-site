@@ -165,10 +165,10 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0
 const SYN={cartier:'',jacuzzi:'hottub',plunge:'icebath','ice bath':'icebath',scooter:'kickscooter',tv:'tv',luggage:'suitcase',oud:'oud',jewellery:'ring',jewelry:'ring',couch:'sofa',ac:'aircon'};
 let IDX,idxL;const CJK=/[\u3400-\u9fff]/;
 const index=()=>{if(idxL===lang)return;idxL=lang;IDX=D.map(p=>({p,n:norm(p.n.join(' ')),a:' '+norm([...p.n,...(p.t||[]),...(p.k||[]),p.t?tr(p.t):'',p.k?tr(p.k):'',...G[p.g].slice(0,2),tr(G[p.g]),...p.c.flatMap(c=>[...C[c].slice(0,2),tr(C[c])]),p.o||'',p.o?OR[p.o]:'',p.o?land(p.o):'',...(p.m?['myshuf']:[])].join(' '))}))};
-function langBox(){$('#lang').setAttribute('aria-label',T('Language','اللغة'));$('#lang').innerHTML=`<div class="dh"><h2>${T('Language','اللغة')}</h2><button class="x" data-close aria-label="${T('Close','إغلاق')}">${ic('x')}</button></div><div class="ll">${["en","ar"].map(k=>`<button data-lang="${k}" lang="${k}" aria-pressed="${k===lang}">${LN[k]}</button>`).join('')}</div>`}
+function langBox(){$('#lang').setAttribute('aria-label',T('Language','اللغة'));$('#lang').innerHTML=`<div class="dh"><h2>${T('Language','اللغة')}</h2><button class="x" data-close aria-label="${T('Close','إغلاق')}">${ic('x')}</button></div><div class="ll">${Object.keys(LN).map(k=>`<button data-lang="${k}" lang="${k}" aria-pressed="${k===lang}">${LN[k]}</button>`).join('')}</div>`}
 const FONT={hi:'Noto+Sans+Devanagari',zh:'Noto+Sans+SC'},got={};
 async function setLang(l){
- if(l!=='en'&&l!=='ar'&&!got[l]){try{const r=await fetch('lang/'+l+'.json?v=4');if(!r.ok)throw 0;got[l]=await r.json()}catch(e){toast(T('Could not load this language. Check your connection.','تعذر تحميل اللغة. تحقق من الاتصال.'));return}}
+ if(l!=='en'&&l!=='ar'&&!got[l]){try{const r=await fetch('lang/'+l+'.json?v=5');if(!r.ok)throw 0;got[l]=await r.json()}catch(e){toast(T('Could not load this language. Check your connection.','تعذر تحميل اللغة. تحقق من الاتصال.'));return}}
  if(FONT[l]&&!$('#f-'+l))document.head.insertAdjacentHTML('beforeend',`<link id="f-${l}" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${FONT[l]}:wght@400;500;600&display=swap">`);
  X=got[l]||{};lang=l;store.set('lang',l);
 }
