@@ -1,100 +1,202 @@
 (()=>{
-const D=window.D,LINE=window.LINE,$=s=>document.querySelector(s),by=Object.fromEntries(D.map(p=>[p.i,p]));
+const D=window.D,G=window.G,CAR=window.CAR,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],by=Object.fromEntries(D.map(p=>[p.i,p]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('mo_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('mo_'+k,JSON.stringify(v))}catch(e){}}};
-let L=store.get('lang','en')==='ar'?1:0,saved=store.get('saved',[]).filter(i=>by[i]),raf=0;
+let L=store.get('lang','en')==='ar'?1:0,saved=store.get('saved',[]).filter(i=>by[i]),want=Object.fromEntries(Object.entries(store.get('want',{})).filter(([i,q])=>by[i]&&q>0)),seen=store.get('seen',[]).filter(i=>by[i]),raf=0;
+const T=(a,b)=>L?b:a,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* id: EN, AR, short EN, short AR, line EN, line AR, cover item */
 const C={
-furniture:['Furniture','الأثاث','Curved sofas, bouclé chairs and the beds people keep saving.','كنب منحنٍ وكراسٍ من البوكليه والأسرّة التي يحفظها الجميع.'],
-tables:['Tables & stone','الطاولات والحجر','Travertine, veined marble and tables built around one strong base.','ترافرتين ورخام معرّق وطاولات على قاعدة واحدة قوية.'],
-wellness:['Wellness','العافية','Saunas, ice baths, jacuzzis, bicycles and recovery at home.','ساونا وحمامات ثلج وجاكوزي ودراجات واستشفاء في المنزل.'],
-robotics:['Robotics','الروبوتات','Robots that clean, mow, keep watch and keep company.','روبوتات تنظّف وتقص العشب وتراقب المنزل وترافقك.'],
-outdoor:['Outdoor','الخارج','For the months when everyone in the UAE moves outside.','لأشهر السنة التي ينتقل فيها الجميع في الإمارات إلى الخارج.'],
-office:['Home office','المكتب المنزلي','Desks and chairs for people who work where they live.','مكاتب وكراسٍ لمن يعمل حيث يعيش.']};
-const S={1:['Proven seller','مبيعات مثبتة','The style or product type is already selling at volume in shops today.','طراز أو نوع يُباع اليوم بكميات كبيرة في المتاجر.'],
-2:['Rising demand','طلب متزايد','Searches, orders or market size are climbing.','عمليات البحث أو الطلبات أو حجم السوق في ارتفاع.'],
-3:['Early trend','اتجاه مبكر','People are talking about it now. Sales are still small.','الناس يتحدثون عنه الآن، والمبيعات لا تزال محدودة.']};
-const R={UAE:['UAE','الإمارات'],US:['US','أمريكا'],EU:['Europe','أوروبا']};
-const n=x=>String(x),T=(a,b)=>L?b:a,cnt=c=>D.filter(p=>p.c===c).length;
-const gem=l=>`<span class="gem" aria-hidden="true">${[1,2,3].map(k=>`<b class="${k<=4-l?'on':''}"></b>`).join('')}</span>`;
-const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg>';
-const sv=p=>`<button class="sv" data-save="${p.i}" aria-pressed="${saved.includes(p.i)}" aria-label="${T('Save','حفظ')} ${p.n[L]}">${heart}</button>`;
-const card=(p,big)=>`<article class="card"><a href="#/p/${p.i}"><div class="im"><img src="${big?p.g[0]:p.g[0].replace('.webp','-s.webp')}" alt="${p.n[L]}, ${p.t[L]}" loading="lazy" width="560" height="560"></div><h3>${p.n[L]}</h3><p class="ty">${p.t[L]}</p><p class="wh">${p.w[L]}</p><p class="sg">${gem(p.l)}${S[p.l][L]}</p></a>${sv(p)}</article>`;
-const sorted=a=>[...a].sort((x,y)=>x.p-y.p);
-const FEAT={furniture:['q004','c1380','c182','c757','c778'],tables:['c71','k045','c1090','k044','c1440'],wellness:['hs18x364','roadbike','hc26','hottub5','reformerA'],robotics:['robodog','vacdock','fluffy','poolbot','winbot'],outdoor:['k180','k146','k188','pizza','k194'],office:['q173','c15x592','standdesk','k060','c73x1914']};
+watches:['Watches & jewelry','الساعات والمجوهرات','Watches & jewelry','ساعات ومجوهرات','Swiss, German and Japanese watches, diamonds and gold.','ساعات سويسرية وألمانية ويابانية وألماس وذهب.','chaumet'],
+apparel:['Apparel','الأزياء والحقائب','Apparel','أزياء وحقائب','Bags, luggage and sunglasses.','حقائب يد وحقائب سفر ونظارات شمسية.','dolce-and-gabbana'],
+beauty:['Perfume & beauty','العطور والجمال','Perfume & beauty','عطور وجمال','Oud, eau de parfum, skincare and make-up.','عود وعطور وعناية بالبشرة ومكياج.','afnan'],
+furniture:['Furniture & home','الأثاث والمنزل','Furniture & home','أثاث ومنزل','Curved sofas, stone tables, beds and rugs.','كنب منحنٍ وطاولات حجرية وأسرّة وسجاد.','q004'],
+kitchen:['Kitchen & home appliances','المطبخ والأجهزة المنزلية','Kitchen','مطبخ وأجهزة','Fridges, cookers, ice makers and tableware.','ثلاجات وطباخات وصانعات ثلج وأطقم مائدة.','bompani'],
+outdoors:['Outdoors','الخارج والمناخ والمسابح','Outdoors','خارجي ومسابح','Climate, water, pools and garden living.','التكييف والمياه والمسابح وجلسات الحديقة.','k180'],
+grills:['Outdoor grills & power','الشواء والطاقة','Grills & power','شواء وطاقة','Grills, pizza ovens, power stations and solar.','شوايات وأفران بيتزا ومحطات طاقة وألواح شمسية.','fornetto'],
+marine:['Marine & water sports','البحر والرياضات المائية','Marine & water','بحر ورياضات','Yachts, inflatables, boards and underwater scooters.','يخوت وقوارب وألواح وسكوترات بحرية.','azimut'],
+emobility:['E-mobility & bikes','التنقل الكهربائي والدراجات','E-mobility & bikes','تنقل ودراجات','E-bikes, road bikes, scooters and electric motorcycles.','دراجات كهربائية ودراجات طريق وسكوترات ودراجات نارية.','ultraviolette'],
+fitness:['Fitness & recovery','اللياقة والاستشفاء','Fitness & recovery','لياقة واستشفاء','Saunas, cold plunges, reformers and home gyms.','ساونا وأحواض باردة وريفورمر وأندية منزلية.','jaquar'],
+av:['Audio, video & gaming','الصوت والصورة والألعاب','Audio & gaming','صوت وألعاب','Speakers, projectors, gaming PCs and racing rigs.','سماعات وأجهزة عرض وحواسيب ألعاب ومنصات سباق.','infiniarc'],
+gadgets:['Wearables & gadgets','الأجهزة القابلة للارتداء','Wearables & gadgets','أجهزة ذكية','Smart rings, health bands and satellite phones.','خواتم ذكية وأساور صحية وهواتف فضائية.','oura'],
+smarthome:['Cleaning & smart home','التنظيف والمنزل الذكي','Smart home','تنظيف ومنزل ذكي','Robot vacuums, smart locks, cameras and laundry.','مكانس روبوتية وأقفال ذكية وكاميرات وغسالات.','u-tec'],
+robotics:['Robotics','الروبوتات','Robotics','روبوتات','Robots that clean, mow, keep watch and keep company.','روبوتات تنظّف وتقص العشب وتراقب المنزل وترافقك.','robodog'],
+toys:['Heirloom Toys','ألعاب تُورَّث','Heirloom Toys','ألعاب تُورَّث','Wooden, painted and built to be handed down.','ألعاب خشبية وملوّنة صُنعت لتُورَّث.','toy-car'],
+gifts:['The Gifting Suite','جناح الهدايا','The Gifting Suite','جناح الهدايا','Presents people remember, chosen from every collection.','هدايا لا تُنسى، مختارة من كل المجموعات.','hermes']};
+const OR={'United States':'الولايات المتحدة',China:'الصين',India:'الهند',Italy:'إيطاليا',UAE:'الإمارات','Saudi Arabia':'السعودية',France:'فرنسا',Switzerland:'سويسرا','United Kingdom':'المملكة المتحدة',Japan:'اليابان',Germany:'ألمانيا',Australia:'أستراليا',Spain:'إسبانيا','South Korea':'كوريا الجنوبية',Denmark:'الدنمارك',Taiwan:'تايوان',Sweden:'السويد',Poland:'بولندا',Kuwait:'الكويت','Hong Kong':'هونغ كونغ',Ukraine:'أوكرانيا',Turkey:'تركيا',Thailand:'تايلاند','Sri Lanka':'سريلانكا','South Africa':'جنوب أفريقيا',Singapore:'سنغافورة',Qatar:'قطر',Philippines:'الفلبين',Pakistan:'باكستان',Oman:'عُمان',Norway:'النرويج',Netherlands:'هولندا',Malaysia:'ماليزيا',Lebanon:'لبنان',Israel:'إسرائيل',Indonesia:'إندونيسيا',Ghana:'غانا',Finland:'فنلندا',Canada:'كندا',Belgium:'بلجيكا',Bahrain:'البحرين',Austria:'النمسا'};
+const S={1:['Proven seller: this style already sells at volume in shops today.','مبيعات مثبتة: يُباع هذا الطراز اليوم بكميات كبيرة.'],2:['Rising demand: searches, orders or market size are climbing.','طلب متزايد: البحث أو الطلبات أو حجم السوق في ارتفاع.'],3:['Early trend: people are talking about it, sales are still small.','اتجاه مبكر: الناس يتحدثون عنه والمبيعات لا تزال محدودة.']};
+const I={mark:'M6 3.5h12v17l-6-4.6-6 4.6z',find:'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.8-4.8',list:'M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8',home:'M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z',grid:'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z',x:'M5 5l14 14M19 5L5 19',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',pause:'M9 5v14M15 5v14',play:'M7 4.5v15l12-7.5z',sort:'M4 7h16M7 12h10M10 17h4'};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+const nm=p=>esc(p.n[L]),ty=p=>esc(p.t?p.t[L]:G[p.g][L]),sub=p=>esc(p.t?p.t[L]:p.k[L]),im=(p,b)=>p.im[0]+(b?'.webp':'-s.webp');
+const inC=c=>D.filter(p=>p.c.includes(c));
+const sv=p=>`<button class="sv" data-save="${p.i}" aria-pressed="${saved.includes(p.i)}" aria-label="${T('Save','حفظ')} ${nm(p)}">${ic('mark')}</button>`;
+const card=p=>`<article class="card"><a href="#/p/${p.i}"><div class="im"><img src="${im(p)}" alt="${ty(p)}" loading="lazy" width="560" height="560"></div><h3>${nm(p)}</h3><p>${sub(p)}</p></a>${sv(p)}</article>`;
+const rail=a=>`<div class="rail" tabindex="0">${a.map(card).join('')}</div>`;
+/* what each category opens with */
+const LEAD=Object.fromEntries(Object.entries({
+watches:'chaumet hublot cartier graff audemars-piguet mouawad jaeger-lecoultre al-fardan',
+apparel:'hermes rimowa jacques-marie-mage bottega-veneta tumi goyard fendi gentle-monster',
+beauty:'amouage al-majed-oud omnilux afnan al-qurashi dermapen lattafa bogenia',
+furniture:'q004 k002 c182 c1353 minotti c1105 k060 q034 c778 k044 kettal ege-carpets',
+kitchen:'antarctic-star bompani national-luna villeroy-and-boch nutricook elica hitachi zojirushi',
+outdoors:'k188 hottub5 k180 smartpool k215 hc20 k158 k185 coverstar iqair',
+grills:'pizza ecoflow k192 fornetto firetable biolite k194 waaree green-mountain-grills firman',
+marine:'azimut waydoo seabob highfield starboard sbt airis mercury-marine',
+emobility:'stark-future roadbike ultraviolette super-soco cybervelo niu colnago blix kaabo gravelbike',
+fitness:'hs18x364 lumi hottub5 health-mate osim redlight merrithew golfzon hc20 hyper hs17x358 bullpadel',
+av:'infiniarc rega xgimi omp gleim valve devialet insta360 pxn trak-racer',
+gadgets:'oura whoop inmarsat remarkable fossil beurer blackview',
+smarthome:'ecovacs vacdock u-tec shark hikvision comac zkteco fmart',
+robotics:'robodog humanoid vacdock deskbot smartpool patrol mower fluffy ecovacs litter',
+toys:'toy-car toy-horse toy-kitchen toy-railway toy-piano toy-rainbow toy-house toy-tent toy-bike',
+gifts:'cartier rega amouage oura montblanc hermes toy-horse mouawad rimowa remarkable'}).map(([k,v])=>[k,v.split(' ').filter(i=>by[i]&&by[i].c.includes(k))]));
+/* own and brand pieces alternate, types spread, so a page never opens with ten of the same thing */
+const mix=a=>{const q={};a.forEach(p=>(q[p.g]??=[]).push(p));const k=Object.values(q),o=[];for(let n=0;o.length<a.length;n++)k.forEach(v=>v[n]&&o.push(v[n]));return o};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+const nWant=()=>Object.values(want).reduce((a,b)=>a+b,0);
 
-function chrome(cur){
+function chrome(cur,tab){
  document.documentElement.lang=T('en','ar');document.documentElement.dir=T('ltr','rtl');
  $('.skip').textContent=T('Skip to content','انتقل إلى المحتوى');
- $('#top').innerHTML=`<a class="logo" href="#/"><img src="../img/myshuf-wordmark-dark.png" alt="${T('Myshuf Original, home','ميشوف أوريجينال، الرئيسية')}" width="110" height="44"></a><div class="tools"><a href="#/saved">${T('Saved','المحفوظات')}<span id="sc">${saved.length||''}</span></a><div class="lang" role="group" aria-label="${T('Language','اللغة')}"><button data-lang="0" lang="en" aria-pressed="${!L}">EN</button><button data-lang="1" lang="ar" aria-pressed="${!!L}">عربي</button></div></div>`;
+ $('#top').innerHTML=`<a class="logo" href="#/"><img src="../img/myshuf-wordmark-dark.png" alt="${T('Myshuf Original, home','ميشوف أوريجينال، الرئيسية')}" width="110" height="44"></a><button class="sb" data-open="find">${ic('find')}${T('Search brands and products','ابحث عن علامة أو منتج')}</button><div class="tools"><a class="hs" href="#/brands">${T('Brands','العلامات')}</a><a class="hs" href="#/saved">${ic('mark')}${T('Saved','المحفوظات')}<span class="n" data-n="s"></span></a><a class="hs" href="#/list">${ic('list')}${T('My list','قائمتي')}<span class="n" data-n="w"></span></a><div class="lang" role="group" aria-label="${T('Language','اللغة')}"><button data-lang="0" lang="en" aria-pressed="${!L}">EN</button><button data-lang="1" lang="ar" aria-pressed="${!!L}">عربي</button></div></div>`;
  $('#cats').setAttribute('aria-label',T('Categories','الفئات'));
- $('#cats').innerHTML=`<a href="#/all" ${cur==='all'?'aria-current="page"':''}>${T('Everything','الكل')}<i>${D.length}</i></a>`+Object.keys(C).map(k=>`<a href="#/c/${k}" ${cur===k?'aria-current="page"':''}>${C[k][L]}<i>${cnt(k)}</i></a>`).join('');
- $('#foot').innerHTML=`<img src="../img/myshuf-wordmark-gold.png" alt="Myshuf" width="130" height="52" style="width:max-content"><p class="tag">${T('Your environment should inspire you.','بيئتك يجب أن تُلهمك.')}</p><nav aria-label="${T('Footer','التذييل')}">${Object.keys(C).map(k=>`<a href="#/c/${k}">${C[k][L]}</a>`).join('')}</nav><small>${T('Trend notes describe the style or product type, not sales of the exact piece shown. Sizes and finishes are confirmed before any order.','تصف ملاحظات الاتجاهات الطراز أو نوع المنتج، وليس مبيعات القطعة المعروضة نفسها. تُؤكَّد المقاسات والتشطيبات قبل أي طلب.')}</small>`;
- const a=$('#cats [aria-current]');if(a){const c=$('#cats'),r=a.getBoundingClientRect(),q=c.getBoundingClientRect();c.scrollLeft+=r.left-q.left-(q.width-r.width)/2}
+ $('#cats').innerHTML=Object.keys(C).map(k=>`<a href="#/c/${k}" ${cur===k?'aria-current="page"':''} title="${C[k][L]}">${C[k][L+2]}</a>`).join('');
+ const t=(k,h,i,x,n)=>`<${h?'a href="'+h+'"':'button data-open="'+k+'"'} ${tab===k?'aria-current="page"':''}>${ic(i)}<span>${x}</span>${n?`<span class="n" data-n="${n}"></span>`:''}</${h?'a':'button'}>`;
+ $('#tabs').setAttribute('aria-label',T('Shortcuts','اختصارات'));
+ $('#tabs').innerHTML=t('home','#/','home',T('Home','الرئيسية'))+t('menu','','grid',T('Categories','الفئات'))+t('find','','find',T('Search','بحث'))+t('saved','#/saved','mark',T('Saved','المحفوظات'),'s')+t('list','#/list','list',T('My list','قائمتي'),'w');
+ $('#menu').setAttribute('aria-label',T('Categories','الفئات'));
+ $('#menu').innerHTML=`<div class="dh"><h2>${T('Categories','الفئات')}</h2><button class="x" data-close aria-label="${T('Close','إغلاق')}">${ic('x')}</button></div><div class="ml">${Object.keys(C).map(k=>`<a class="tile" href="#/c/${k}"><div class="im"><img src="${im(by[C[k][6]])}" alt="" loading="lazy"></div><h3>${C[k][L]}</h3></a>`).join('')}<a class="all" href="#/brands">${T('Brands A to Z','العلامات من A إلى Z')}</a></div>`;
+ $('#foot').innerHTML=`<img src="../img/myshuf-wordmark-gold.png" alt="Myshuf" width="130" height="52" style="width:max-content"><p class="tag">${T('Your environment should inspire you.','بيئتك يجب أن تُلهمك.')}</p><nav aria-label="${T('Footer','التذييل')}">${Object.keys(C).map(k=>`<a href="#/c/${k}">${C[k][L]}</a>`).join('')}<a href="#/brands">${T('Brands A to Z','العلامات من A إلى Z')}</a><a href="#/credits">${T('Picture credits','مصادر الصور')}</a></nav><small>${T('This is a preview of the range we plan to carry. Nothing is on sale yet. Brand names belong to their owners. Myshuf is not affiliated with them and is not presented as their authorised seller. Pictures marked as samples show the type of product, not the exact item.','هذا عرض أولي للمجموعة التي نخطط لتقديمها، ولا شيء معروض للبيع بعد. أسماء العلامات ملك لأصحابها، وميشوف غير مرتبطة بهم ولا تقدم نفسها كبائع معتمد لهم. الصور الموضحة كنماذج تُظهر نوع المنتج وليس القطعة نفسها.')}</small>`;
+ counts();const a=$('#cats [aria-current]');if(a){const c=$('#cats'),r=a.getBoundingClientRect(),q=c.getBoundingClientRect();c.scrollLeft+=r.left-q.left-(q.width-r.width)/2}
 }
+function counts(){$$('[data-n=s]').forEach(e=>e.textContent=saved.length||'');$$('[data-n=w]').forEach(e=>e.textContent=nWant()||'')}
 function home(){
- const line=LINE.map(([i,w,h,b])=>`<a href="#/p/${i}" style="--w:${w};--h:${h};--b:${b}"><img src="img/line-${i}.webp" alt="${by[i].t[L]}" draggable="false"><span dir="${T('ltr','rtl')}">${by[i].n[L]}</span></a>`).join('');
- $('#main').innerHTML=`<section class="hero"><div class="say"><h1>${T('Only the pieces people are asking for.','فقط القطع التي يطلبها الناس.')}</h1><div><p>${T(`${D.length} pieces in six collections. Each one is here because it is selling or rising in the UAE, the US or Europe.`,`${D.length} قطعة في ست مجموعات. كل واحدة هنا لأنها تُباع أو يزداد الطلب عليها في الإمارات أو أمريكا أو أوروبا.`)}</p><div class="go"><a class="btn" href="#/all">${T('See everything','شاهد الكل')}</a><a class="btn o" href="#/l/1">${T('Proven sellers','مبيعات مثبتة')}</a></div></div></div>
- <div class="stage"><div class="floor"></div><div class="run" tabindex="0" role="region" aria-label="${T('Selected pieces at relative size','قطع مختارة بأحجامها النسبية')}">${line}${line.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ')}</div></div>
- <div class="cap"><span>${T('Shown at roughly true scale to each other.','معروضة بأحجام متناسبة تقريباً.')}</span><button id="pz"></button></div></section>
- <section class="key" aria-label="${T('Why a piece is here','لماذا القطعة هنا')}">${[1,2,3].map(l=>`<a href="#/l/${l}">${gem(l)}<strong>${S[l][L]} (${D.filter(p=>p.l===l).length})</strong><p>${S[l][L+2]}</p></a>`).join('')}</section>
- ${Object.keys(C).map(k=>`<section class="sec"><div class="sh"><div><h2>${C[k][L]}</h2><p>${C[k][L+2]}</p></div><a class="all" href="#/c/${k}">${T(`See all ${cnt(k)}`,`شاهد الكل (${cnt(k)})`)}</a></div><div class="grid feat">${FEAT[k].map((i,x)=>card(by[i],!x)).join('')}</div></section>`).join('')}`;
+ const line=CAR.map(i=>by[i]).map((p,k)=>`<a href="#/p/${p.i}"><div class="im"><img src="${im(p)}" alt="${ty(p)}" width="560" height="560" draggable="false" ${k>6?'loading="lazy"':''}></div><strong dir="${T('ltr','rtl')}">${nm(p)}</strong><span dir="${T('ltr','rtl')}">${ty(p)}</span></a>`).join('');
+ const sec=(k,ids)=>`<section class="sec"><div class="sh"><div><h2>${C[k][L]}</h2><p>${C[k][L+4]}</p></div><a class="all" href="#/c/${k}">${T('See the collection','شاهد المجموعة')}</a></div>${rail(ids.map(i=>by[i]))}</section>`;
+ $('#main').innerHTML=`<section class="hero"><div class="say"><h1>${T('Only the pieces people are asking for.','فقط القطع التي يطلبها الناس.')}</h1><div><p>${T('Saunas and cold plunges, bikes and robots, watches, oud and toys worth keeping. One place for the things you have been meaning to find.','ساونا وأحواض باردة ودراجات وروبوتات وساعات وعود وألعاب تستحق الاقتناء. مكان واحد لكل ما كنت تبحث عنه.')}</p><div class="go"><a class="btn" href="#/c/gifts">${T('Find a gift','اختر هدية')}</a><button class="btn o" data-open="find">${ic('find')}${T('Search','بحث')}</button></div></div></div>
+ <div class="run" tabindex="0" role="region" aria-label="${T('Featured products','منتجات مختارة')}">${line}${line.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ').replace(/<img /g,'<img ')}</div>
+ <div class="cap"><span dir="${T('ltr','rtl')}">${T('Some pictures are samples of the product type.','بعض الصور نماذج لنوع المنتج.')}</span><button data-step="-1" aria-label="${T('Previous','السابق')}">${ic('l')}</button><button id="pz"></button><button data-step="1" aria-label="${T('Next','التالي')}">${ic('r')}</button></div></section>
+ <section class="sec" style="padding-top:clamp(28px,4vw,60px)"><div class="sh"><h2>${T('Shop by category','تسوّق حسب الفئة')}</h2></div><div class="tiles">${Object.keys(C).map(k=>`<a class="tile" href="#/c/${k}"><div class="im"><img src="${im(by[C[k][6]])}" alt="" loading="lazy" width="560" height="560"></div><h3>${C[k][L]}</h3></a>`).join('')}</div></section>
+ ${['fitness','robotics','emobility','toys','gifts'].map(k=>sec(k,LEAD[k])).join('')}
+ ${seen.length>1?`<section class="sec"><div class="sh"><h2>${T('Recently viewed','شاهدتها مؤخراً')}</h2></div>${rail(seen.slice(0,10).map(i=>by[i]))}</section>`:''}`;
  drift();
 }
 function drift(){
  const r=$('.run'),b=$('#pz');let on=!matchMedia('(prefers-reduced-motion:reduce)').matches,hold=false,x=0,last=0,tm;
- const lab=()=>b.textContent=on?T('Pause','إيقاف الحركة'):T('Play','تشغيل');lab();
+ const lab=()=>{b.innerHTML=ic(on?'pause':'play');b.setAttribute('aria-label',on?T('Pause','إيقاف الحركة'):T('Play','تشغيل'))};lab();
  b.onclick=()=>{on=!on;hold=false;lab()};
- r.onpointerenter=r.onfocusin=()=>hold=true;r.onpointerleave=r.onfocusout=()=>{clearTimeout(tm);tm=setTimeout(()=>{hold=false},1200)};
- const wrap=()=>{const h=r.children[LINE.length].offsetLeft-r.children[0].offsetLeft;if(r.scrollLeft>=h)r.scrollLeft-=h};
- const step=t=>{if(!r.isConnected)return;const dt=Math.min(50,t-last);last=t;if(on&&!hold){if(Math.abs(x-r.scrollLeft)>2)x=r.scrollLeft;x+=dt*.028;r.scrollLeft=x;}wrap();raf=requestAnimationFrame(step)};
+ const free=()=>{clearTimeout(tm);tm=setTimeout(()=>{hold=false},1400)};
+ r.onpointerenter=r.onfocusin=r.ontouchstart=()=>{clearTimeout(tm);hold=true};r.onpointerleave=r.onfocusout=r.ontouchend=free;
+ const span=()=>r.children[CAR.length].offsetLeft-r.children[0].offsetLeft,wrap=()=>{const h=span();if(r.scrollLeft>=h)r.scrollLeft-=h};
+ $$('[data-step]').forEach(e=>e.onclick=()=>{hold=true;const w=r.children[1].offsetLeft-r.children[0].offsetLeft,d=+e.dataset.step*w*Math.max(1,Math.floor(r.clientWidth/w)-1);if(d<0&&r.scrollLeft+d<0)r.scrollLeft+=span();r.scrollBy({left:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});free()});
+ const step=t=>{if(!r.isConnected)return;const dt=Math.min(50,t-last);last=t;if(on&&!hold){if(Math.abs(x-r.scrollLeft)>2)x=r.scrollLeft;x+=dt*.03;r.scrollLeft=x;wrap()}raf=requestAnimationFrame(step)};
  cancelAnimationFrame(raf);raf=requestAnimationFrame(step);
 }
-let F={l:0,r:''};
-function list(cat){
- const head=cat==='all'?[T('Everything','كل القطع'),T('All six collections in one list.','المجموعات الست في قائمة واحدة.')]:[C[cat][L],C[cat][L+2]];
- const base=cat==='all'?D:D.filter(p=>p.c===cat),q=base.filter(p=>(!F.l||p.l===F.l)&&(!F.r||p.r.includes(F.r)));
- const f=(k,v,h)=>`<button data-f="${k}" data-v="${v}" aria-pressed="${F[k]===v}">${h}</button>`;
- $('#main').innerHTML=`<div class="ph"><h1>${head[0]}</h1><p>${head[1]}</p></div><div class="fl" role="group" aria-label="${T('Filter','تصفية')}">${[1,2,3].map(l=>f('l',l,gem(l)+S[l][L])).join('')}<hr>${Object.keys(R).map(k=>f('r',k,T('Trending in ','رائج في ')+(k==='UAE'?T('the UAE','الإمارات'):k==='US'?T('the US','أمريكا'):R[k][L]))).join('')}</div>${q.length?`<div class="gw"><div class="grid">${(cat==='all'?q:sorted(q)).map(p=>card(p)).join('')}</div></div>`:`<p class="none">${T('Nothing matches both filters. Turn one off to see more.','لا توجد قطع تطابق الاختيارين. ألغِ أحدهما لرؤية المزيد.')}</p>`}`;
+let F={},page=1,cat='';const PER=24,F0=()=>({g:'',o:'',m:'',s:'f'});F=F0();
+function rows(){
+ let q=inC(cat).filter(p=>(!F.g||p.g===F.g)&&(!F.o||p.o===F.o)&&(!F.m||(F.m==='m')===!!p.m));
+ const at=p=>{const n=LEAD[cat].indexOf(p.i);return n<0?99:n};return F.s==='f'?mix(q).sort((a,b)=>at(a)-at(b)):q.sort((a,b)=>a.n[L].localeCompare(b.n[L],T('en','ar'))*(F.s==='z'?-1:1));
+}
+function list(){
+ const base=inC(cat),gs=[...new Set(base.map(p=>p.g))],q=rows(),act=(F.o?1:0)+(F.m?1:0)+(F.s!=='f'?1:0);
+ $('#main').innerHTML=`<div class="ph"><h1>${C[cat][L]}</h1><p>${C[cat][L+4]}</p></div>${gs.length>1?`<div class="types" role="group" aria-label="${T('Product type','نوع المنتج')}">${gs.map(g=>`<button data-g="${g}" aria-pressed="${F.g===g}">${G[g][L]}</button>`).join('')}</div>`:''}<div class="bar"><span>${base.some(p=>p.v)?T('Sample pictures until each brand supplies its own.','صور نموذجية إلى أن توفر كل علامة صورها.'):''}</span><button data-open="sort">${ic('sort')}${T('Filter and sort','تصفية وترتيب')}${act?`<span class="n">${act}</span>`:''}</button></div>${q.length?`<div class="gw"><div class="grid wide">${q.slice(0,page*PER).map(card).join('')}</div>${q.length>page*PER?`<button class="btn o more" data-more>${T('Show more','عرض المزيد')}</button>`:''}</div>`:`<div class="none"><p>${T('Nothing here matches those filters together.','لا توجد منتجات تطابق هذه الخيارات معاً.')}</p><button class="btn" data-clear>${T('Clear filters','مسح التصفية')}</button></div>`}`;
+}
+function sortBox(){
+ const b=inC(cat),os=[...new Set(b.map(p=>p.o).filter(Boolean))].sort(),o=(k,v,x)=>`<button data-f="${k}" data-v="${v}" aria-pressed="${F[k]===v}">${x}</button>`;
+ $('#sort').innerHTML=`<div class="dh"><h2>${T('Filter and sort','تصفية وترتيب')}</h2><button class="x" data-close aria-label="${T('Close','إغلاق')}">${ic('x')}</button></div>
+ <div class="opt"><h3>${T('Sort','الترتيب')}</h3><div>${o('s','f',T('Featured','مختارات'))+o('s','a',T('Name, A to Z','الاسم تصاعدياً'))+o('s','z',T('Name, Z to A','الاسم تنازلياً'))}</div></div>
+ ${b.some(p=>p.m)&&b.some(p=>!p.m)?`<div class="opt"><h3>${T('Collection','المجموعة')}</h3><div>${o('m','b',T('Brands','علامات'))+o('m','m',T('Myshuf pieces','قطع ميشوف'))}</div></div>`:''}
+ ${os.length>1?`<div class="opt"><h3>${T('Brand from','بلد العلامة')}</h3><div>${os.map(x=>o('o',x,T(x,OR[x]))).join('')}</div></div>`:''}
+ <div class="df"><button class="btn o" data-clear>${T('Clear','مسح')}</button><button class="btn" data-close>${T('Show results','عرض النتائج')}</button></div>`;
 }
 function product(p){
- const rel=sorted(D.filter(q=>q.c===p.c&&q.i!==p.i)),at=D.filter(q=>q.c===p.c).indexOf(p),pick=[0,1,2,3].map(k=>rel[(at+k)%rel.length]);
- $('#main').innerHTML=`<p class="crumb"><a href="#/c/${p.c}">${C[p.c][L]}</a></p><article class="pd"><div class="shot"><img id="big" src="${p.g[0]}" alt="${p.n[L]}, ${p.t[L]}">${p.x?`<span class="ill">${T('Illustration. The final product may look slightly different.','صورة توضيحية. قد يختلف المنتج النهائي قليلاً.')}</span>`:''}${p.g.length>1?`<div class="th">${p.g.map((g,k)=>`<button data-g="${g}" aria-pressed="${!k}" aria-label="${T('Photo','صورة')} ${k+1}"><img src="${g}" alt=""></button>`).join('')}</div>`:''}</div>
- <div class="info"><h1>${p.n[L]}</h1><p class="ty">${p.t[L]}</p><p class="de">${p.d[L]}</p><div class="why"><span class="sg">${gem(p.l)}${S[p.l][L]}</span><p>${p.w[L]}</p></div>
- <dl><dt>${T('Trending in','رائج في')}</dt><dd>${p.r.map(k=>R[k][L]).join(T(', ','، '))}</dd>${p.s?`<dt>${T('Size','المقاس')}</dt><dd><bdi dir="ltr">${T(p.s,p.s.replace('One size, adjustable','مقاس واحد قابل للتعديل'))}</bdi></dd>`:''}<dt>${T('Price','السعر')}</dt><dd>${T('Coming soon','قريباً')}</dd></dl>
- <div class="act"><button class="btn" data-save="${p.i}" data-l aria-pressed="${saved.includes(p.i)}">${heart}<span>${saved.includes(p.i)?T('Saved','محفوظة'):T('Save this piece','احفظ القطعة')}</span></button><button class="btn o" data-share>${T('Share','مشاركة')}</button></div></div></article>
- <section class="sec"><div class="sh"><h2>${T('More in ','المزيد من ')}${C[p.c][L]}</h2></div><div class="grid">${pick.map(q=>card(q)).join('')}</div></section>`;
+ const c=p.c[0],same=D.filter(q=>q.g===p.g&&q.i!==p.i),rest=mix(inC(c)).filter(q=>q.g!==p.g).slice(0,10),d=p.d||[G[p.g][2],G[p.g][3]];
+ const note=p.v==='s'?T('Sample picture of the product type, not the actual item.','صورة نموذجية لنوع المنتج، وليست للقطعة نفسها.'):p.v==='i'?T('Our own illustration, not the actual item.','رسم توضيحي من إعدادنا، وليس صورة للقطعة نفسها.'):'';
+ const add=`<button class="btn" data-want="${p.i}">${ic('list')}<span>${want[p.i]?T('In my list','في قائمتي'):T('Add to my list','أضف إلى قائمتي')}</span></button>`;
+ $('#main').innerHTML=`<nav class="crumb" aria-label="${T('Breadcrumb','مسار التنقل')}"><a href="#/">${T('Home','الرئيسية')}</a>/<a href="#/c/${c}">${C[c][L]}</a>/<span>${nm(p)}</span></nav><article class="pd"><div class="shot"><button class="big" data-zoom aria-label="${T('Enlarge picture','تكبير الصورة')}"><img id="big" src="${im(p,1)}" alt="${ty(p)}"></button>${p.im.length>1?`<div class="th">${p.im.map((g,k)=>`<button data-pic="${g}.webp" aria-pressed="${!k}" aria-label="${T('Picture','صورة')} ${k+1}"><img src="${g}.webp" alt=""></button>`).join('')}</div>`:''}${note?`<p class="note">${note}</p>`:''}</div>
+ <div class="info"><h1>${nm(p)}</h1><p class="ty">${ty(p)}</p>${p.k?`<p class="kn">${esc(p.k[L])}</p>`:''}<p class="de">${esc(d[L])}</p>
+ <dl><dt>${T('Price','السعر')}</dt><dd>${T('Coming soon','قريباً')}</dd><dt>${T('Availability','التوفر')}</dt><dd>${T('Not on sale yet','غير معروض للبيع بعد')}</dd>${p.o?`<dt>${T('Brand from','بلد العلامة')}</dt><dd>${T(p.o,OR[p.o])}</dd>`:''}${p.s?`<dt>${T('Size','المقاس')}</dt><dd><bdi dir="ltr">${T(p.s,p.s.replace('One size, adjustable','مقاس واحد قابل للتعديل'))}</bdi></dd>`:''}</dl>
+ <div class="act">${add}<button class="btn o" data-save="${p.i}" data-l aria-pressed="${saved.includes(p.i)}">${ic('mark')}<span>${saved.includes(p.i)?T('Saved','محفوظة'):T('Save','حفظ')}</span></button><button class="btn o" data-share>${T('Share','مشاركة')}</button></div>
+ ${p.w?`<details open><summary>${T('Why it is here','لماذا هو هنا')}</summary><p>${esc(p.w[L])} ${S[p.l][L]}</p></details>`:''}
+ <details><summary>${T('Delivery and installation','التوصيل والتركيب')}</summary><p>${T('Delivery times and installation will be confirmed for each product before it goes on sale. Large pieces such as saunas, ovens and sofas need a site check first.','سيتم تأكيد مواعيد التوصيل والتركيب لكل منتج قبل طرحه للبيع. تحتاج القطع الكبيرة مثل الساونا والأفران والكنب إلى معاينة الموقع أولاً.')}</p></details>
+ <details><summary>${T('Returns and warranty','الإرجاع والضمان')}</summary><p>${T('Return and warranty terms will be published here before anything can be ordered.','ستُنشر شروط الإرجاع والضمان هنا قبل إتاحة أي طلب.')}</p></details>
+ ${p.m?'':`<details><summary>${T('About the brand','عن العلامة')}</summary><p>${T(`${nm(p)} is a trademark of its owner. Myshuf is not affiliated with the brand and is not currently an authorised seller. We show it because it is on our planned range.`,`${nm(p)} علامة تجارية لمالكها. ميشوف غير مرتبطة بالعلامة وليست حالياً بائعاً معتمداً لها. نعرضها لأنها ضمن المجموعة التي نخطط لها.`)}</p></details>`}</div></article>
+ <div class="buy"><span>${nm(p)}</span>${add}</div>
+ ${same.length?`<section class="sec"><div class="sh"><h2>${T('Similar','منتجات مشابهة')}</h2></div>${rail(same.slice(0,12))}</section>`:''}
+ ${rest.length?`<section class="sec"><div class="sh"><h2>${T('More in ','المزيد من ')}${C[c][L]}</h2><a class="all" href="#/c/${c}">${T('See the collection','شاهد المجموعة')}</a></div>${rail(rest)}</section>`:''}
+ ${seen.filter(i=>i!==p.i).length?`<section class="sec"><div class="sh"><h2>${T('Recently viewed','شاهدتها مؤخراً')}</h2></div>${rail(seen.filter(i=>i!==p.i).slice(0,10).map(i=>by[i]))}</section>`:''}`;
+ seen=[p.i,...seen.filter(i=>i!==p.i)].slice(0,12);store.set('seen',seen);
+ new IntersectionObserver(e=>$('.buy')?.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)).observe($('.act'));
 }
 function savedPage(){
- $('#main').innerHTML=`<div class="ph"><h1>${T('Saved','المحفوظات')}</h1><p>${saved.length?T('Kept on this device only.','محفوظة على هذا الجهاز فقط.'):T('Nothing saved yet. Tap the bookmark on any piece to keep it here.','لا توجد قطع محفوظة. اضغط علامة الحفظ على أي قطعة لتبقى هنا.')}</p>${saved.length?'':`<p><a class="btn" href="#/all">${T('See everything','شاهد الكل')}</a></p>`}</div><div class="gw"><div class="grid">${saved.map(i=>card(by[i])).join('')}</div></div>`;
+ $('#main').innerHTML=`<div class="ph"><h1>${T('Saved','المحفوظات')}</h1><p>${saved.length?T('Kept on this device only.','محفوظة على هذا الجهاز فقط.'):T('Nothing saved yet. Tap the bookmark on any product to keep it here.','لا توجد منتجات محفوظة. اضغط علامة الحفظ على أي منتج ليبقى هنا.')}</p>${saved.length?'':`<p style="margin-top:18px"><a class="btn" href="#/">${T('Back to the home page','العودة إلى الرئيسية')}</a></p>`}</div><div class="gw"><div class="grid wide">${saved.map(i=>card(by[i])).join('')}</div></div>`;
 }
-let prev=null;
+function wantPage(){
+ const k=Object.keys(want);
+ $('#main').innerHTML=`<div class="ph"><h1>${T('My list','قائمتي')}</h1><p>${k.length?T('Ordering is not open yet. Keep the list here, or share it with someone.','الطلب غير متاح بعد. احتفظ بالقائمة هنا أو شاركها مع من تريد.'):T('Your list is empty. Add anything you would like us to price first.','قائمتك فارغة. أضف ما تود أن نسعّره أولاً.')}</p>${k.length?'':`<p style="margin-top:18px"><a class="btn" href="#/">${T('Back to the home page','العودة إلى الرئيسية')}</a></p>`}</div><ul class="want">${k.map(i=>by[i]).map(p=>`<li><a href="#/p/${p.i}" tabindex="-1"><img src="${im(p)}" alt=""></a><div><a href="#/p/${p.i}"><strong>${nm(p)}</strong></a><p>${ty(p)}</p></div><div class="qty"><button data-q="-1" data-i="${p.i}" aria-label="${T('One less','أقل')} ${nm(p)}">−</button><b>${want[p.i]}</b><button data-q="1" data-i="${p.i}" aria-label="${T('One more','أكثر')} ${nm(p)}">+</button></div></li>`).join('')}</ul>${k.length?`<div class="wa"><button class="btn" data-sharelist>${T('Share this list','شارك القائمة')}</button><button class="btn o" data-empty>${T('Empty list','إفراغ القائمة')}</button></div>`:''}`;
+}
+function brands(){
+ const q={};D.filter(p=>!p.m).forEach(p=>{const k=/^[A-Z]/i.test(p.n[0])?p.n[0][0].toUpperCase():'0-9';(q[k]??=[]).push(p)});const k=Object.keys(q).sort();
+ $('#main').innerHTML=`<div class="ph"><h1>${T('Brands A to Z','العلامات من A إلى Z')}</h1><p>${T('Every brand on our planned range.','كل العلامات ضمن المجموعة التي نخطط لها.')}</p></div><div class="az">${k.map(x=>`<button data-az="${x}">${x}</button>`).join('')}</div>${k.map(x=>`<section class="br" id="az-${x}"><h2>${x}</h2><ul>${q[x].map(p=>`<li><a href="#/p/${p.i}">${esc(p.n[0])}</a></li>`).join('')}</ul></section>`).join('')}`;
+}
+function credits(){
+ $('#main').innerHTML=`<div class="ph"><h1>${T('Picture credits','مصادر الصور')}</h1></div><div class="txt"><p>${T('Until each brand supplies its own photography, most pictures here are samples that show the type of product.','إلى أن توفر كل علامة صورها الخاصة، معظم الصور هنا نماذج توضح نوع المنتج.')}</p><p dir="ltr">Product cut-outs: Amazon Berkeley Objects dataset, credit Amazon.com, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Backgrounds were tinted, and pictures were cropped and resized.</p><p dir="ltr">Photographs from Pexels: ${window.CREDITS.map(i=>`<a href="https://www.pexels.com/photo/${i}/" rel="noopener nofollow">${i}</a>`).join(', ')}.</p><p>${T('Everything else was made by or for Myshuf.','ما عدا ذلك من إعداد ميشوف أو لصالحها.')}</p></div>`;
+}
+/* search */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\p{L}\p{N}]+/gu,' ');
+const SYN={cartier:'',jacuzzi:'hottub',plunge:'icebath','ice bath':'icebath',scooter:'kickscooter',tv:'tv',luggage:'suitcase',oud:'oud',jewellery:'ring',jewelry:'ring',couch:'sofa',ac:'aircon'};
+const IDX=D.map(p=>({p,n:norm(p.n.join(' ')),a:' '+norm([...p.n,...(p.t||[]),...(p.k||[]),...G[p.g].slice(0,2),...p.c.flatMap(c=>C[c].slice(0,2)),p.o||'',OR[p.o]||'',...(p.m?['myshuf']:[])].join(' '))}));
+function results(v){
+ const q=norm(v).trim();if(!q)return `<p>${T('Try a brand, a product or a country: sauna, perfume, Rimowa, Japan.','جرّب علامة أو منتجاً أو بلداً: ساونا، عطر، اليابان.')}</p>`;
+ const w=q.split(' '),cs=Object.keys(C).filter(c=>w.every(x=>norm(C[c][0]+' '+C[c][1]+' '+C[c][4]+' '+C[c][5]).includes(x))),
+ r=IDX.map(e=>{let s=e.n.startsWith(q)?9:e.n.includes(q)?6:w.every(x=>e.a.includes(' '+x))?4:w.every(x=>x.length>2&&e.a.includes(x))?2:0;if(SYN[q]&&e.p.g===SYN[q])s=Math.max(s,5);return[s,e.p]}).filter(e=>e[0]).sort((a,b)=>b[0]-a[0]).slice(0,40);
+ return cs.slice(0,3).map(c=>`<a class="cl" href="#/c/${c}">${C[c][L]}</a>`).join('')+r.map(([,p])=>`<a href="#/p/${p.i}"><img src="${im(p)}" alt="" loading="lazy"><div><strong>${nm(p)}</strong><span>${ty(p)}</span></div></a>`).join('')||`<p>${T('No match. Check the spelling or try a product type.','لا نتائج. تحقق من الإملاء أو جرّب نوع المنتج.')}</p>`;
+}
+function findBox(){
+ $('#find').setAttribute('aria-label',T('Search','بحث'));
+ $('#find').innerHTML=`<form class="dh" method="dialog">${ic('find')}<input type="search" enterkeyhint="search" autocomplete="off" placeholder="${T('Search brands and products','ابحث عن علامة أو منتج')}" aria-label="${T('Search','بحث')}"><button type="button" class="x" data-close aria-label="${T('Close','إغلاق')}">${ic('x')}</button></form><div class="res" aria-live="polite">${results('')}</div>`;
+ $('#find input').oninput=e=>$('#find .res').innerHTML=results(e.target.value);
+ $('#find form').onsubmit=e=>{e.preventDefault();$('#find .res a')?.focus()};
+}
+let prev=null;const back={};let nav=0;
 function go(fresh){
- const h=location.hash.replace(/^#\/?/,'').split('/'),key=location.hash,moved=key!==prev;let cur='',t='';
- if(fresh&&(h[0]==='all'||h[0]==='c'))F={l:0,r:''};
- if(h[0]==='l'&&S[h[1]]){F={l:+h[1],r:''};history.replaceState(null,'','#/all');list(cur='all');t=S[F.l][L]}
- else if(h[0]==='all'){list(cur='all');t=T('Everything','الكل')}
- else if(h[0]==='c'&&C[h[1]]){list(cur=h[1]);t=C[cur][L]}
- else if(h[0]==='p'&&by[h[1]]){const p=by[h[1]];cur=p.c;product(p);t=p.n[L]+', '+p.t[L]}
- else if(h[0]==='saved'){savedPage();t=T('Saved','المحفوظات')}
- else home();
- chrome(cur);document.title=(t?t+' | ':'')+'Myshuf Original';
- if(moved){if(prev!==null)$('#main').focus({preventScroll:true});scrollTo(0,back?.[key]||0)}
+ const h=location.hash.replace(/^#\/?/,'').split('/'),key=location.hash,moved=key!==prev;let cur='',t='',tab='';
+ $$('dialog[open]').forEach(d=>d.close());
+ if(h[0]==='c'&&C[h[1]]){if(fresh||cat!==h[1]){F=F0();page=1}cat=cur=h[1];list();t=C[cur][L]}
+ else if(h[0]==='p'&&by[h[1]]){const p=by[h[1]];cur=p.c[0];product(p);t=p.n[L]+', '+(p.t?p.t[L]:G[p.g][L])}
+ else if(h[0]==='saved'){savedPage();t=T('Saved','المحفوظات');tab='saved'}
+ else if(h[0]==='list'){wantPage();t=T('My list','قائمتي');tab='list'}
+ else if(h[0]==='brands'){brands();t=T('Brands A to Z','العلامات من A إلى Z')}
+ else if(h[0]==='credits'){credits();t=T('Picture credits','مصادر الصور')}
+ else{home();tab='home'}
+ chrome(cur,tab);document.title=(t?t+' | ':'')+'Myshuf Original';
+ if(moved){if(prev!==null)$('#main').focus({preventScroll:true});scrollTo(0,back[key]||0)}
  prev=location.hash;
 }
-const back={};let nav=0;
+const share=(title,text,url)=>{const s=[text,url].filter(Boolean).join('\n');if(navigator.share)navigator.share({title,text:text||undefined,url}).catch(()=>{});else navigator.clipboard?.writeText(s).then(()=>toast(T('Copied','تم النسخ')),()=>prompt('',s))};
 addEventListener('click',e=>{
- const s=e.target.closest('[data-save]'),l=e.target.closest('[data-lang]'),f=e.target.closest('[data-f]'),g=e.target.closest('[data-g]');
- if(e.target.closest('.skip')){e.preventDefault();$('#main').focus();return}
- if(s){const i=s.dataset.save;saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];store.set('saved',saved);const y=saved.includes(i);
-  document.querySelectorAll(`[data-save="${i}"]`).forEach(b=>{b.setAttribute('aria-pressed',y);if('l'in b.dataset)b.querySelector('span').textContent=y?T('Saved','محفوظة'):T('Save this piece','احفظ القطعة')});
-  $('#sc').textContent=saved.length||'';if(location.hash==='#/saved')savedPage()}
- if(l){L=+l.dataset.lang;store.set('lang',L?'ar':'en');go()}
- if(f){const k=f.dataset.f,v=k==='l'?+f.dataset.v:f.dataset.v;F[k]=F[k]===v?(k==='l'?0:''):v;const c=location.hash.split('/');list(c[1]==='c'?c[2]:'all');$(`[data-f="${k}"][data-v="${v}"]`).focus({preventScroll:true})}
- if(g){$('#big').src=g.dataset.g;document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b===g))}
- const sh=e.target.closest('[data-share]');
- if(sh){const u=location.href;if(navigator.share)navigator.share({title:document.title,url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>sh.textContent=T('Link copied','تم نسخ الرابط'),()=>prompt('',u))}
- const a=e.target.closest('a[href^="#/"]');if(a){back[location.hash]=scrollY;nav=1}
+ const q=s=>e.target.closest(s);let b;
+ if(q('.skip')){e.preventDefault();$('#main').focus();return}
+ if(e.target.tagName==='DIALOG'&&e.target.id!=='zoom'){e.target.close();return}
+ if(q('[data-close]')){q('dialog').close();return}
+ if(b=q('[data-open]')){const k=b.dataset.open;if(k==='find')findBox();if(k==='sort')sortBox();$('#'+k).showModal();if(k==='find')$('#find input').focus();return}
+ if(b=q('[data-save]')){const i=b.dataset.save,y=!saved.includes(i);saved=y?[i,...saved]:saved.filter(x=>x!==i);store.set('saved',saved);
+  $$(`[data-save="${i}"]`).forEach(x=>{x.setAttribute('aria-pressed',y);if('l'in x.dataset)x.querySelector('span').textContent=y?T('Saved','محفوظة'):T('Save','حفظ')});counts();toast(y?T('Saved','تم الحفظ'):T('Removed from saved','أزيل من المحفوظات'));if(location.hash==='#/saved')savedPage();return}
+ if(b=q('[data-want]')){const i=b.dataset.want;if(want[i]){location.hash='#/list';return}want[i]=1;store.set('want',want);$$(`[data-want="${i}"] span`).forEach(x=>x.textContent=T('In my list','في قائمتي'));counts();toast(T('Added to my list','أضيف إلى قائمتي'));return}
+ if(b=q('[data-q]')){const i=b.dataset.i;want[i]+=+b.dataset.q;if(want[i]<1)delete want[i];store.set('want',want);wantPage();counts();$(`[data-i="${i}"][data-q="${b.dataset.q}"]`)?.focus();return}
+ if(q('[data-empty]')){want={};store.set('want',want);wantPage();counts();return}
+ if(q('[data-sharelist]')){share(T('My Myshuf list','قائمتي من ميشوف'),Object.entries(want).map(([i,n])=>`${n} x ${by[i].n[L]}, ${by[i].t?by[i].t[L]:G[by[i].g][L]}`).join('\n'),location.href.split('#')[0]);return}
+ if(b=q('[data-lang]')){L=+b.dataset.lang;store.set('lang',L?'ar':'en');go();return}
+ if(b=q('[data-g]')){const g=b.dataset.g,x=$('.types').scrollLeft;F.g=F.g===g?'':g;page=1;list();$('.types').scrollLeft=x;$(`[data-g="${g}"]`).focus({preventScroll:true});return}
+ if(b=q('[data-f]')){const k=b.dataset.f,v=b.dataset.v;F[k]=F[k]===v&&k!=='s'?'':v;page=1;list();sortBox();$(`#sort [data-f="${k}"][data-v="${v}"]`).focus();return}
+ if(q('[data-clear]')){F=F0();page=1;list();$('#sort').open&&$('#sort').close();return}
+ if(q('[data-more]')){const n=page*PER;page++;list();$$('.grid .card a')[n]?.focus({preventScroll:true});return}
+ if(b=q('[data-pic]')){$('#big').src=b.dataset.pic;$$('[data-pic]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(q('[data-zoom]')){$('#zoom').setAttribute('aria-label',T('Picture','صورة'));$('#zoom').innerHTML=`<button class="x" data-close aria-label="${T('Close','إغلاق')}">${ic('x')}</button><div class="zw"><img src="${$('#big').src}" alt="${esc($('#big').alt)}"></div>`;$('#zoom').showModal();return}
+ if(e.target.matches('#zoom img')){e.target.classList.toggle('in');const w=$('.zw');w.scrollTo((w.scrollWidth-w.clientWidth)/2,(w.scrollHeight-w.clientHeight)/2);return}
+ if(b=q('[data-az]')){document.getElementById('az-'+b.dataset.az).scrollIntoView();return}
+ if(q('[data-share]')){share(document.title,'',location.href);return}
+ const a=q('a[href^="#/"]');if(a){back[location.hash]=scrollY;nav=1;if(a.getAttribute('href')===location.hash){$$('dialog[open]').forEach(d=>d.close());scrollTo(0,0);nav=0}}
 });
 history.scrollRestoration='manual';
-addEventListener('hashchange',()=>{const k=location.hash;const fresh=nav;if(nav){delete back[k];nav=0}go(fresh)});
+addEventListener('hashchange',()=>{const f=nav;if(nav){delete back[location.hash];nav=0}go(f)});
 go();
 })();
