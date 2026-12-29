@@ -96,7 +96,6 @@ h1,h2{font-family:var(--head);font-weight:500;line-height:1.04;letter-spacing:-.
 .tile:hover h3{color:var(--brass)}
 @media(min-width:700px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px}}
 @media(min-width:1000px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 20px}}
-.tile.w2{grid-column:span 2}.tile.w2 .im{aspect-ratio:2.09}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

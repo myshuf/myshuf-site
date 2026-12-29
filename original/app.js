@@ -10,7 +10,8 @@ const C={
 watches:['Watches & Jewelry','الساعات والمجوهرات','Watches & Jewelry','ساعات ومجوهرات','Swiss, German and Japanese watches, diamonds and gold.','ساعات سويسرية وألمانية ويابانية وألماس وذهب.','chaumet'],
 apparel:['Apparel','الأزياء والحقائب','Apparel','أزياء وحقائب','Bags, luggage and sunglasses.','حقائب يد وحقائب سفر ونظارات شمسية.','dolce-and-gabbana'],
 beauty:['Perfume & Beauty','العطور والجمال','Perfume & Beauty','عطور وجمال','Oud, eau de parfum, skincare and make-up.','عود وعطور وعناية بالبشرة ومكياج.','afnan'],
-furniture:['Furniture & Home','الأثاث والمنزل','Furniture & Home','أثاث ومنزل','Curved sofas, stone tables, beds and chairs.','كنب منحنٍ وطاولات حجرية وأسرّة وكراسي.','q004'],
+furniture:['Furniture & Home','الأثاث والمنزل','Furniture & Home','أثاث ومنزل','Curved sofas, tables, beds and chairs.','كنب منحنٍ وطاولات وأسرّة وكراسي.','q004'],
+stone:['Stone Furniture','الأثاث الحجري','Stone Furniture','أثاث حجري','Marble and travertine tables, consoles and side tables.','طاولات وكونسولات من الرخام والترافرتين.','stone-hasa'],
 rugs:['Rugs','السجاد','Rugs','سجاد','Persian, Moroccan, natural and sculpted, from brands and by Myshuf.','سجاد فارسي ومغربي وطبيعي ومنحوت، من علامات عالمية ومن ميشوف.','rug-shiraz'],
 kitchen:['Kitchen & Home Appliances','المطبخ والأجهزة المنزلية','Kitchen','مطبخ وأجهزة','Fridges, cookers, ice makers and tableware.','ثلاجات وطباخات وصانعات ثلج وأطقم مائدة.','bompani'],
 outdoors:['Outdoors','الخارج والمناخ والمسابح','Outdoors','خارجي ومسابح','Climate, water, pools and garden living.','التكييف والمياه والمسابح وجلسات الحديقة.','k180'],
@@ -35,13 +36,14 @@ const sv=p=>`<button class="sv" data-save="${p.i}" aria-pressed="${saved.include
 const card=p=>`<article class="card"><a href="#/p/${p.i}"><div class="im"><img src="${im(p)}" alt="${ty(p)}" loading="lazy" width="560" height="560"></div><h3>${nm(p)}</h3><p>${sub(p)}</p></a>${sv(p)}</article>`;
 const rail=a=>`<div class="rail" tabindex="0">${a.map(card).join('')}</div>`;
 /* what each category opens with */
-const DEP={style:['Style','أناقة',['watches','apparel','beauty','gifts']],home:['Home','المنزل',['furniture','rugs','kitchen','smarthome']],active:['Active Life','حياة نشطة',['outdoors','grills','marine','emobility','fitness']],play:['Tech & Play','تقنية ولعب',['av','gadgets','robotics','toys']]};
+const DEP={style:['Style','أناقة',['watches','apparel','beauty','gifts']],home:['Home','المنزل',['furniture','stone','rugs','kitchen','smarthome']],active:['Active Life','حياة نشطة',['outdoors','grills','marine','emobility','fitness']],play:['Tech & Play','تقنية ولعب',['av','gadgets','robotics','toys']]};
 let dep='style';
 const LEAD=Object.fromEntries(Object.entries({
 watches:'chaumet hublot cartier graff audemars-piguet mouawad jaeger-lecoultre al-fardan',
 apparel:'hermes rimowa jacques-marie-mage bottega-veneta tumi goyard fendi gentle-monster',
 beauty:'amouage al-majed-oud omnilux afnan al-qurashi dermapen lattafa bogenia',
-furniture:'q004 k002 c182 c1353 minotti c1105 k060 q034 c778 k044 kettal',
+furniture:'q004 c182 c1353 minotti k002 k060 q034 c778 k044 kettal',
+stone:'stone-hasa stone-sadaf k204 stone-wahat k045 stone-athafi c1105 stone-sakhra k044 c1440 stone-amood c1094 k019',
 rugs:'rug-shiraz rug-kathban the-rug-company rug-saaf rug-ghuroob rug-atlas cc-tapis rug-neel jaipur-rugs rug-naseej missoni-home rug-amwaj',
 kitchen:'antarctic-star bompani national-luna villeroy-and-boch nutricook elica hitachi zojirushi',
 outdoors:'k188 hottub5 k180 smartpool k215 hc20 k158 k185 coverstar iqair',
@@ -87,7 +89,7 @@ function home(){
  $('#main').innerHTML=`<section class="hero"><div class="say"><h1>${T('Only the pieces people are asking for.','فقط القطع التي يطلبها الناس.')}</h1><div><p>${T('Saunas and cold plunges, bikes and robots, watches, oud and toys worth keeping. One place for the things you have been meaning to find.','ساونا وأحواض باردة ودراجات وروبوتات وساعات وعود وألعاب تستحق الاقتناء. مكان واحد لكل ما كنت تبحث عنه.')}</p><div class="go"><a class="btn" href="#/c/gifts">${T('Find a Gift','اختر هدية')}</a><button class="btn o" data-open="find">${ic('find')}${T('Search','بحث')}</button></div></div></div>
  <div class="run" tabindex="0" role="region" aria-label="${T('Featured Products','منتجات مختارة')}">${line}${line.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ').replace(/<img /g,'<img ')}</div>
  <div class="cap"><span dir="${(rtl()?'rtl':'ltr')}">${T('Some pictures are samples of the product type.','بعض الصور نماذج لنوع المنتج.')}</span><button data-step="-1" aria-label="${T('Previous','السابق')}">${ic('l')}</button><button id="pz"></button><button data-step="1" aria-label="${T('Next','التالي')}">${ic('r')}</button></div></section>
- <section class="sec" style="padding-top:clamp(28px,4vw,60px)"><div class="sh"><h2>${T('Shop by Category','تسوّق حسب الفئة')}</h2></div><div class="tiles">${Object.keys(C).map(k=>`<a class="tile${k==='gifts'?' w2':''}" href="#/c/${k}"><div class="im"><img src="${im(by[C[k][6]],k==='gifts')}" alt="" loading="lazy" width="560" height="560"></div><h3>${tr(C[k])}</h3></a>`).join('')}</div></section>
+ <section class="sec" style="padding-top:clamp(28px,4vw,60px)"><div class="sh"><h2>${T('Shop by Category','تسوّق حسب الفئة')}</h2></div><div class="tiles">${Object.keys(C).map(k=>`<a class="tile" href="#/c/${k}"><div class="im"><img src="${im(by[C[k][6]])}" alt="" loading="lazy" width="560" height="560"></div><h3>${tr(C[k])}</h3></a>`).join('')}</div></section>
  ${['fitness','robotics','emobility','toys','gifts'].map(k=>sec(k,LEAD[k])).join('')}
  ${seen.length>1?`<section class="sec"><div class="sh"><h2>${T('Recently Viewed','شاهدتها مؤخراً')}</h2></div>${rail(seen.slice(0,10).map(i=>by[i]))}</section>`:''}`;
  drift();
@@ -110,7 +112,7 @@ function rows(){
 }
 function list(){
  const base=inC(cat),gs=[...new Set(base.map(p=>p.g))],q=rows(),act=(F.o?1:0)+(F.m?1:0)+(F.s!=='f'?1:0);
- $('#main').innerHTML=`<div class="ph"><h1>${tr(C[cat])}</h1><p>${tr(C[cat],4)}</p></div>${gs.length>1?`<div class="types" role="group" aria-label="${T('Product Type','نوع المنتج')}">${gs.map(g=>`<button data-g="${g}" aria-pressed="${F.g===g}">${tr(G[g])}</button>`).join('')}</div>`:''}<div class="bar"><span>${base.some(p=>p.v)?T('Sample pictures until each brand supplies its own.','صور نموذجية إلى أن توفر كل علامة صورها.'):''}</span><button data-open="sort">${ic('sort')}${T('Filter and Sort','تصفية وترتيب')}${act?`<span class="n">${act}</span>`:''}</button></div>${q.length?`<div class="gw"><div class="grid wide">${q.slice(0,page*PER).map(card).join('')}</div>${q.length>page*PER?`<button class="btn o more" data-more>${T('Show More','عرض المزيد')}</button>`:''}</div>`:`<div class="none"><p>${T('Nothing here matches those filters together.','لا توجد منتجات تطابق هذه الخيارات معاً.')}</p><button class="btn" data-clear>${T('Clear Filters','مسح التصفية')}</button></div>`}`;
+ $('#main').innerHTML=`<div class="ph"><h1>${tr(C[cat])}</h1><p>${tr(C[cat],4)}</p></div>${gs.length>1?`<div class="types" role="group" aria-label="${T('Product Type','نوع المنتج')}">${gs.map(g=>`<button data-g="${g}" aria-pressed="${F.g===g}">${tr(G[g])}</button>`).join('')}</div>`:''}<div class="bar"><span>${base.some(p=>p.v)?T('Some pictures are samples or our own illustrations.','بعض الصور نماذج أو رسوم من إعدادنا.'):''}</span><button data-open="sort">${ic('sort')}${T('Filter and Sort','تصفية وترتيب')}${act?`<span class="n">${act}</span>`:''}</button></div>${q.length?`<div class="gw"><div class="grid wide">${q.slice(0,page*PER).map(card).join('')}</div>${q.length>page*PER?`<button class="btn o more" data-more>${T('Show More','عرض المزيد')}</button>`:''}</div>`:`<div class="none"><p>${T('Nothing here matches those filters together.','لا توجد منتجات تطابق هذه الخيارات معاً.')}</p><button class="btn" data-clear>${T('Clear Filters','مسح التصفية')}</button></div>`}`;
 }
 function sortBox(){
  const b=inC(cat),os=[...new Set(b.map(p=>p.o).filter(Boolean))].sort(),o=(k,v,x)=>`<button data-f="${k}" data-v="${v}" aria-pressed="${F[k]===v}">${x}</button>`;
