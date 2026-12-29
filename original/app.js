@@ -37,7 +37,7 @@ const card=p=>`<article class="card"><a href="#/p/${p.i}"><div class="im"><img s
 const rail=a=>`<div class="rail" tabindex="0">${a.map(card).join('')}</div>`;
 /* what each category opens with */
 const DEP={style:['Style','أناقة',['watches','apparel','beauty','gifts']],home:['Home','المنزل',['furniture','stone','rugs','kitchen','smarthome']],active:['Active Life','حياة نشطة',['outdoors','grills','marine','emobility','fitness']],play:['Tech & Play','تقنية ولعب',['av','gadgets','robotics','toys']]};
-let dep='style';
+let dep='active';
 const LEAD=Object.fromEntries(Object.entries({
 watches:'chaumet hublot cartier graff audemars-piguet mouawad jaeger-lecoultre al-fardan',
 apparel:'hermes rimowa jacques-marie-mage bottega-veneta tumi goyard fendi gentle-monster',
@@ -77,34 +77,39 @@ function chrome(cur,tab){
  counts();const a=$('#cats [aria-current]');if(a){const c=$('#dp'),r=a.getBoundingClientRect(),q=c.getBoundingClientRect();c.scrollLeft+=r.left-q.left-(q.width-r.width)/2}
 }
 function bar(cur){
- $('#cats').innerHTML=`<div class="dt" role="tablist">${Object.keys(DEP).map(d=>`<button role="tab" id="d-${d}" aria-controls="dp" data-dep="${d}" aria-selected="${d===dep}">${tr(DEP[d])}</button>`).join('')}</div><div class="dp" id="dp" role="tabpanel" aria-labelledby="d-${dep}">${DEP[dep][2].map(k=>`<a href="#/c/${k}" ${cur===k?'aria-current="page"':''} title="${tr(C[k])}"><img src="${im(by[C[k][6]])}" alt="" width="40" height="40">${tr(C[k],2)}</a>`).join('')}</div>`;
+ $('#cats').innerHTML=`<div class="dt" role="tablist">${Object.keys(DEP).map(d=>`<button role="tab" id="d-${d}" aria-controls="dp" data-dep="${d}" aria-selected="${d===dep}">${d==='home'&&X['#home']||tr(DEP[d])}</button>`).join('')}</div><div class="dp" id="dp" role="tabpanel" aria-labelledby="d-${dep}">${DEP[dep][2].map(k=>`<a href="#/c/${k}" ${cur===k?'aria-current="page"':''} title="${tr(C[k])}"><img src="${im(by[C[k][6]])}" alt="" width="40" height="40">${tr(C[k],2)}</a>`).join('')}</div>`;
 }
 const pick=d=>{if(d===dep)return;const f=document.activeElement?.dataset?.dep;dep=d;const h=location.hash.split('/');bar(h[1]==='c'?h[2]:h[1]==='p'&&by[h[2]]?by[h[2]].c[0]:'');if(f)$('#d-'+d).focus()};
 let ht;$('#cats').addEventListener('pointerover',e=>{clearTimeout(ht);const b=e.target.closest('[data-dep]');if(b&&e.pointerType==='mouse')ht=setTimeout(()=>pick(b.dataset.dep),130)});
 $('#cats').addEventListener('keydown',e=>{const k=Object.keys(DEP),b=e.target.closest('[data-dep]');if(!b||!/^Arrow(Left|Right)$/.test(e.key))return;const n=k[(k.indexOf(dep)+((e.key==='ArrowRight')!==rtl()?1:3))%4];pick(n);$('#d-'+n).focus()});
 function counts(){$$('[data-n=s]').forEach(e=>e.textContent=saved.length||'');$$('[data-n=w]').forEach(e=>e.textContent=nWant()||'')}
 function home(){
- const line=CAR.map(i=>by[i]).map((p,k)=>`<a href="#/p/${p.i}"><div class="im"><img src="${im(p)}" alt="${ty(p)}" width="560" height="560" draggable="false" ${k>6?'loading="lazy"':''}></div><strong dir="${(rtl()?'rtl':'ltr')}">${nm(p)}${lang==='en'?' ':lang==='ar'||lang==='fa'?'، ':', '}${ty(p)}</strong><span dir="${(rtl()?'rtl':'ltr')}">${tr(C[p.c[0]])}</span></a>`).join('');
- const sec=(k,ids)=>`<section class="sec"><div class="sh"><div><h2>${tr(C[k])}</h2><p>${tr(C[k],4)}</p></div><a class="all" href="#/c/${k}">${T('See the Collection','شاهد المجموعة')}</a></div>${rail(ids.map(i=>by[i]))}</section>`;
- $('#main').innerHTML=`<section class="hero"><div class="say"><h1>${T('Only the pieces people are asking for.','فقط القطع التي يطلبها الناس.')}</h1><div><p>${T('Saunas and cold plunges, bikes and robots, watches, oud and toys worth keeping. One place for the things you have been meaning to find.','ساونا وأحواض باردة ودراجات وروبوتات وساعات وعود وألعاب تستحق الاقتناء. مكان واحد لكل ما كنت تبحث عنه.')}</p><div class="go"><a class="btn" href="#/c/gifts">${T('Find a Gift','اختر هدية')}</a><button class="btn o" data-open="find">${ic('find')}${T('Search','بحث')}</button></div></div></div>
- <div class="run" tabindex="0" role="region" aria-label="${T('Featured Products','منتجات مختارة')}">${line}${line.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ').replace(/<img /g,'<img ')}</div>
- <div class="cap"><span dir="${(rtl()?'rtl':'ltr')}">${T('Some pictures are samples of the product type.','بعض الصور نماذج لنوع المنتج.')}</span><button data-step="-1" aria-label="${T('Previous','السابق')}">${ic('l')}</button><button id="pz"></button><button data-step="1" aria-label="${T('Next','التالي')}">${ic('r')}</button></div></section>
- <section class="sec" style="padding-top:clamp(28px,4vw,60px)"><div class="sh"><h2>${T('Shop by Category','تسوّق حسب الفئة')}</h2></div><div class="tiles">${Object.keys(C).map(k=>`<a class="tile" href="#/c/${k}"><div class="im"><img src="${im(by[C[k][6]])}" alt="" loading="lazy" width="560" height="560"></div><h3>${tr(C[k])}</h3></a>`).join('')}</div></section>
- ${['fitness','robotics','emobility','toys','gifts'].map(k=>sec(k,LEAD[k])).join('')}
+ const row=(k,n)=>{const a=LEAD[k].map(i=>by[i]),one=(p,x)=>`<article class="card"${x?' aria-hidden="true"':''}><a href="#/p/${p.i}"${x?' tabindex="-1"':''} draggable="false"><div class="im"><img src="${im(p)}" alt="${x?'':ty(p)}" ${n?'loading="lazy"':''} width="560" height="560" draggable="false"></div><h3>${nm(p)}</h3><p>${ty(p)}</p><p class="ct">${tr(C[k])}</p></a>${x?sv(p).replace('<button','<button tabindex="-1"'):sv(p)}</article>`;
+  return `<section class="sec${n?'':' first'}"><div class="sh"><div><h2>${tr(C[k])}</h2><p>${tr(C[k],4)}</p></div><a class="all" href="#/c/${k}">${T('See the Collection','شاهد المجموعة')}</a></div><div class="run" data-len="${a.length}" tabindex="0" role="region" aria-label="${tr(C[k])}">${a.map(p=>one(p)).join('')}${a.map(p=>one(p,1)).join('')}</div><div class="cap">${n?'':`<span>${T('Some pictures are samples or our own illustrations.','بعض الصور نماذج أو رسومات من إعدادنا.')}</span>`}<button data-step="-1" aria-label="${T('Previous','السابق')}">${ic(rtl()?'r':'l')}</button><button class="pz"></button><button data-step="1" aria-label="${T('Next','التالي')}">${ic(rtl()?'l':'r')}</button></div></section>`};
+ $('#main').innerHTML=`<h1 class="vh">${T('Only the pieces people are asking for.','فقط القطع التي يطلبها الناس.')}</h1>${ROWS.map(row).join('')}
  ${seen.length>1?`<section class="sec"><div class="sh"><h2>${T('Recently Viewed','شاهدتها مؤخراً')}</h2></div>${rail(seen.slice(0,10).map(i=>by[i]))}</section>`:''}`;
  drift();
 }
+/* every home row loops; only the row nearest the middle of the screen moves by itself */
 function drift(){
- const r=$('.run'),b=$('#pz');let on=!matchMedia('(prefers-reduced-motion:reduce)').matches,hold=true,x=0,last=0,tm=setTimeout(()=>{hold=false},2500);
- const lab=()=>{b.innerHTML=ic(on?'pause':'play');b.setAttribute('aria-label',on?T('Pause','إيقاف الحركة'):T('Play','تشغيل'))};lab();
- b.onclick=()=>{on=!on;hold=false;lab()};
- const free=()=>{clearTimeout(tm);tm=setTimeout(()=>{hold=false},1400)};
- r.onpointerenter=r.onfocusin=r.ontouchstart=()=>{clearTimeout(tm);hold=true};r.onpointerleave=r.onfocusout=r.ontouchend=free;
- const span=()=>r.children[CAR.length].offsetLeft-r.children[0].offsetLeft,wrap=()=>{const h=span();if(r.scrollLeft>=h)r.scrollLeft-=h};
- $$('[data-step]').forEach(e=>e.onclick=()=>{hold=true;const w=r.children[1].offsetLeft-r.children[0].offsetLeft,d=+e.dataset.step*w*Math.max(1,Math.floor(r.clientWidth/w)-1);if(d<0&&r.scrollLeft+d<0)r.scrollLeft+=span();r.scrollBy({left:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});free()});
- const step=t=>{if(!r.isConnected)return;const dt=Math.min(50,t-last);last=t;if(on&&!hold){if(Math.abs(x-r.scrollLeft)>2)x=r.scrollLeft;x+=dt*.03;r.scrollLeft=x;wrap()}raf=requestAnimationFrame(step)};
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches,g=rtl()?-1:1;let on=!still,last=0;
+ const R=$$('.run').map(r=>{const o={r,x:0,hold:true},n=+r.dataset.len,sec=r.parentNode;o.tm=setTimeout(()=>o.hold=false,2500);
+  o.span=()=>Math.abs(r.children[n].offsetLeft-r.children[0].offsetLeft);
+  const free=()=>{clearTimeout(o.tm);o.tm=setTimeout(()=>o.hold=false,1400)},stop=()=>{clearTimeout(o.tm);o.hold=true};
+  r.onpointerenter=r.onfocusin=r.ontouchstart=stop;r.onpointerleave=r.onfocusout=r.ontouchend=r.ontouchcancel=free;
+  sec.querySelectorAll('[data-step]').forEach(e=>e.onclick=()=>{stop();const w=Math.abs(r.children[1].offsetLeft-r.children[0].offsetLeft),d=+e.dataset.step*w*Math.max(1,Math.floor(r.clientWidth/w)-1),p=r.scrollLeft*g,h=o.span();if(d<0&&p+d<0)r.scrollLeft=(p+h)*g;else if(d>0&&p>=h)r.scrollLeft=(p-h)*g;r.scrollBy({left:d*g,behavior:still?'auto':'smooth'});free()});
+  return o});
+ const lab=()=>$$('.pz').forEach(b=>{b.innerHTML=ic(on?'pause':'play');b.setAttribute('aria-label',on?T('Pause','إيقاف الحركة'):T('Play','تشغيل'))});lab();
+ $$('.pz').forEach(b=>b.onclick=()=>{on=!on;lab()});
+ let cur=R[0],t0=0;
+ const step=t=>{if(!R[0].r.isConnected)return;const dt=Math.min(50,t-last);last=t;
+  if(on){if(t-t0>250){t0=t;let m=1e9;R.forEach(o=>{const q=o.r.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-innerHeight/2);if(d<m){m=d;cur=o}})}
+   if(!cur.hold){const r=cur.r;if(Math.abs(cur.x-r.scrollLeft*g)>2)cur.x=r.scrollLeft*g;cur.x+=dt*.03;const h=cur.span();if(cur.x>=h)cur.x-=h;r.scrollLeft=cur.x*g}}
+  raf=requestAnimationFrame(step)};
  cancelAnimationFrame(raf);raf=requestAnimationFrame(step);
 }
+/* home page rows, in order */
+const ROWS=['fitness','robotics','emobility','toys','gifts'];
 let F={},page=1,cat='';const PER=24,F0=()=>({g:'',o:'',m:'',s:'f'});F=F0();
 function rows(){
  let q=inC(cat).filter(p=>(!F.g||p.g===F.g)&&(!F.o||p.o===F.o)&&(!F.m||(F.m==='m')===!!p.m));
@@ -160,10 +165,10 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0
 const SYN={cartier:'',jacuzzi:'hottub',plunge:'icebath','ice bath':'icebath',scooter:'kickscooter',tv:'tv',luggage:'suitcase',oud:'oud',jewellery:'ring',jewelry:'ring',couch:'sofa',ac:'aircon'};
 let IDX,idxL;const CJK=/[\u3400-\u9fff]/;
 const index=()=>{if(idxL===lang)return;idxL=lang;IDX=D.map(p=>({p,n:norm(p.n.join(' ')),a:' '+norm([...p.n,...(p.t||[]),...(p.k||[]),p.t?tr(p.t):'',p.k?tr(p.k):'',...G[p.g].slice(0,2),tr(G[p.g]),...p.c.flatMap(c=>[...C[c].slice(0,2),tr(C[c])]),p.o||'',p.o?OR[p.o]:'',p.o?land(p.o):'',...(p.m?['myshuf']:[])].join(' '))}))};
-function langBox(){$('#lang').setAttribute('aria-label',T('Language','اللغة'));$('#lang').innerHTML=`<div class="dh"><h2>${T('Language','اللغة')}</h2><button class="x" data-close aria-label="${T('Close','إغلاق')}">${ic('x')}</button></div><div class="ll">${['en','ar'].map(k=>`<button data-lang="${k}" lang="${k}" aria-pressed="${k===lang}">${LN[k]}</button>`).join('')}</div>`}
+function langBox(){$('#lang').setAttribute('aria-label',T('Language','اللغة'));$('#lang').innerHTML=`<div class="dh"><h2>${T('Language','اللغة')}</h2><button class="x" data-close aria-label="${T('Close','إغلاق')}">${ic('x')}</button></div><div class="ll">${["en","ar"].map(k=>`<button data-lang="${k}" lang="${k}" aria-pressed="${k===lang}">${LN[k]}</button>`).join('')}</div>`}
 const FONT={hi:'Noto+Sans+Devanagari',zh:'Noto+Sans+SC'},got={};
 async function setLang(l){
- if(l!=='en'&&l!=='ar'&&!got[l]){try{const r=await fetch('lang/'+l+'.json?v=3');if(!r.ok)throw 0;got[l]=await r.json()}catch(e){toast(T('Could not load this language. Check your connection.','تعذر تحميل اللغة. تحقق من الاتصال.'));return}}
+ if(l!=='en'&&l!=='ar'&&!got[l]){try{const r=await fetch('lang/'+l+'.json?v=4');if(!r.ok)throw 0;got[l]=await r.json()}catch(e){toast(T('Could not load this language. Check your connection.','تعذر تحميل اللغة. تحقق من الاتصال.'));return}}
  if(FONT[l]&&!$('#f-'+l))document.head.insertAdjacentHTML('beforeend',`<link id="f-${l}" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${FONT[l]}:wght@400;500;600&display=swap">`);
  X=got[l]||{};lang=l;store.set('lang',l);
 }
