@@ -23,7 +23,7 @@ av:['Audio, Video & Gaming','الصوت والصورة والألعاب','Audio 
 gadgets:['Wearables & Gadgets','الأجهزة القابلة للارتداء','Wearables & Gadgets','أجهزة ذكية','Smart rings, health bands and satellite phones.','خواتم ذكية وأساور صحية وهواتف فضائية.','oura'],
 smarthome:['Cleaning & Smart Home','التنظيف والمنزل الذكي','Smart Home','تنظيف ومنزل ذكي','Robot vacuums, smart locks, cameras and laundry.','مكانس روبوتية وأقفال ذكية وكاميرات وغسالات.','u-tec'],
 robotics:['Robotics','الروبوتات','Robotics','روبوتات','Robots that clean, mow, keep watch and keep company.','روبوتات تنظّف وتقص العشب وتراقب المنزل وترافقك.','robodog'],
-offgrid:['Off-Grid Living','حياة مكتفية','Off-Grid Living','حياة مكتفية','Your own sunshine, fresh water and cool air, whatever the day brings.','شمسك وماؤك العذب وهواؤك البارد، مهما حمل اليوم.','jackery-gazebo'],
+offgrid:['Off-Grid Living','حياة مكتفية','Off-Grid Living','حياة مكتفية','Your own sunshine and fresh water, at home or under the stars.','شمسك وماؤك العذب، في المنزل أو تحت النجوم.','jackery-gazebo'],
 print3d:['3D Printing','الطباعة ثلاثية الأبعاد','3D Printing','طباعة ثلاثية الأبعاد','Multi-color, large and child-friendly printers.','طابعات متعددة الألوان وكبيرة وأخرى مناسبة للأطفال.','bambu-a2l'],
 toys:['Heirloom Toys','ألعاب تُورَّث','Heirloom Toys','ألعاب تُورَّث','Wooden, painted and built to be handed down.','ألعاب خشبية وملوّنة صُنعت لتُورَّث.','toy-car'],
 gifts:['The Gifting Suite','جناح الهدايا','The Gifting Suite','جناح الهدايا','Presents people remember, chosen from every collection.','هدايا لا تُنسى، مختارة من كل المجموعات.','hermes']};
@@ -57,7 +57,7 @@ av:'infiniarc rega xgimi omp gleim valve devialet insta360 pxn trak-racer',
 gadgets:'oura whoop inmarsat remarkable fossil beurer blackview',
 smarthome:'ecovacs vacdock u-tec shark hikvision comac zkteco fmart',
 robotics:'robodog humanoid vacdock deskbot smartpool patrol mower fluffy ecovacs litter',
-offgrid:'jackery-gazebo ma-hawa ecoflow-ultra-x vital-lyfe-access gardyn-home ecoflow-wave-3 starlink aquaria-hydropack gosun-sport anker-solix-e10 luci-charge-360 goal-zero-nomad-20',
+offgrid:'fdomes jackery-gazebo living-vehicle ma-hawa ecoflow-ultra-x badiya-tent vital-lyfe-access bruder-exp-6 gardyn-home ikamper-skycamp ecoflow-wave-3 lotus-belle',
 print3d:'bambu-a2l snapmaker-u1 creality-k2-plus anycubic-kobra-x aoseed-x-maker-joy',
 toys:'toy-car toy-horse toy-kitchen toy-railway toy-piano toy-rainbow toy-house toy-tent toy-bike',
 gifts:'cartier rega amouage oura montblanc hermes toy-horse mouawad rimowa remarkable'}).map(([k,v])=>[k,v.split(' ').filter(i=>by[i]&&by[i].c.includes(k))]));
@@ -194,7 +194,7 @@ const index=()=>{if(idxL===lang)return;idxL=lang;IDX=D.map(p=>({p,n:norm(p.n.joi
 function langBox(){$('#lang').setAttribute('aria-label',T('Language','اللغة'));$('#lang').innerHTML=`<div class="dh"><h2>${T('Language','اللغة')}</h2><button class="x" data-close aria-label="${T('Close','إغلاق')}">${ic('x')}</button></div><div class="ll">${Object.keys(LN).map(k=>`<button data-lang="${k}" lang="${k}" aria-pressed="${k===lang}">${LN[k]}</button>`).join('')}</div>`}
 const FONT={hi:'Noto+Sans+Devanagari',zh:'Noto+Sans+SC'},got={};
 async function setLang(l){
- if(l!=='en'&&l!=='ar'&&!got[l]){try{const r=await fetch('lang/'+l+'.json?v=10');if(!r.ok)throw 0;got[l]=await r.json()}catch(e){toast(T('Could not load this language. Check your connection.','تعذر تحميل اللغة. تحقق من الاتصال.'));return}}
+ if(l!=='en'&&l!=='ar'&&!got[l]){try{const r=await fetch('lang/'+l+'.json?v=11');if(!r.ok)throw 0;got[l]=await r.json()}catch(e){toast(T('Could not load this language. Check your connection.','تعذر تحميل اللغة. تحقق من الاتصال.'));return}}
  if(FONT[l]&&!$('#f-'+l))document.head.insertAdjacentHTML('beforeend',`<link id="f-${l}" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${FONT[l]}:wght@400;500;600&display=swap">`);
  X=got[l]||{};lang=l;store.set('lang',l);
 }
